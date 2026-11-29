@@ -1498,6 +1498,7 @@ class SettingsViewModel(
     fun resync(source: SourceEntity, clean: Boolean = false) {
         Log.d(TAG, "resync enqueue sourceId=${source.id} clean=$clean")
         viewModelScope.launch {
+            tv.own.owntv.glcn.LogoRefresh.forPlaylist(source.id) // glcn: new picons under the same names show up
             val counts = importFinalizer.contentCounts(source.id)
             catalogSyncScheduler.enqueueSync(
                 source.id,

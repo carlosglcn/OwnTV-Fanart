@@ -1501,6 +1501,12 @@
 1	preference-key	app/src/main/java/tv/own/owntv/glcn/LiveListFilter.kt	glcn_live_list
 1	preference-key	app/src/main/java/tv/own/owntv/glcn/LiveListFilter.kt	playlist
 1	technical	app/src/main/java/tv/own/owntv/glcn/LogoMatte.kt	glcn.whitematte.1
+1	sql	app/src/main/java/tv/own/owntv/glcn/LogoRefresh.kt	SELECT DISTINCT iconUrl FROM epg_channels WHERE sourceId = ? AND iconUrl IS NOT NULL AND iconUrl != ''
+1	sql	app/src/main/java/tv/own/owntv/glcn/LogoRefresh.kt	SELECT DISTINCT logoUrl FROM channels WHERE sourceId = ? AND logoUrl IS NOT NULL AND logoUrl != ''
+1	log	app/src/main/java/tv/own/owntv/glcn/LogoRefresh.kt	fetching ${urls.size} logos again
+1	log	app/src/main/java/tv/own/owntv/glcn/LogoRefresh.kt	glcn.LogoRefresh
+1	log	app/src/main/java/tv/own/owntv/glcn/LogoRefresh.kt	logo list failed: ${it.message}
+1	log	app/src/main/java/tv/own/owntv/glcn/LogoRefresh.kt	logo refresh failed: ${it.message}
 1	technical	app/src/main/java/tv/own/owntv/glcn/LookPopup.kt	1 ·
 1	technical	app/src/main/java/tv/own/owntv/glcn/LookPopup.kt	2 ·
 1	technical	app/src/main/java/tv/own/owntv/glcn/LookPopup.kt	3 ·

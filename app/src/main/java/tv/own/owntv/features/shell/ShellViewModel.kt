@@ -138,6 +138,7 @@ class ShellViewModel(
         viewModelScope.launch {
             sources.forEach { source ->
                 Log.d(TAG, "resync enqueue sourceId=${source.id} from=playlist_menu")
+                tv.own.owntv.glcn.LogoRefresh.forPlaylist(source.id) // glcn: new picons under the same names show up
                 val counts = importFinalizer.contentCounts(source.id)
                 catalogSyncScheduler.enqueueSync(
                     source.id,

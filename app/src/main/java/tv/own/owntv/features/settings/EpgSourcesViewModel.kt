@@ -80,6 +80,7 @@ class EpgSourcesViewModel(
 
     fun resync(source: EpgSource) {
         viewModelScope.launch {
+            tv.own.owntv.glcn.LogoRefresh.forGuide(source.id) // glcn: the guide's channel icons are fetched again too
             val base = epgDao.countForSources(listOf(source.id))
             epgSyncScheduler.enqueueSync(source.id, "manual_resync", base)
         }
