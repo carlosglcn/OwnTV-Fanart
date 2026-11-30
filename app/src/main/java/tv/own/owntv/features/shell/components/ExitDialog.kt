@@ -24,5 +24,7 @@ fun ExitDialog(
         focusCancel = true,
         eyebrow = null,
         width = 560.mpx,
+        icon = tv.own.owntv.ui.components.OwnTVIcon.POWER, // glcn: new windows' icon tile
+
     )
 }

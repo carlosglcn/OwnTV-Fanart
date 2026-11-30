@@ -1576,6 +1576,7 @@ fun SettingsScreen(
                 showResetAppearance = false
             },
             onCancel = { showResetAppearance = false },
+            icon = tv.own.owntv.ui.components.OwnTVIcon.REFRESH, iconTint = tv.own.owntv.ui.theme.StageColors.Warn,
         )
     }
     if (showSoundStyle) {
@@ -2354,6 +2355,7 @@ internal fun AutoFrameRateWarningDialog(onEnable: () -> Unit, onDismiss: () -> U
         onConfirm = onEnable,
         onCancel = onDismiss,
         focusCancel = true,
+        icon = tv.own.owntv.ui.components.OwnTVIcon.WARNING, iconTint = tv.own.owntv.ui.theme.StageColors.Warn,
     )
 }
 
@@ -2483,6 +2485,7 @@ private fun ZoomDialog(current: Int, onSet: (Int) -> Unit, onDismiss: () -> Unit
             onConfirm = { lowZoomAccepted = true; pendingLowZoom = null; onSet(target) },
             onCancel = { pendingLowZoom = null },
             focusCancel = true,
+            icon = tv.own.owntv.ui.components.OwnTVIcon.WARNING, iconTint = tv.own.owntv.ui.theme.StageColors.Warn,
         )
     }
 }

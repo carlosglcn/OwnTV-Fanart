@@ -155,6 +155,9 @@ fun StageConfirm(
     width: Dp = 760.mpx,
     /** What Back does, when it is not the same as [cancel] (the resume prompt: Back closes, Start over restarts). */
     onBack: () -> Unit = onCancel,
+    /** glcn (new windows): the icon tile beside the title, in [iconTint] (accent when null). */
+    icon: OwnTVIcon? = null,
+    iconTint: Color? = null,
 ) {
     val first = androidx.compose.runtime.remember { androidx.compose.ui.focus.FocusRequester() }
     // A popup opened by a long press is still under the finger: the OK being released would otherwise
@@ -163,8 +166,7 @@ fun StageConfirm(
     androidx.compose.runtime.LaunchedEffect(Unit) { kotlinx.coroutines.delay(60); runCatching { first.requestFocus() }; kotlinx.coroutines.delay(500); armed = true }
     StagePopup(
         onDismiss = onBack, title = title, body = body, eyebrow = eyebrow, width = width, modifier = modifier,
-        // glcn (new windows): what a mis-press must not trigger is flagged with a warning tile in Danger.
-        icon = if (focusCancel) OwnTVIcon.WARNING else null, iconTint = if (focusCancel) StageColors.Danger else null,
+        icon = icon, iconTint = iconTint,
         buttons = {
             val look = tv.own.owntv.glcn.WindowLook.isNew
             StageButton(cancel, onClick = { if (armed) onCancel() }, height = if (look) 52.mpx else 56.mpx, textSize = if (look) 18 else 19, pill = look, modifier = if (focusCancel) Modifier.focusRequester(first) else Modifier)
