@@ -712,7 +712,7 @@ private fun GlcnAutoBackupRow(refreshKey: Any?) {
         desc = if (folder == null) stringResource(R.string.glcn_auto_backup_need)
         else stringResource(R.string.glcn_auto_backup_desc, File(folder, tv.own.owntv.glcn.AutoBackup.SUBFOLDER).absolutePath),
         value = SettingValue.Switch(on && folder != null),
-        enabled = folder != null,
+        // glcn: always reachable — before the first copy by hand the row only explains what it needs.
         onClick = {
             if (folder != null) {
                 on = !on

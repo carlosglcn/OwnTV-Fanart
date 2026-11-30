@@ -62,9 +62,13 @@ fun InAppToast(state: InAppToastState) {
         delay(state.durationMs)
         state.clear()
     }
-    // A Stage glass pill at the bottom centre, as the sync status pill.
+    // A Stage glass pill at the bottom centre, as the sync status pill. glcn (new windows): bottom left, out of the way of
+    // the focus, which mostly sits in the middle of the screen.
+    val newLook = tv.own.owntv.glcn.WindowLook.isNew
     Box(
-        modifier = Modifier.fillMaxSize().wrapContentSize(Alignment.BottomCenter).padding(bottom = 90.mpx),
+        modifier = Modifier.fillMaxSize()
+            .wrapContentSize(if (newLook) Alignment.BottomStart else Alignment.BottomCenter)
+            .padding(start = if (newLook) 60.mpx else 0.mpx, bottom = if (newLook) 48.mpx else 90.mpx),
         contentAlignment = Alignment.Center,
     ) {
         Text(

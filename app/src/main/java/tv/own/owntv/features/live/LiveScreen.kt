@@ -1,5 +1,6 @@
 package tv.own.owntv.features.live
 
+import tv.own.owntv.glcn.anchoredMenu
 import tv.own.owntv.glcn.edgeGive
 import tv.own.owntv.ui.stage.drawStageFocus
 import androidx.compose.ui.graphics.drawscope.inset
@@ -2016,6 +2017,7 @@ private fun ChannelContextMenu(
     onAir: tv.own.owntv.core.database.entity.EpgProgrammeEntity? = null,
 ) {
     val focus = remember { androidx.compose.ui.focus.FocusRequester() }
+    val menuAnchor = tv.own.owntv.glcn.rememberMenuAnchor()
     LaunchedEffect(Unit) { runCatching { focus.requestFocus() } }
     androidx.activity.compose.BackHandler { onDismiss() }
     val catchupValue = channel.catchupDays.takeIf { it > 0 }?.let { pluralStringResource(R.plurals.settings_epg_guide_days_value, it, it) }
@@ -2071,7 +2073,7 @@ private fun ChannelContextMenu(
             var previousGroup: Int? = null
             val menu = arranged(ContentMenu.LIVE, actions)
             menu.actions.forEachIndexed { index, action ->
-                if (menu.headings && action.group != previousGroup) tv.own.owntv.ui.stage.StageGroupLabel(groupLabels[action.group])
+                if (action.group != previousGroup) tv.own.owntv.ui.components.MenuGroupBreak(action.group, menu.headings) { groupLabels[it] }
                 previousGroup = action.group
                 tv.own.owntv.ui.stage.StageMenuItem(
                     text = action.label,
@@ -2091,9 +2093,12 @@ private fun ChannelContextMenu(
             Modifier.fillMaxSize().background(tv.own.owntv.ui.theme.StageColors.Scrim).longPressMenuGuard(),
         ) {
             val w = maxWidth
+            val density = androidx.compose.ui.platform.LocalDensity.current
             tv.own.owntv.ui.stage.StageMenu(
-                Modifier
-                    .padding(start = w * (930f / 1920f), top = 118.mpx, bottom = 24.mpx)
+                // glcn (new windows): beside the channel it acts on, at its height (MenuAnchor).
+                (if (menuAnchor != null) with(density) {
+                    Modifier.anchoredMenu(menuAnchor, 24.mpx.toPx(), 24.mpx.toPx(), (w * (930f / 1920f)).toPx())
+                } else Modifier.padding(start = w * (930f / 1920f), top = 118.mpx, bottom = 24.mpx))
                     .width(540.mpx)
                     .verticalScroll(rememberScrollState())
                     .trapAllFocusExit()
@@ -2109,7 +2114,7 @@ private fun ChannelContextMenu(
                 val menu = arranged(ContentMenu.LIVE, actions)
                 var previousGroup: Int? = null
                 menu.actions.forEachIndexed { index, action ->
-                    if (menu.headings && action.group != previousGroup) tv.own.owntv.ui.stage.StageGroupLabel(groupLabels[action.group])
+                    if (action.group != previousGroup) tv.own.owntv.ui.components.MenuGroupBreak(action.group, menu.headings) { groupLabels[it] }
                     previousGroup = action.group
                     tv.own.owntv.ui.stage.StageMenuItem(
                         text = action.label,

@@ -57,6 +57,7 @@ import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.geometry.CornerRadius
 import androidx.compose.ui.geometry.Rect
+import tv.own.owntv.glcn.reportFocusBounds
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.em
@@ -287,7 +288,9 @@ fun StageSurface(
             .stageLift(focused && !(slide != null && focusStyle == StageFocus.POSTER), focusStyle)
             .then(if (slide != null) Modifier.slideFocusReport(slide, focusStyle, radius, accent) else Modifier)
             .then(if (focused && focusDecor && !sliding) Modifier.stageFocusDecor(focusStyle, radius, accent, palette) else if (focused) Modifier else idle)
-            .stageClickable(interaction, enabled, onClick, onLongClick),
+            .stageClickable(interaction, enabled, onClick, onLongClick)
+            // glcn: where the focused item is, so a long-press menu can open beside it (MenuAnchor).
+            .then(if (tv.own.owntv.glcn.WindowLook.isNew) Modifier.reportFocusBounds(real) else Modifier),
         contentAlignment = contentAlignment,
     ) {
         // glcn: a logo inside the focused item knows the text colour on its fill (ChannelLogoTile).

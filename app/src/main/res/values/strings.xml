@@ -198,7 +198,7 @@
     <string name="glcn_favs_recover_yes">Recover</string>
     <string name="glcn_favs_recover_no">Not now</string>
     <string name="glcn_auto_backup_title">Weekly automatic backup</string>
-    <string name="glcn_auto_backup_need">Save one backup to a folder first: the automatic one repeats its folder, contents and profiles.</string>
+    <string name="glcn_auto_backup_need">Make one backup by hand first with “File on this TV”: the automatic one repeats its folder, contents and profiles.</string>
     <string name="glcn_auto_backup_desc">Every week into %1$s, without a password. The last 5 are kept; backups you save yourself are never deleted.</string>
     <string name="glcn_windows_label">Windows</string>
     <string name="glcn_windows_new">New</string>

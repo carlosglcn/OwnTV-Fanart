@@ -39,3 +39,7 @@ Versión de pruebas de OwnTV Fanart. Se instala al lado de la normal.
 - ▶️ Un episodio o película ya vista empieza desde el principio. Antes «Continuar» lo abría en su último segundo: mpv se quedaba sin imagen, pasaba a ExoPlayer y este lo daba por terminado al momento.
 
 - 🎞️ Un vídeo que la TV no decodifica por hardware (AV1 en la SHIELD) ya no pasa a ExoPlayer, que solo daba sonido: se queda en mpv. Si mpv arranca sin salida de audio con el passthrough activado, reintenta con el sonido decodificado.
+
+- 🔁 Copia automática semanal: la fila se puede seleccionar siempre. Mientras no haya una copia a mano, explica que hay que hacer antes una con «Archivo en este televisor».
+
+- 🪟 Rediseño de ventanas, paso 6: el menú de pulsación larga (canales, películas, series, guía) se abre al lado del elemento con foco y a su altura. Lo que quita o borra va al final, tras una línea, en el color de peligro (si no has reordenado tú el menú). En Alba (de día), las hojas y menús son blancos casi sin transparencia. Los avisos breves salen abajo a la izquierda, sin tapar el foco. Todo con «Ventanas: Nuevas»; «Como antes» lo deja como estaba.

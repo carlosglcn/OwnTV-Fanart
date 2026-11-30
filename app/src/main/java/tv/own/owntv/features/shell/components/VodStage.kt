@@ -818,7 +818,7 @@ internal fun VodOptionsMenu(
         )
         var previousGroup: Int? = null
         ordered.forEach { action ->
-            if (arrangedMenu.headings && action.group != previousGroup) StageGroupLabel(labels[action.group])
+            if (action.group != previousGroup) tv.own.owntv.ui.components.MenuGroupBreak(action.group, arrangedMenu.headings) { labels[it] }
             previousGroup = action.group
             StageMenuItem(
                 text = action.label, icon = action.icon, value = values[action.key],

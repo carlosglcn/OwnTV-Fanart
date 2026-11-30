@@ -1,6 +1,11 @@
 package tv.own.owntv.ui.components
 
+import androidx.compose.foundation.background
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.padding
 import androidx.compose.runtime.Composable
+import tv.own.owntv.ui.theme.mpx
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
@@ -52,5 +57,32 @@ fun arranged(menu: ContentMenu, actions: List<MenuAction>): ArrangedMenu {
     val guarded = actions.map { action ->
         if (action.key in tv.own.owntv.core.categorylock.GUARDED_MENU_ACTIONS) action.copy(onClick = { gate.run(action.onClick) }) else action
     }
-    return ArrangedMenu(arrange(menu, guarded, layout) { it.key }, layout.isShippedOrder(menu))
+    val shipped = layout.isShippedOrder(menu)
+    val ordered = arrange(menu, guarded, layout) { it.key }
+    // glcn (new windows): in the shipped order, what removes or deletes goes last, in a section of its own — never
+    // between the actions you use every day. A menu the person arranged keeps their order.
+    if (shipped && tv.own.owntv.glcn.WindowLook.isNew && ordered.any { it.destructive }) {
+        val (danger, rest) = ordered.partition { it.destructive }
+        return ArrangedMenu(rest + danger.map { it.copy(group = DANGER_GROUP) }, headings = true)
+    }
+    return ArrangedMenu(ordered, shipped)
+}
+
+/** glcn: the group of the removing actions moved to the end of a menu; it draws a thin line, not a heading. */
+const val DANGER_GROUP = -1
+
+/** glcn: what a menu draws where its group changes — the group's heading, or a thin line before the removing actions. */
+@Composable
+fun MenuGroupBreak(group: Int, headings: Boolean, label: (Int) -> String) {
+    if (group == DANGER_GROUP) {
+        androidx.compose.foundation.layout.Box(
+            androidx.compose.ui.Modifier
+                .padding(horizontal = 14.mpx, vertical = 8.mpx)
+                .fillMaxWidth()
+                .height(1.mpx)
+                .background(tv.own.owntv.ui.theme.StageColors.Ink.copy(alpha = 0.10f)),
+        )
+    } else if (headings) {
+        tv.own.owntv.ui.stage.StageGroupLabel(label(group))
+    }
 }
