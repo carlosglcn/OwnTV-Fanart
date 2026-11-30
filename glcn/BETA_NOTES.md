@@ -33,3 +33,5 @@ Versión de pruebas de OwnTV Fanart. Se instala al lado de la normal.
 - 🎬 Panel de películas: con la pestaña Capítulos, «Ajustes» ya no se corta en el borde (las pestañas se desplazan y van algo más juntas).
 
 - 🔎 Informe de reproducción: cuando una película parece congelada en mpv, apunta lo que mpv ve en ese momento (reloj, audio, caché, pausa) para encontrar la causa.
+
+- ⏭️ Un episodio que pasa de mpv a ExoPlayer ya no salta solo al siguiente: durante el minuto posterior al cambio, un «final» no se da por bueno. El informe apunta cada final de película o episodio (posición, duración y reproductor).
