@@ -389,7 +389,13 @@ internal fun CinemaPanel(
                 .clip(RoundedCornerShape(28.mpx)).background(Color(0xFF0E1113).copy(alpha = tv.own.owntv.glcn.PlayerGlass.shareNow(0.85f)))
                 .padding(28.mpx),
         ) {
-            Row(Modifier.focusGroup(), horizontalArrangement = Arrangement.spacedBy(6.mpx)) {
+            // glcn: with Chapters there are six tabs and the last one ("Settings") was cut off at the panel's edge — the
+            // row scrolls now (the focused tab is brought into view) and is a little tighter when it is that full.
+            val many = tabs.size > 5
+            Row(
+                Modifier.horizontalScroll(androidx.compose.foundation.rememberScrollState()).focusGroup(),
+                horizontalArrangement = Arrangement.spacedBy(if (many) 2.mpx else 6.mpx),
+            ) {
                 tabs.forEach { t ->
                     val selected = t == tab
                     StageSurface(
@@ -404,7 +410,7 @@ internal fun CinemaPanel(
                             stringResource(tabLabel(t)),
                             style = stageText(18, 700),
                             color = if (focused) stageAccent.onAccent else if (selected) Color.White else Color.White.copy(alpha = 0.6f),
-                            modifier = Modifier.padding(horizontal = 16.mpx),
+                            modifier = Modifier.padding(horizontal = if (many) 12.mpx else 16.mpx),
                             maxLines = 1,
                         )
                     }

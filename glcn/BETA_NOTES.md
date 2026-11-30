@@ -29,3 +29,5 @@ Versión de pruebas de OwnTV Fanart. Se instala al lado de la normal.
 - 🪟 Rediseño de ventanas, paso 5 (tarjetas): siguen con el anillo separado y crecen al tener el foco; en modo ligero ya no crecen (solo el anillo), para que el foco vaya más suelto en equipos modestos.
 
 - 🎬 Al retomar una película o un episodio con mpv ya no salta a ExoPlayer tras unos 30 s: la app lo daba por congelado porque mpv empieza en el fotograma clave anterior al punto guardado (unos segundos antes), aunque se estaba viendo bien. Ahora el avance se mide segundo a segundo.
+
+- 🎬 Panel de películas: con la pestaña Capítulos, «Ajustes» ya no se corta en el borde (las pestañas se desplazan y van algo más juntas).
