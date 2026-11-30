@@ -141,6 +141,7 @@ open class MainActivity : ComponentActivity() {
      * before the relock check is done: what it found sealed must not come back first.
      */
     private val onVisibility: (Boolean) -> Unit = { visible ->
+        tv.own.owntv.core.util.CrashRecorder.foreground = visible
         if (visible) shellViewModel.afterSealCheck { engines.onAppForegrounded() }
         else { shellViewModel.relockCategories(); engines.onAppBackgrounded() }
     }

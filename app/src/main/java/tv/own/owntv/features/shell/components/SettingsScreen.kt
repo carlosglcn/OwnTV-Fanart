@@ -1465,8 +1465,10 @@ fun SettingsScreen(
                 selectedRows.isEmpty() -> StageSettingsNote(stringResource(R.string.settings_quick_empty_title), stringResource(R.string.settings_quick_empty_hint))
                 else -> {
                     val (basic, advanced) = tiers
+                    val reveal = rememberReveal(selectedGroup, maxOf(basic.size, advanced.size))
                     val stageRows: @Composable (List<RootRow>) -> Unit = { rows ->
                         rows.forEachIndexed { i, row ->
+                            if (i >= reveal) return@forEachIndexed
                             row.heading?.let { heading ->
                                 val under = rows.drop(i).let { rest -> 1 + rest.drop(1).takeWhile { it.heading == null }.size }
                                 StageSettingsHeading(heading, under, first = i == 0)
@@ -3396,6 +3398,25 @@ private fun homeDimLabel(homeCoverDim: Int): Int = when (homeCoverDim) {
     2 -> R.string.glcn_home_dim_softer
     else -> R.string.glcn_home_dim_normal
 }
+
+/**
+ * glcn: how many of a page's rows are built so far. A group's page is built a few rows per frame — the ones in view
+ * first — instead of all at once: on a slow box a whole group in one frame froze the screen for up to a second.
+ */
+@Composable
+private fun rememberReveal(key: Any, total: Int): Int {
+    var shown by remember(key) { mutableIntStateOf(REVEAL_FIRST) }
+    LaunchedEffect(key, total) {
+        while (shown < total) {
+            androidx.compose.runtime.withFrameNanos { }
+            shown += REVEAL_STEP
+        }
+    }
+    return shown
+}
+
+private const val REVEAL_FIRST = 8
+private const val REVEAL_STEP = 6
 
 /** glcn: a page opens sliding in a little from the right as it fades up, the way iOS and Apple TV go one level down. */
 @Composable
