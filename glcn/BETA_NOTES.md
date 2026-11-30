@@ -37,3 +37,5 @@ Versión de pruebas de OwnTV Fanart. Se instala al lado de la normal.
 - ⏭️ Un episodio que pasa de mpv a ExoPlayer ya no salta solo al siguiente: durante el minuto posterior al cambio, un «final» no se da por bueno. El informe apunta cada final de película o episodio (posición, duración y reproductor).
 
 - ▶️ Un episodio o película ya vista empieza desde el principio. Antes «Continuar» lo abría en su último segundo: mpv se quedaba sin imagen, pasaba a ExoPlayer y este lo daba por terminado al momento.
+
+- 🎞️ Un vídeo que la TV no decodifica por hardware (AV1 en la SHIELD) ya no pasa a ExoPlayer, que solo daba sonido: se queda en mpv. Si mpv arranca sin salida de audio con el passthrough activado, reintenta con el sonido decodificado.
