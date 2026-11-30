@@ -35,3 +35,5 @@ Versión de pruebas de OwnTV Fanart. Se instala al lado de la normal.
 - 🔎 Informe de reproducción: cuando una película parece congelada en mpv, apunta lo que mpv ve en ese momento (reloj, audio, caché, pausa) para encontrar la causa.
 
 - ⏭️ Un episodio que pasa de mpv a ExoPlayer ya no salta solo al siguiente: durante el minuto posterior al cambio, un «final» no se da por bueno. El informe apunta cada final de película o episodio (posición, duración y reproductor).
+
+- ▶️ Un episodio o película ya vista empieza desde el principio. Antes «Continuar» lo abría en su último segundo: mpv se quedaba sin imagen, pasaba a ExoPlayer y este lo daba por terminado al momento.

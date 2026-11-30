@@ -740,7 +740,9 @@ class MovieViewModel(
 
     /** Saved resume position for [movie] (0 when none) — used by the screen to decide the prompt. */
     suspend fun savedPositionMs(movie: MovieEntity): Long =
-        currentProfileId()?.let { progressDao.get(it, MediaType.MOVIE, movie.id)?.positionMs ?: 0 } ?: 0
+        // glcn: a finished one (≥95 %, the credits saved as the end) starts again from the beginning — resuming at its
+        // last second left the player on the end with no picture, and the hand-over to ExoPlayer then "ended" it at once.
+        currentProfileId()?.let { p -> progressDao.get(p, MediaType.MOVIE, movie.id)?.takeUnless { it.durationMs > 0 && it.positionMs >= (it.durationMs * 0.95f).toLong() }?.positionMs ?: 0 } ?: 0
 
     /** Global "External player" toggle — screens must NOT open the fullscreen in-app player when on
      *  (mounting it spins up an mpv instance even though play() branched to the external app). */
