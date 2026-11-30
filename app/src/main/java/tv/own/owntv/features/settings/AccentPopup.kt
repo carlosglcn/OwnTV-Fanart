@@ -168,7 +168,7 @@ fun StageColorPopup(
                 Modifier
                     .padding(top = 210.mpx)
                     .width(1100.mpx)
-                    .stageGlass(30.mpx, overContent = true)
+                    .stageGlass(tv.own.owntv.glcn.WindowLook.radius(30.mpx), overContent = true)
                     .verticalScroll(rememberScrollState())
                     .padding(30.mpx),
                 horizontalArrangement = Arrangement.spacedBy(34.mpx),

@@ -378,9 +378,12 @@ internal fun CinemaPanel(
         if (chapters.size > 1) add(CinemaTab.CHAPTERS)
         add(CinemaTab.SETTINGS)
     }
+    // glcn (new windows): the same 24 from the edges as every sheet, and the remote's keys at the foot.
+    val look = tv.own.owntv.glcn.WindowLook.isNew
+    val edge = if (look) 24.mpx else 48.mpx
     Box(modifier.fillMaxSize()) {
         Column(
-            Modifier.align(Alignment.CenterEnd).padding(top = 48.mpx, bottom = 48.mpx, end = 48.mpx)
+            Modifier.align(Alignment.CenterEnd).padding(top = edge, bottom = edge, end = edge)
                 .width(PANEL_WIDTH.mpx).fillMaxHeight()
                 .graphicsLayer { translationX = (1f - slide.value) * 120.mpx.toPx(); alpha = slide.value }
                 .clip(RoundedCornerShape(28.mpx)).background(Color(0xFF0E1113).copy(alpha = tv.own.owntv.glcn.PlayerGlass.shareNow(0.85f)))
@@ -408,14 +411,17 @@ internal fun CinemaPanel(
                 }
             }
             Spacer(Modifier.height(22.mpx))
-            when (tab) {
-                CinemaTab.INFO -> InfoTab(info, tech, actions)
-                CinemaTab.AUDIO -> AudioTab(player, actions)
-                CinemaTab.SUBS -> SubsTab(player, actions)
-                CinemaTab.EPISODES -> EpisodesTab(episodes, episodeIndex, onPlayEpisode)
-                CinemaTab.CHAPTERS -> ChaptersTab(chapters, position, remember(player) { player.mediaSource() }, info.backdropUrl) { player.seekBy(it - position()) }
-                CinemaTab.SETTINGS -> SettingsTab(player, actions)
+            Box(Modifier.weight(1f)) {
+                when (tab) {
+                    CinemaTab.INFO -> InfoTab(info, tech, actions)
+                    CinemaTab.AUDIO -> AudioTab(player, actions)
+                    CinemaTab.SUBS -> SubsTab(player, actions)
+                    CinemaTab.EPISODES -> EpisodesTab(episodes, episodeIndex, onPlayEpisode)
+                    CinemaTab.CHAPTERS -> ChaptersTab(chapters, position, remember(player) { player.mediaSource() }, info.backdropUrl) { player.seekBy(it - position()) }
+                    CinemaTab.SETTINGS -> SettingsTab(player, actions)
+                }
             }
+            if (look) tv.own.owntv.glcn.WindowKeyHints(move = stringResource(R.string.glcn_key_all_ways), alwaysDark = true)
         }
     }
 }
@@ -432,7 +438,7 @@ private fun tabLabel(t: CinemaTab): Int = when (t) {
 /** One choosable row of the panel. */
 @Composable
 private fun PanelRow(text: String, onClick: () -> Unit, selected: Boolean = false, detail: String? = null, trailing: String? = null) {
-    StageSurface(onClick = onClick, radius = 14.mpx, modifier = Modifier.fillMaxWidth().heightIn(min = 56.mpx)) { focused ->
+    StageSurface(onClick = onClick, radius = if (tv.own.owntv.glcn.WindowLook.isNew) 16.mpx else 14.mpx, modifier = Modifier.fillMaxWidth().heightIn(min = 56.mpx)) { focused ->
         val ink = if (focused) stageAccent.onAccent else Color.White
         Row(Modifier.fillMaxWidth().padding(horizontal = 16.mpx, vertical = 10.mpx), verticalAlignment = Alignment.CenterVertically) {
             Column(Modifier.weight(1f)) {

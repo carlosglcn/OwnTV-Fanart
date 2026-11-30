@@ -59,7 +59,7 @@ fun SportsFilterPanel(state: MatchPageState, onFilter: (WatchFilter) -> Unit, on
             Column(
                 Modifier
                     .width(1020.mpx)
-                    .stageGlass(33.mpx, overContent = true)
+                    .stageGlass(tv.own.owntv.glcn.WindowLook.radius(33.mpx), overContent = true)
                     .trapAllFocusExit()
                     .focusGroup()
                     .verticalScroll(rememberScrollState())

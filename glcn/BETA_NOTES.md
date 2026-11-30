@@ -23,3 +23,5 @@ Versión de pruebas de OwnTV Fanart. Se instala al lado de la normal.
 - 🪟 Rediseño de ventanas, paso 2 (hojas laterales): las listas de opciones fuera de Ajustes y los menús del reproductor (audio, subtítulos, velocidad, temporizador, zoom, calidad, fuentes) entran desde la derecha a toda altura, con lo de detrás a la vista; la fila con foco es una píldora rellena con el acento y abajo van las teclas del mando. En modo accesible solo aparecen (sin deslizar); en modo ligero, sin sombra.
 
 - 🪟 Rediseño de ventanas, paso 3 (menús contextuales): filas algo más altas y redondeadas; lo que quita o borra (ocultar, quitar del historial, quitar de la categoría o de Seguir viendo, borrar subtítulos) en el color de peligro.
+
+- 🪟 Rediseño de ventanas, paso 4 (ventanas propias): el panel de películas y series (Información, Audio, Subtítulos…) a 24 de los bordes como las demás hojas, con filas redondeadas y las teclas del mando abajo; el selector de acento, el filtro de Deportes, los fondos de pantalla y los canales recientes con las mismas esquinas que el resto.

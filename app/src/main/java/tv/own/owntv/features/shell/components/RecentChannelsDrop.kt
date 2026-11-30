@@ -73,7 +73,7 @@ fun RecentChannelsDrop(
             Column(
                 Modifier.align(Alignment.TopEnd).padding(top = 100.mpx, end = 64.mpx).width(620.mpx)
                     .graphicsLayer { alpha = enter.value; translationY = (1f - enter.value) * -24.mpx.toPx() }
-                    .stageGlass(StageRadii.Sheet, overContent = true)
+                    .stageGlass(tv.own.owntv.glcn.WindowLook.radius(StageRadii.Sheet), overContent = true)
                     .padding(14.mpx)
                     // glcn: it closes the way you leave it — ◀ ▶, ▼ past the last channel, ▲ above the first — not only with Back.
                     .onPreviewKeyEvent { e ->

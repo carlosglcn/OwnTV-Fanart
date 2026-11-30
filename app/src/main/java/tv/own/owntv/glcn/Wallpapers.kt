@@ -502,7 +502,7 @@ private fun WallGallery(
             if (gate) GateMock(Modifier.align(Alignment.TopCenter).padding(top = 90.mpx))
             Column(
                 Modifier.align(Alignment.BottomCenter).fillMaxWidth().padding(horizontal = 40.mpx, vertical = 30.mpx)
-                    .stageGlass(30.mpx, overContent = true).trapAllFocusExit().focusGroup().padding(vertical = 22.mpx),
+                    .stageGlass(tv.own.owntv.glcn.WindowLook.radius(30.mpx), overContent = true).trapAllFocusExit().focusGroup().padding(vertical = 22.mpx),
                 verticalArrangement = Arrangement.spacedBy(10.mpx),
             ) {
                 Row(Modifier.padding(horizontal = 28.mpx), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(18.mpx)) {

@@ -41,6 +41,9 @@ object WindowLook {
         isNew = !(BuildConfig.GLCN_BETA && ctx.getSharedPreferences(PREFS, Context.MODE_PRIVATE).getBoolean(KEY, false))
     }
 
+    /** A window's corner: 28 everywhere in the new look, [previous] in the old one. */
+    fun radius(previous: androidx.compose.ui.unit.Dp): androidx.compose.ui.unit.Dp = if (isNew) 28.mpx else previous
+
     fun toggle(ctx: Context) {
         isNew = !isNew
         ctx.getSharedPreferences(PREFS, Context.MODE_PRIVATE).edit().putBoolean(KEY, !isNew).apply()
@@ -52,28 +55,29 @@ object WindowLook {
  * [move] = ◀ ▶ for a row of buttons, ▲ ▼ for a list; null leaves it out.
  */
 @Composable
-fun WindowKeyHints(move: String?, modifier: Modifier = Modifier) {
+fun WindowKeyHints(move: String?, modifier: Modifier = Modifier, alwaysDark: Boolean = false) {
     androidx.compose.foundation.layout.Column(modifier.fillMaxWidth().padding(top = 22.mpx)) {
-        androidx.compose.foundation.layout.Box(Modifier.fillMaxWidth().height(1.mpx).background(StageColors.Ink.copy(alpha = 0.08f)))
+        androidx.compose.foundation.layout.Box(Modifier.fillMaxWidth().height(1.mpx).background(if (alwaysDark) androidx.compose.ui.graphics.Color.White.copy(alpha = 0.08f) else StageColors.Ink.copy(alpha = 0.08f)))
         Row(
             Modifier.fillMaxWidth().padding(top = 14.mpx),
             horizontalArrangement = Arrangement.spacedBy(22.mpx),
             verticalAlignment = Alignment.CenterVertically,
         ) {
-            KeyHint(stringResource(R.string.glcn_key_ok), stringResource(R.string.glcn_keys_choose))
-            if (move != null) KeyHint(move, stringResource(R.string.glcn_keys_move))
-            KeyHint(stringResource(R.string.glcn_key_back), stringResource(R.string.glcn_keys_close))
+            KeyHint(stringResource(R.string.glcn_key_ok), stringResource(R.string.glcn_keys_choose), alwaysDark)
+            if (move != null) KeyHint(move, stringResource(R.string.glcn_keys_move), alwaysDark)
+            KeyHint(stringResource(R.string.glcn_key_back), stringResource(R.string.glcn_keys_close), alwaysDark)
         }
     }
 }
 
 @Composable
-private fun KeyHint(key: String, what: String) {
+private fun KeyHint(key: String, what: String, dark: Boolean) {
+    val white = androidx.compose.ui.graphics.Color.White
     Row(horizontalArrangement = Arrangement.spacedBy(8.mpx), verticalAlignment = Alignment.CenterVertically) {
         Text(
-            key, style = stageText(13, 800), color = StageColors.Body, maxLines = 1,
-            modifier = Modifier.background(StageColors.Ink.copy(alpha = 0.10f), RoundedCornerShape(6.mpx)).padding(horizontal = 8.mpx, vertical = 2.mpx),
+            key, style = stageText(13, 800), color = if (dark) white.copy(alpha = 0.85f) else StageColors.Body, maxLines = 1,
+            modifier = Modifier.background(if (dark) white.copy(alpha = 0.12f) else StageColors.Ink.copy(alpha = 0.10f), RoundedCornerShape(6.mpx)).padding(horizontal = 8.mpx, vertical = 2.mpx),
         )
-        Text(what, style = stageText(13, 700), color = StageColors.Dim, maxLines = 1, overflow = TextOverflow.Ellipsis)
+        Text(what, style = stageText(13, 700), color = if (dark) white.copy(alpha = 0.55f) else StageColors.Dim, maxLines = 1, overflow = TextOverflow.Ellipsis)
     }
 }
