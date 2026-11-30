@@ -95,6 +95,7 @@ class OwnTVApp : Application(), SingletonImageLoader.Factory, androidx.work.Conf
         if (tv.own.owntv.glcn.CrashScreen.isCrashProcess(this)) { super.onCreate(); return }
         // glcn: the app's Trakt keys (from the build; blank in a build without them, and then no Trakt row shows).
         tv.own.owntv.core.trakt.Trakt.configure(this, BuildConfig.TRAKT_CLIENT_ID, BuildConfig.TRAKT_CLIENT_SECRET)
+        tv.own.owntv.glcn.WindowLook.load(this) // glcn: new or previous windows (the beta can switch)
         // glcn: the report also tells how the live groups are filled (GroupsReport).
         tv.own.owntv.player.PlaybackErrorLog.extraSection = {
             listOfNotNull(tv.own.owntv.core.util.Perf.report(), tv.own.owntv.glcn.GroupsReport.build()).joinToString("\n\n")

@@ -389,9 +389,11 @@ fun StageButton(
     tinted: Boolean = false,
     /** A glyph after the label: the ▾ of "● Record ▾". */
     trailingIcon: OwnTVIcon? = null,
+    /** glcn: fully round ends — the redesigned windows' buttons. */
+    pill: Boolean = false,
 ) {
     val a = stageAccent
-    val r = StageRadii.Button
+    val r = if (pill) height / 2 else StageRadii.Button
     StageSurface(
         onClick = onClick,
         radius = r,

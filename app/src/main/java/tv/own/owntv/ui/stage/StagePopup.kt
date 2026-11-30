@@ -76,9 +76,14 @@ fun StagePopup(
     width: Dp = 880.mpx,
     scroll: Boolean = true,
     dismissOnBackPress: Boolean = true,
+    /** glcn (new windows): a tile before the title with the action's icon, in [iconTint] (Danger for what deletes). */
+    icon: OwnTVIcon? = null,
+    iconTint: Color? = null,
     buttons: (@Composable RowScope.() -> Unit)? = null,
     content: @Composable ColumnScope.() -> Unit = {},
 ) {
+    val look = tv.own.owntv.glcn.WindowLook.isNew
+    val radius = if (look) 28.mpx else 30.mpx
     OwnTVPopup(onDismissRequest = onDismiss, dismissOnBackPress = dismissOnBackPress, stageLayout = true) {
         val ime = LocalTvImeMetrics.current
         val density = LocalDensity.current
@@ -106,23 +111,26 @@ fun StagePopup(
                     .width(width.coerceAtMost(maxWidth - edge * 2))
                     .heightIn(max = room.coerceAtLeast(120.mpx))
                     // glcn: a popup floats at the raised height (soft shadow), over the page at card height.
-                    .shadow(tv.own.owntv.ui.theme.StageElevation.RAISED, androidx.compose.foundation.shape.RoundedCornerShape(30.mpx), ambientColor = androidx.compose.ui.graphics.Color.Black.copy(alpha = 0.3f), spotColor = androidx.compose.ui.graphics.Color.Black.copy(alpha = 0.3f))
-                    .stageGlass(30.mpx, overContent = true)
+                    .shadow(tv.own.owntv.ui.theme.StageElevation.RAISED, androidx.compose.foundation.shape.RoundedCornerShape(radius), ambientColor = androidx.compose.ui.graphics.Color.Black.copy(alpha = 0.3f), spotColor = androidx.compose.ui.graphics.Color.Black.copy(alpha = 0.3f))
+                    .stageGlass(radius, overContent = true)
                     .then(if (scroll) Modifier.verticalScroll(rememberScrollState()) else Modifier)
-                    .padding(30.mpx),
+                    .then(if (look) Modifier.padding(start = 36.mpx, end = 36.mpx, top = 36.mpx, bottom = 26.mpx) else Modifier.padding(30.mpx)),
             ) {
-                StagePopupHeading(title, eyebrow, eyebrowAccent, eyebrowIcon, body)
+                if (look) NewPopupHeading(title, eyebrow, eyebrowAccent, eyebrowIcon, body, icon, iconTint)
+                else StagePopupHeading(title, eyebrow, eyebrowAccent, eyebrowIcon, body)
                 // Text given no style of its own reads as the popup's body text.
                 // glcn: a menu's items share one focus box that glides between them.
                 if (scroll) tv.own.owntv.glcn.SlideFocusHost { Column { androidx.tv.material3.ProvideTextStyle(stageText(19, 500)) { content() } } }
                 else androidx.tv.material3.ProvideTextStyle(stageText(19, 500)) { content() }
                 if (buttons != null) {
                     Row(
-                        Modifier.fillMaxWidth().padding(top = 24.mpx),
-                        horizontalArrangement = Arrangement.spacedBy(14.mpx, Alignment.End),
+                        Modifier.fillMaxWidth().padding(top = if (look) 28.mpx else 24.mpx),
+                        horizontalArrangement = Arrangement.spacedBy(if (look) 12.mpx else 14.mpx, Alignment.End),
                         verticalAlignment = Alignment.CenterVertically,
                         content = buttons,
                     )
+                    // glcn (new windows): the remote's keys that work here.
+                    if (look) tv.own.owntv.glcn.WindowKeyHints(move = androidx.compose.ui.res.stringResource(tv.own.owntv.R.string.glcn_key_left_right))
                 }
             }
         }
@@ -155,9 +163,12 @@ fun StageConfirm(
     androidx.compose.runtime.LaunchedEffect(Unit) { kotlinx.coroutines.delay(60); runCatching { first.requestFocus() }; kotlinx.coroutines.delay(500); armed = true }
     StagePopup(
         onDismiss = onBack, title = title, body = body, eyebrow = eyebrow, width = width, modifier = modifier,
+        // glcn (new windows): what a mis-press must not trigger is flagged with a warning tile in Danger.
+        icon = if (focusCancel) OwnTVIcon.WARNING else null, iconTint = if (focusCancel) StageColors.Danger else null,
         buttons = {
-            StageButton(cancel, onClick = { if (armed) onCancel() }, height = 56.mpx, textSize = 19, modifier = if (focusCancel) Modifier.focusRequester(first) else Modifier)
-            StageButton(confirm, onClick = { if (armed) onConfirm() }, height = 56.mpx, textSize = 19, tinted = true, modifier = if (focusCancel) Modifier else Modifier.focusRequester(first))
+            val look = tv.own.owntv.glcn.WindowLook.isNew
+            StageButton(cancel, onClick = { if (armed) onCancel() }, height = if (look) 52.mpx else 56.mpx, textSize = if (look) 18 else 19, pill = look, modifier = if (focusCancel) Modifier.focusRequester(first) else Modifier)
+            StageButton(confirm, onClick = { if (armed) onConfirm() }, height = if (look) 52.mpx else 56.mpx, textSize = if (look) 18 else 19, tinted = true, pill = look, modifier = if (focusCancel) Modifier else Modifier.focusRequester(first))
         },
     )
 }
@@ -175,8 +186,56 @@ fun StageNotice(
     androidx.compose.runtime.LaunchedEffect(Unit) { kotlinx.coroutines.delay(60); runCatching { first.requestFocus() } }
     StagePopup(
         onDismiss = onDismiss, title = title, body = body, eyebrow = eyebrow, width = 760.mpx,
-        buttons = { StageButton(ok, onClick = onDismiss, height = 56.mpx, textSize = 19, tinted = true, modifier = Modifier.focusRequester(first)) },
+        buttons = {
+            val look = tv.own.owntv.glcn.WindowLook.isNew
+            StageButton(ok, onClick = onDismiss, height = if (look) 52.mpx else 56.mpx, textSize = if (look) 18 else 19, tinted = true, pill = look, modifier = Modifier.focusRequester(first))
+        },
     )
+}
+
+/**
+ * glcn: the redesigned heading — an optional icon tile beside the eyebrow (13/800, spaced) and the title in the display
+ * face (34), then the body at 17 in the body colour.
+ */
+@Composable
+private fun NewPopupHeading(title: String?, eyebrow: String?, accent: Boolean, eyebrowIcon: OwnTVIcon?, body: String?, icon: OwnTVIcon?, iconTint: Color?) {
+    val a = stageAccent
+    Row(horizontalArrangement = Arrangement.spacedBy(14.mpx), verticalAlignment = Alignment.CenterVertically) {
+        if (icon != null) {
+            val tint = iconTint ?: a.accent
+            Box(
+                Modifier.size(48.mpx).background(tint.copy(alpha = 0.16f), androidx.compose.foundation.shape.RoundedCornerShape(14.mpx)),
+                contentAlignment = Alignment.Center,
+            ) { OwnTVIcon(icon, tint, Modifier.size(24.mpx)) }
+        }
+        Column {
+            if (eyebrow != null) {
+                Row(horizontalArrangement = Arrangement.spacedBy(8.mpx), verticalAlignment = Alignment.CenterVertically) {
+                    if (eyebrowIcon != null) OwnTVIcon(eyebrowIcon, if (accent) a.accent else StageColors.Dim, Modifier.size(16.mpx))
+                    Text(
+                        if (accent) eyebrow else eyebrow.uppercase(),
+                        style = if (accent) stageText(16, 700) else stageText(13, 800, 0.14.em),
+                        color = if (accent) a.accent else StageColors.Dim,
+                        maxLines = 1, overflow = TextOverflow.Ellipsis,
+                    )
+                }
+            }
+            if (title != null) {
+                Text(
+                    title, style = tv.own.owntv.ui.theme.stageDisplay(34, 600), color = StageColors.Text,
+                    maxLines = 2, overflow = TextOverflow.Ellipsis,
+                    modifier = Modifier.padding(top = if (eyebrow != null) 2.mpx else 0.mpx),
+                )
+            }
+        }
+    }
+    if (body != null) {
+        Text(
+            body, style = stageText(17, 500).copy(lineHeight = (17 * 1.5f).mpxSp), color = StageColors.Body,
+            modifier = Modifier.padding(top = 16.mpx),
+        )
+    }
+    if (title != null || body != null || eyebrow != null) Box(Modifier.height(20.mpx))
 }
 
 @Composable

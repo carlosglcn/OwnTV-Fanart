@@ -200,4 +200,13 @@
     <string name="glcn_auto_backup_title">Weekly automatic backup</string>
     <string name="glcn_auto_backup_need">Save one backup to a folder first: the automatic one repeats its folder, contents and profiles.</string>
     <string name="glcn_auto_backup_desc">Every week into %1$s, without a password. The last 5 are kept; backups you save yourself are never deleted.</string>
+    <string name="glcn_windows_label">Windows</string>
+    <string name="glcn_windows_new">New</string>
+    <string name="glcn_windows_previous">Previous</string>
+    <string name="glcn_key_ok" translatable="false">OK</string>
+    <string name="glcn_key_left_right" translatable="false">◀ ▶</string>
+    <string name="glcn_key_back">Back</string>
+    <string name="glcn_keys_choose">Choose</string>
+    <string name="glcn_keys_move">Move</string>
+    <string name="glcn_keys_close">Close</string>
 </resources>
