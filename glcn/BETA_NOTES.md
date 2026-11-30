@@ -27,3 +27,5 @@ Versión de pruebas de OwnTV Fanart. Se instala al lado de la normal.
 - 🪟 Rediseño de ventanas, paso 4 (ventanas propias): el panel de películas y series (Información, Audio, Subtítulos…) a 24 de los bordes como las demás hojas, con filas redondeadas y las teclas del mando abajo; el selector de acento, el filtro de Deportes, los fondos de pantalla y los canales recientes con las mismas esquinas que el resto.
 
 - 🪟 Rediseño de ventanas, paso 5 (tarjetas): siguen con el anillo separado y crecen al tener el foco; en modo ligero ya no crecen (solo el anillo), para que el foco vaya más suelto en equipos modestos.
+
+- 🎬 Al retomar una película o un episodio con mpv ya no salta a ExoPlayer tras unos 30 s: la app lo daba por congelado porque mpv empieza en el fotograma clave anterior al punto guardado (unos segundos antes), aunque se estaba viendo bien. Ahora el avance se mide segundo a segundo.
