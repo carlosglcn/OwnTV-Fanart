@@ -13,3 +13,5 @@ Versión de pruebas de OwnTV Fanart. Se instala al lado de la normal.
 - 🖼️ **No more blocky backdrops** — a small guide picture stretched across the screen showed as big pixel blocks; it is softened now, and backdrops always load in full colour (the light mode's banding is gone there).
 - ⚡ **Settings opens a group without freezing** — a group's page is built a few rows per frame, the ones in view first, instead of all at once (on slow boxes that froze the screen for up to a second).
 - 🔎 **Playback report: how the app ended, on Android 10 and older too** — a run that ended without closing is noted with the time, the screen and whether it was in use, so a freeze the system closed can be told from a normal clean-up.
+
+- 🗂️ Las copias de seguridad que guardas en una carpeta llevan fecha y hora en el nombre (`owntv-backup-2026-11-30_1938.own`): ya no sustituyen a la anterior. La app original también las restaura.

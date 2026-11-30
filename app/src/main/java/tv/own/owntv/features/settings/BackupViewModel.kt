@@ -151,7 +151,7 @@ class BackupViewModel(
     fun export(folder: File, sections: Set<BackupManager.Section>, backupPassword: String?, profileIds: Set<Long>) {
         viewModelScope.launch {
             _state.value = State.Working
-            backup.export(folder, sections, backupPassword, profileIds).fold(
+            backup.export(folder, sections, backupPassword, profileIds, dated = true).fold( // glcn: dated file name
                 onSuccess = {
                     _state.value = State.Done(DoneKind.EXPORTED, path = it, passwordsOmitted = backupPassword.isNullOrBlank())
                 },
