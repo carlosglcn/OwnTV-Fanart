@@ -69,6 +69,7 @@ internal fun PickerDialog(
         body = subtitle,
         width = if (descriptions.isEmpty() && optionPreview == null) 760.mpx else 880.mpx,
         scroll = false,
+        sheet = true, // glcn: new windows — a list is a sheet at the side
     ) {
         if (searchable) {
             tv.own.owntv.ui.stage.StageSearchField(

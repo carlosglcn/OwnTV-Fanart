@@ -19,3 +19,5 @@ Versión de pruebas de OwnTV Fanart. Se instala al lado de la normal.
 - 🔁 Copia automática semanal (Ajustes › Copia de seguridad, desactivada al principio): repite la carpeta, el contenido y los perfiles de tu última copia a mano, sin contraseña, en la subcarpeta OwnTV-auto; se guardan las 5 últimas y las tuyas no se borran nunca.
 
 - 🪟 Rediseño de ventanas, paso 1 (confirmaciones y avisos): esquinas 28, título con la letra de títulos, icono junto al título según la acción (salir, avisos en ámbar), botones en píldora y pie con las teclas del mando. Solo en la beta: Más › Acerca de › «Ventanas: Nuevas / Como antes» para compararlas.
+
+- 🪟 Rediseño de ventanas, paso 2 (hojas laterales): las listas de opciones fuera de Ajustes y los menús del reproductor (audio, subtítulos, velocidad, temporizador, zoom, calidad, fuentes) entran desde la derecha a toda altura, con lo de detrás a la vista; la fila con foco es una píldora rellena con el acento y abajo van las teclas del mando. En modo accesible solo aparecen (sin deslizar); en modo ligero, sin sombra.

@@ -11,6 +11,7 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.RowScope
+import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
@@ -26,6 +27,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.graphics.luminance
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.shadow
+import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.input.key.onPreviewKeyEvent
 import androidx.compose.ui.input.key.key
 import androidx.compose.ui.input.key.type
@@ -55,6 +57,9 @@ import tv.own.owntv.ui.theme.stageText
  */
 val LocalPopupEyebrow = staticCompositionLocalOf<String?> { null }
 
+/** glcn: true inside the focused row of a redesigned popup, whose fill is the accent — icons there take its ink. */
+val LocalPopupRowLit = androidx.compose.runtime.compositionLocalOf { false }
+
 /**
  * The Stage popup: the wash over the screen, one glass panel (radius 30, padding
  * 30) with the eyebrow 15/800, the title 38/800 and a muted 18 px text, then [content], then [buttons]
@@ -79,6 +84,11 @@ fun StagePopup(
     /** glcn (new windows): a tile before the title with the action's icon, in [iconTint] (Danger for what deletes). */
     icon: OwnTVIcon? = null,
     iconTint: Color? = null,
+    /**
+     * glcn (new windows): a list or a menu — drawn as a sheet down the right-hand side, the full height, sliding in, so
+     * what it acts on stays in view. Centred as before while the TV keyboard is up.
+     */
+    sheet: Boolean = false,
     buttons: (@Composable RowScope.() -> Unit)? = null,
     content: @Composable ColumnScope.() -> Unit = {},
 ) {
@@ -100,8 +110,14 @@ fun StagePopup(
                     !armed
                 }
                 .trapAllFocusExit().focusGroup(),
-            contentAlignment = if (ime.visible) Alignment.TopCenter else Alignment.Center,
+            contentAlignment = if (ime.visible) Alignment.TopCenter else if (look && sheet) Alignment.CenterEnd else Alignment.Center,
         ) {
+            if (look && sheet && !ime.visible) {
+                NewSheet(width, radius, scroll, buttons, content) {
+                    NewPopupHeading(title, eyebrow, eyebrowAccent, eyebrowIcon, body, icon, iconTint)
+                }
+                return@BoxWithConstraints
+            }
             val edge = 40.mpx
             // Room above the keyboard, less a gap; the whole height when it is down.
             val room = if (ime.visible) with(density) { ime.keyboardTopPx.toDp() } - edge - 24.mpx else maxHeight - edge * 2
@@ -193,6 +209,59 @@ fun StageNotice(
             StageButton(ok, onClick = onDismiss, height = if (look) 52.mpx else 56.mpx, textSize = if (look) 18 else 19, tinted = true, pill = look, modifier = Modifier.focusRequester(first))
         },
     )
+}
+
+/**
+ * glcn: the redesigned sheet — the full height at the right, 24 from the edges, at most 620 wide. It slides in from the
+ * right in 0.25 s (only fades in accessible mode) on the GPU layer, so nothing behind it is laid out again. The heading and
+ * [content] take the room above the remote's keys, which sit at the foot. Lite mode: no shadow.
+ */
+@Composable
+private fun NewSheet(
+    width: Dp,
+    radius: Dp,
+    scroll: Boolean,
+    buttons: (@Composable RowScope.() -> Unit)?,
+    content: @Composable ColumnScope.() -> Unit,
+    heading: @Composable ColumnScope.() -> Unit,
+) {
+    val enter = androidx.compose.runtime.remember { androidx.compose.animation.core.Animatable(0f) }
+    androidx.compose.runtime.LaunchedEffect(Unit) {
+        enter.animateTo(1f, androidx.compose.animation.core.tween(250, easing = androidx.compose.animation.core.FastOutSlowInEasing))
+    }
+    val slide = !tv.own.owntv.glcn.Accessible.on
+    val shape = androidx.compose.foundation.shape.RoundedCornerShape(radius)
+    Column(
+        Modifier
+            .padding(24.mpx)
+            .width(width.coerceAtMost(620.mpx))
+            .fillMaxHeight()
+            .graphicsLayer {
+                alpha = enter.value
+                if (slide) translationX = (1f - enter.value) * 64.mpx.toPx()
+            }
+            .then(
+                if (tv.own.owntv.glcn.LowRam.on) Modifier
+                else Modifier.shadow(tv.own.owntv.ui.theme.StageElevation.RAISED, shape, ambientColor = Color.Black.copy(alpha = 0.3f), spotColor = Color.Black.copy(alpha = 0.3f)),
+            )
+            .stageGlass(radius, overContent = true)
+            .padding(start = 26.mpx, end = 26.mpx, top = 34.mpx, bottom = 22.mpx),
+    ) {
+        Column(Modifier.weight(1f).then(if (scroll) Modifier.verticalScroll(rememberScrollState()) else Modifier)) {
+            heading()
+            if (scroll) tv.own.owntv.glcn.SlideFocusHost { Column { androidx.tv.material3.ProvideTextStyle(stageText(19, 500)) { content() } } }
+            else androidx.tv.material3.ProvideTextStyle(stageText(19, 500)) { content() }
+            if (buttons != null) {
+                Row(
+                    Modifier.fillMaxWidth().padding(top = 24.mpx),
+                    horizontalArrangement = Arrangement.spacedBy(12.mpx, Alignment.End),
+                    verticalAlignment = Alignment.CenterVertically,
+                    content = buttons,
+                )
+            }
+        }
+        tv.own.owntv.glcn.WindowKeyHints(move = androidx.compose.ui.res.stringResource(tv.own.owntv.R.string.glcn_key_up_down))
+    }
 }
 
 /**
@@ -295,20 +364,23 @@ fun StagePopupOption(
         onClick = onClick,
         radius = 18.mpx,
         modifier = modifier.fillMaxWidth().heightIn(min = if (subtitle != null) 76.mpx else 62.mpx).alpha(if (enabled) 1f else 0.45f),
-        focusStyle = StageFocus.FX,
+        // glcn (new windows): the focused row is a filled pill in the accent, its text in the accent's ink.
+        focusStyle = if (tv.own.owntv.glcn.WindowLook.isNew) StageFocus.FILLED else StageFocus.FX,
         enabled = enabled,
         onLongClick = onLongClick,
     ) { focused ->
+        val lit = focused && tv.own.owntv.glcn.WindowLook.isNew
         Row(
             Modifier.fillMaxWidth().padding(horizontal = 22.mpx, vertical = 10.mpx),
             horizontalArrangement = Arrangement.spacedBy(18.mpx),
             verticalAlignment = Alignment.CenterVertically,
         ) {
-            leading?.invoke(this, focused)
+            androidx.compose.runtime.CompositionLocalProvider(LocalPopupRowLit provides lit) { leading?.invoke(this, focused) }
             Column(Modifier.weight(1f)) {
                 Text(
                     title, style = stageText(21, 600),
                     color = when {
+                        lit -> a.onAccent
                         danger -> StageColors.Danger
                         chosen && !focused -> a.accent
                         else -> StageColors.Text
@@ -316,11 +388,11 @@ fun StagePopupOption(
                     maxLines = 1, overflow = TextOverflow.Ellipsis,
                 )
                 if (subtitle != null) {
-                    Text(subtitle, style = stageText(15, 500), color = StageColors.Muted, maxLines = 2, overflow = TextOverflow.Ellipsis)
+                    Text(subtitle, style = stageText(15, 500), color = if (lit) a.onAccent.copy(alpha = 0.75f) else StageColors.Muted, maxLines = 2, overflow = TextOverflow.Ellipsis)
                 }
             }
             if (value != null) {
-                Text("$value ›", style = stageText(18, 700), color = a.ink, maxLines = 1, overflow = TextOverflow.Ellipsis)
+                Text("$value ›", style = stageText(18, 700), color = if (lit) a.onAccent else a.ink, maxLines = 1, overflow = TextOverflow.Ellipsis)
             }
             androidx.compose.runtime.CompositionLocalProvider(LocalStageLit provides stageLit(focused)) { trailing?.invoke(this, focused) }
         }
@@ -362,8 +434,9 @@ fun StagePopupCheck(on: Boolean, focused: Boolean) {
 
 /** A popup row's icon, 21 px in text colour, as the Navigation popup draws them. */
 @Composable
-fun StagePopupIcon(icon: OwnTVIcon, tint: Color = StageColors.Text) {
-    OwnTVIcon(icon, tint, Modifier.size(21.mpx))
+fun StagePopupIcon(icon: OwnTVIcon, tint: Color? = null) {
+    // glcn: on a filled (new windows) focused row the icon takes the accent's ink, like the text.
+    OwnTVIcon(icon, tint ?: if (LocalPopupRowLit.current) stageAccent.onAccent else StageColors.Text, Modifier.size(21.mpx))
 }
 
 /** The 1 px line between a popup's parts. */

@@ -209,4 +209,5 @@
     <string name="glcn_keys_choose">Choose</string>
     <string name="glcn_keys_move">Move</string>
     <string name="glcn_keys_close">Close</string>
+    <string name="glcn_key_up_down" translatable="false">▲ ▼</string>
 </resources>
