@@ -822,7 +822,7 @@ internal fun VodOptionsMenu(
             previousGroup = action.group
             StageMenuItem(
                 text = action.label, icon = action.icon, value = values[action.key],
-                enabled = action.key !in disabled, onClick = action.onClick,
+                enabled = action.key !in disabled, onClick = action.onClick, danger = action.destructive,
                 modifier = if (action.key == focusKey) Modifier.focusRequester(focus) else Modifier,
             )
         }

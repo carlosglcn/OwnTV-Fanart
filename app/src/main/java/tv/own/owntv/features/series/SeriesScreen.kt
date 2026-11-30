@@ -1303,7 +1303,7 @@ private fun SeriesGrid(
                 add(MenuAction("strip_watched", stringResource(R.string.glcn_mark_series_watched), OwnTVIcon.CHECK, group = VodGroupWatch) {
                     vm.markShowWatched(s); contextSeries = null
                 })
-                add(MenuAction("strip_remove", stringResource(R.string.glcn_remove_from_continue), OwnTVIcon.EYE_OFF, group = VodGroupWatch) {
+                add(MenuAction("strip_remove", stringResource(R.string.glcn_remove_from_continue), OwnTVIcon.EYE_OFF, destructive = true, group = VodGroupWatch) {
                     vm.dismissFromStrip(context, fromStrip); contextSeries = null
                 })
             }
@@ -1331,7 +1331,7 @@ private fun SeriesGrid(
                     vm.markShowWatched(s, !showSeen); contextSeries = null
                 })
             }
-            add(MenuAction("remove_history", stringResource(R.string.content_remove_history), OwnTVIcon.HISTORY, group = VodGroupLibrary) {
+            add(MenuAction("remove_history", stringResource(R.string.content_remove_history), OwnTVIcon.HISTORY, destructive = true, group = VodGroupLibrary) {
                 vm.removeFromHistory(s.id); contextSeries = null
             })
             if (canMove) {
@@ -1351,7 +1351,7 @@ private fun SeriesGrid(
                     contextSeries = null
                 })
             }
-            add(MenuAction("hide", stringResource(R.string.common_hide), OwnTVIcon.EYE_OFF, group = VodGroupOrganise) { vm.hideSeries(s); contextSeries = null })
+            add(MenuAction("hide", stringResource(R.string.common_hide), OwnTVIcon.EYE_OFF, destructive = true, group = VodGroupOrganise) { vm.hideSeries(s); contextSeries = null })
             add(MenuAction("tmdb_details", stringResource(R.string.content_series_details), OwnTVIcon.INFO, group = VodGroupDetails) {
                 if (cacheForS != null) { contextSeries = null; detailsSeries = s }
             })
@@ -2202,7 +2202,7 @@ private fun EpisodeView(
             add(MenuAction(tv.own.owntv.core.menu.CHECK_THEINTRODB_ACTION, stringResource(R.string.content_check_theintrodb), OwnTVIcon.SKIP_NEXT, group = VodGroupDetails) {
                 contextEpisode = null; tv.own.owntv.features.settings.TheIntroDbCheckRequests.series(series, ep)
             })
-            add(MenuAction("delete_subtitles", stringResource(R.string.content_delete_subtitles), OwnTVIcon.SUBTITLE, group = VodGroupDetails) {
+            add(MenuAction("delete_subtitles", stringResource(R.string.content_delete_subtitles), OwnTVIcon.SUBTITLE, destructive = true, group = VodGroupDetails) {
                 if (contextEpisodeSubs.isNotEmpty()) showEpisodeDeleteSubs = true
             })
         }
@@ -2264,7 +2264,7 @@ private fun EpisodeView(
             add(MenuAction("download", stringResource(R.string.content_download_all_episodes), OwnTVIcon.DOWNLOADS, group = VodGroupLibrary) {
                 vm.askBulkDownload(series, null); close()
             })
-            add(MenuAction("remove_history", stringResource(R.string.content_remove_history), OwnTVIcon.HISTORY, group = VodGroupLibrary) {
+            add(MenuAction("remove_history", stringResource(R.string.content_remove_history), OwnTVIcon.HISTORY, destructive = true, group = VodGroupLibrary) {
                 vm.removeFromHistory(series.id); close()
             })
             add(MenuAction("tmdb_details", stringResource(R.string.content_series_details), OwnTVIcon.INFO, group = VodGroupDetails) {

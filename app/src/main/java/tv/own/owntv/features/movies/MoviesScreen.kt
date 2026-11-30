@@ -1281,7 +1281,7 @@ fun MoviesScreen(
         val fromStrip = stripMenuId == m.id
         val actions = buildList {
             // glcn: from a card of Keep watching — out of the strip for good ("seen" is further down, as on any film).
-            if (fromStrip) add(MenuAction("strip_remove", stringResource(R.string.glcn_remove_from_continue), OwnTVIcon.EYE_OFF, group = VodGroupWatch) {
+            if (fromStrip) add(MenuAction("strip_remove", stringResource(R.string.glcn_remove_from_continue), OwnTVIcon.EYE_OFF, destructive = true, group = VodGroupWatch) {
                 vm.dismissFromStrip(context, m); contextMovie = null
             })
             // glcn: the trailer playing behind the page — its sound, for remotes without Play/Pause.
@@ -1310,7 +1310,7 @@ fun MoviesScreen(
                 // Idempotent: don't re-queue an existing download — nudge to the Downloads menu.
                 if (alreadyDownloaded) toast.show(alreadyDownloadedMessage) else vm.download(m)
             })
-            add(MenuAction("remove_history", stringResource(R.string.content_remove_history), OwnTVIcon.HISTORY, group = VodGroupLibrary) {
+            add(MenuAction("remove_history", stringResource(R.string.content_remove_history), OwnTVIcon.HISTORY, destructive = true, group = VodGroupLibrary) {
                 vm.removeFromHistory(m.id); contextMovie = null
             })
             if (canMove) {
@@ -1330,7 +1330,7 @@ fun MoviesScreen(
                     contextMovie = null
                 })
             }
-            add(MenuAction("hide", stringResource(R.string.common_hide), OwnTVIcon.EYE_OFF, group = VodGroupOrganise) { vm.hideMovie(m); contextMovie = null })
+            add(MenuAction("hide", stringResource(R.string.common_hide), OwnTVIcon.EYE_OFF, destructive = true, group = VodGroupOrganise) { vm.hideMovie(m); contextMovie = null })
             add(MenuAction("tmdb_details", stringResource(R.string.content_movie_details), OwnTVIcon.INFO, group = VodGroupDetails) {
                 if (cacheForM != null) { contextMovie = null; detailsMovie = m }
             })
@@ -1348,7 +1348,7 @@ fun MoviesScreen(
             add(MenuAction(tv.own.owntv.core.menu.CHECK_THEINTRODB_ACTION, stringResource(R.string.content_check_theintrodb), OwnTVIcon.SKIP_NEXT, group = VodGroupDetails) {
                 contextMovie = null; tv.own.owntv.features.settings.TheIntroDbCheckRequests.movie(m)
             })
-            add(MenuAction("delete_subtitles", stringResource(R.string.content_delete_subtitles), OwnTVIcon.SUBTITLE, group = VodGroupDetails) {
+            add(MenuAction("delete_subtitles", stringResource(R.string.content_delete_subtitles), OwnTVIcon.SUBTITLE, destructive = true, group = VodGroupDetails) {
                 if (contextMovieSubs.isNotEmpty()) showDeleteSubs = true
             })
         }

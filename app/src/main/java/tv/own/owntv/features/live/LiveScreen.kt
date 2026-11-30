@@ -2040,8 +2040,8 @@ private fun ChannelContextMenu(
         add(MenuAction("play_external", stringResource(R.string.content_play_external_short), OwnTVIcon.EXTERNAL, group = watch, onClick = onPlayExternal))
         add(MenuAction("favourite", if (isFavorite) stringResource(R.string.content_remove_favourite) else stringResource(R.string.content_add_favourite), OwnTVIcon.FAVORITE, group = chan, onClick = onToggleFavorite))
         add(MenuAction("rename", stringResource(R.string.content_rename), OwnTVIcon.PENCIL, group = chan, onClick = onRename))
-        add(MenuAction("hide", stringResource(R.string.content_hide_channel), OwnTVIcon.EYE_OFF, group = chan, onClick = onHide))
-        if (isHistory) add(MenuAction("remove_history", stringResource(R.string.content_remove_history), OwnTVIcon.HISTORY, group = chan, onClick = onRemoveFromHistory))
+        add(MenuAction("hide", stringResource(R.string.content_hide_channel), OwnTVIcon.EYE_OFF, destructive = true, group = chan, onClick = onHide))
+        if (isHistory) add(MenuAction("remove_history", stringResource(R.string.content_remove_history), OwnTVIcon.HISTORY, destructive = true, group = chan, onClick = onRemoveFromHistory))
         add(MenuAction("match_epg", stringResource(R.string.content_match_epg), OwnTVIcon.EPG, group = guide, onClick = onMatchEpg))
         add(MenuAction("epg_offset", stringResource(R.string.content_epg_time_offset), OwnTVIcon.CLOCK, group = guide, onClick = onEpgOffset))
         if (canMove) {
@@ -2053,7 +2053,7 @@ private fun ChannelContextMenu(
         }
         onMoveToGroup?.let { add(MenuAction("move_to_group", stringResource(R.string.glcn_favgroup_move), OwnTVIcon.FOLDER, group = organise, onClick = it)) }
         if (onRemoveFromCategory != null) {
-            add(MenuAction("remove_from_category", stringResource(R.string.content_remove_from_category), OwnTVIcon.CLOSE, group = organise, onClick = onRemoveFromCategory))
+            add(MenuAction("remove_from_category", stringResource(R.string.content_remove_from_category), OwnTVIcon.CLOSE, destructive = true, group = organise, onClick = onRemoveFromCategory))
         }
     }
     val values = mapOf("catchup" to catchupValue, "match_epg" to matchValue, "epg_offset" to offsetValue)
@@ -2078,6 +2078,7 @@ private fun ChannelContextMenu(
                     icon = action.icon,
                     iconFilled = action.icon == OwnTVIcon.REC,
                     value = values[action.key],
+                    danger = action.destructive,
                     onClick = action.onClick,
                     modifier = if (index == 0) Modifier.focusRequester(focus) else Modifier,
                 )
@@ -2115,6 +2116,7 @@ private fun ChannelContextMenu(
                         icon = action.icon,
                         iconFilled = action.icon == OwnTVIcon.REC,
                         value = values[action.key],
+                        danger = action.destructive,
                         onClick = action.onClick,
                         modifier = if (index == 0) Modifier.focusRequester(focus) else Modifier,
                     )

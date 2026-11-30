@@ -792,12 +792,15 @@ fun StageMenuItem(
     enabled: Boolean = true,
     /** Drawn where the icon goes, for rows that lead with something else (a playlist mark). */
     leading: (@Composable () -> Unit)? = null,
+    /** glcn (new windows): what removes or deletes — its icon and words in the danger colour while idle. */
+    danger: Boolean = false,
 ) {
     val a = stageAccent
+    val look = tv.own.owntv.glcn.WindowLook.isNew
     StageSurface(
         onClick = onClick,
-        radius = StageRadii.MenuItem,
-        modifier = modifier.fillMaxWidth().height(50.mpx).alpha(if (enabled) 1f else 0.45f),
+        radius = if (look) 16.mpx else StageRadii.MenuItem,
+        modifier = modifier.fillMaxWidth().height(if (look) 54.mpx else 50.mpx).alpha(if (enabled) 1f else 0.45f),
         enabled = enabled,
     ) { focused ->
         Row(
@@ -805,7 +808,7 @@ fun StageMenuItem(
             horizontalArrangement = Arrangement.spacedBy(14.mpx),
             verticalAlignment = Alignment.CenterVertically,
         ) {
-            val on = if (focused) a.onAccent else null
+            val on = if (focused) a.onAccent else if (danger && look) StageColors.Danger else null
             if (icon != null) StageIcon(icon, on ?: StageColors.Muted, 21.mpx, iconFilled)
             leading?.invoke()
             Text(text, style = stageText(19, 600), color = on ?: StageColors.MenuItemText, maxLines = 1,

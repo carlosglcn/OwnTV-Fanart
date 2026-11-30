@@ -21,3 +21,5 @@ Versión de pruebas de OwnTV Fanart. Se instala al lado de la normal.
 - 🪟 Rediseño de ventanas, paso 1 (confirmaciones y avisos): esquinas 28, título con la letra de títulos, icono junto al título según la acción (salir, avisos en ámbar), botones en píldora y pie con las teclas del mando. Solo en la beta: Más › Acerca de › «Ventanas: Nuevas / Como antes» para compararlas.
 
 - 🪟 Rediseño de ventanas, paso 2 (hojas laterales): las listas de opciones fuera de Ajustes y los menús del reproductor (audio, subtítulos, velocidad, temporizador, zoom, calidad, fuentes) entran desde la derecha a toda altura, con lo de detrás a la vista; la fila con foco es una píldora rellena con el acento y abajo van las teclas del mando. En modo accesible solo aparecen (sin deslizar); en modo ligero, sin sombra.
+
+- 🪟 Rediseño de ventanas, paso 3 (menús contextuales): filas algo más altas y redondeadas; lo que quita o borra (ocultar, quitar del historial, quitar de la categoría o de Seguir viendo, borrar subtítulos) en el color de peligro.
