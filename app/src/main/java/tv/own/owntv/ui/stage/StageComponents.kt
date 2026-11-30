@@ -306,6 +306,8 @@ fun StageSurface(
 @Composable
 private fun Modifier.stageLift(focused: Boolean, style: StageFocus, episode: Boolean = false): Modifier {
     val lift = when {
+        // glcn: lite mode — the ring alone, no growing picture to redraw on every focus move.
+        tv.own.owntv.glcn.LowRam.on -> 1f
         episode -> 1.06f
         style == StageFocus.PRIMARY -> 1.04f
         style == StageFocus.POSTER -> 1.08f

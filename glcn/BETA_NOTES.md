@@ -25,3 +25,5 @@ Versión de pruebas de OwnTV Fanart. Se instala al lado de la normal.
 - 🪟 Rediseño de ventanas, paso 3 (menús contextuales): filas algo más altas y redondeadas; lo que quita o borra (ocultar, quitar del historial, quitar de la categoría o de Seguir viendo, borrar subtítulos) en el color de peligro.
 
 - 🪟 Rediseño de ventanas, paso 4 (ventanas propias): el panel de películas y series (Información, Audio, Subtítulos…) a 24 de los bordes como las demás hojas, con filas redondeadas y las teclas del mando abajo; el selector de acento, el filtro de Deportes, los fondos de pantalla y los canales recientes con las mismas esquinas que el resto.
+
+- 🪟 Rediseño de ventanas, paso 5 (tarjetas): siguen con el anillo separado y crecen al tener el foco; en modo ligero ya no crecen (solo el anillo), para que el foco vaya más suelto en equipos modestos.
