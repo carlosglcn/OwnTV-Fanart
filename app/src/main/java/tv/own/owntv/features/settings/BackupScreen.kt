@@ -285,6 +285,8 @@ fun BackupScreen(
             }
         }
 
+        GlcnAutoBackupRow(refreshKey = state)
+
         // What the last action did — the same sentences as before, in Stage type.
         val status = @Composable { text: String, color: Color -> Text(text, style = stageText(17, 500), color = color, modifier = Modifier.padding(top = 20.mpx)) }
         when (val s = state) {
@@ -693,4 +695,30 @@ private fun BackupTool(text: String, icon: OwnTVIcon, modifier: Modifier = Modif
             Text(text, style = stageText(16, 700), color = c, maxLines = 1, overflow = TextOverflow.Ellipsis)
         }
     }
+}
+
+/**
+ * glcn: the weekly automatic backup switch ([tv.own.owntv.glcn.AutoBackup]). Greyed out until a backup was saved by hand,
+ * since the automatic one repeats that backup's folder, contents and profiles. [refreshKey] re-reads the folder after one.
+ */
+@Composable
+private fun GlcnAutoBackupRow(refreshKey: Any?) {
+    val context = androidx.compose.ui.platform.LocalContext.current
+    val folder = remember(refreshKey) { tv.own.owntv.glcn.AutoBackup.folder(context) }
+    var on by remember { mutableStateOf(tv.own.owntv.glcn.AutoBackup.isOn(context)) }
+    StageSettingRow(
+        icon = OwnTVIcon.HISTORY,
+        title = stringResource(R.string.glcn_auto_backup_title),
+        desc = if (folder == null) stringResource(R.string.glcn_auto_backup_need)
+        else stringResource(R.string.glcn_auto_backup_desc, File(folder, tv.own.owntv.glcn.AutoBackup.SUBFOLDER).absolutePath),
+        value = SettingValue.Switch(on && folder != null),
+        enabled = folder != null,
+        onClick = {
+            if (folder != null) {
+                on = !on
+                tv.own.owntv.glcn.AutoBackup.setOn(context, on)
+            }
+        },
+        modifier = Modifier.padding(top = 24.mpx),
+    )
 }

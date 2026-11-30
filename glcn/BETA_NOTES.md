@@ -15,3 +15,5 @@ Versión de pruebas de OwnTV Fanart. Se instala al lado de la normal.
 - 🔎 **Playback report: how the app ended, on Android 10 and older too** — a run that ended without closing is noted with the time, the screen and whether it was in use, so a freeze the system closed can be told from a normal clean-up.
 
 - 🗂️ Las copias de seguridad que guardas en una carpeta llevan fecha y hora en el nombre (`owntv-backup-2026-11-30_1938.own`): ya no sustituyen a la anterior. La app original también las restaura.
+
+- 🔁 Copia automática semanal (Ajustes › Copia de seguridad, desactivada al principio): repite la carpeta, el contenido y los perfiles de tu última copia a mano, sin contraseña, en la subcarpeta OwnTV-auto; se guardan las 5 últimas y las tuyas no se borran nunca.

@@ -199,4 +199,7 @@
     <string name="glcn_favs_recover_body">Canales favoritos que se quedaron sin canal y están en tus listas actuales: %1$d de %2$d. ¿Volver a marcarlos como favoritos?</string>
     <string name="glcn_favs_recover_yes">Recuperar</string>
     <string name="glcn_favs_recover_no">Ahora no</string>
+    <string name="glcn_auto_backup_title">Copia automática semanal</string>
+    <string name="glcn_auto_backup_need">Guarda antes una copia en una carpeta: la automática repite su carpeta, su contenido y sus perfiles.</string>
+    <string name="glcn_auto_backup_desc">Cada semana en %1$s, sin contraseña. Se guardan las 5 últimas; las copias que guardas tú no se borran nunca.</string>
 </resources>

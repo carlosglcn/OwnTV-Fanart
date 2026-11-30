@@ -1208,6 +1208,15 @@
 1	technical	app/src/main/java/tv/own/owntv/glcn/AppsHub.kt	m
 1	technical	app/src/main/java/tv/own/owntv/glcn/AppsHub.kt	r
 1	technical	app/src/main/java/tv/own/owntv/glcn/ArtPrefetch.kt	http
+1	technical	app/src/main/java/tv/own/owntv/glcn/AutoBackup.kt	OwnTV-auto
+1	log	app/src/main/java/tv/own/owntv/glcn/AutoBackup.kt	automatic backup failed: ${it.message}
+1	technical	app/src/main/java/tv/own/owntv/glcn/AutoBackup.kt	folder
+1	log	app/src/main/java/tv/own/owntv/glcn/AutoBackup.kt	glcn.AutoBackup
+2	technical	app/src/main/java/tv/own/owntv/glcn/AutoBackup.kt	glcn_auto_backup
+1	technical	app/src/main/java/tv/own/owntv/glcn/AutoBackup.kt	last
+1	technical	app/src/main/java/tv/own/owntv/glcn/AutoBackup.kt	on
+1	technical	app/src/main/java/tv/own/owntv/glcn/AutoBackup.kt	profiles
+1	technical	app/src/main/java/tv/own/owntv/glcn/AutoBackup.kt	sections
 1	log	app/src/main/java/tv/own/owntv/glcn/BackHold.kt	Back held $held ms; armed at press=$armedAtDown, now=${armed()}; repeats=$repeats
 1	log	app/src/main/java/tv/own/owntv/glcn/BackHold.kt	Back hold closed the player ($how)
 1	log	app/src/main/java/tv/own/owntv/glcn/BackHold.kt	double

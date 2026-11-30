@@ -197,4 +197,7 @@
     <string name="glcn_favs_recover_body">Favourite channels that lost their channel and are in your playlists now: %1$d of %2$d. Mark them as favourites again?</string>
     <string name="glcn_favs_recover_yes">Recover</string>
     <string name="glcn_favs_recover_no">Not now</string>
+    <string name="glcn_auto_backup_title">Weekly automatic backup</string>
+    <string name="glcn_auto_backup_need">Save one backup to a folder first: the automatic one repeats its folder, contents and profiles.</string>
+    <string name="glcn_auto_backup_desc">Every week into %1$s, without a password. The last 5 are kept; backups you save yourself are never deleted.</string>
 </resources>
