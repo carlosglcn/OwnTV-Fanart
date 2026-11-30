@@ -993,6 +993,7 @@
 1	technical	app/src/main/java/tv/own/owntv/features/shell/components/StageStatus.kt	·
 1	empty	app/src/main/java/tv/own/owntv/features/shell/components/StartupSettingsDialogs.kt	\0
 3	empty	app/src/main/java/tv/own/owntv/features/shell/components/VodStage.kt	\0
+1	technical	app/src/main/java/tv/own/owntv/features/shell/components/VodStage.kt	$url#softBackdrop
 1	technical	app/src/main/java/tv/own/owntv/features/shell/components/VodStage.kt	%.1f
 1	technical	app/src/main/java/tv/own/owntv/features/shell/components/VodStage.kt	,
 1	technical	app/src/main/java/tv/own/owntv/features/shell/components/VodStage.kt	1080p

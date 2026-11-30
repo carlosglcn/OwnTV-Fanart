@@ -9,3 +9,5 @@ Versión de pruebas de OwnTV Fanart. Se instala al lado de la normal.
 - 🆕 Etiquetas «Nuevo» en Ajustes al día: llevan lo que llegó el 28 nov (Apariencia, formas de la barra superior y del menú lateral, foco fijo, respuesta ágil, Estanterías y TheIntroDB). La tarjeta de cada grupo mantiene «Nuevo» mientras quede dentro algún ajuste nuevo sin abrir.
 
 - 🖼️ «Sincronizar ahora» en una lista vuelve a descargar los logos de sus canales: los picons nuevos del deco (mismos nombres de archivo) se ven sin borrar la caché. En una guía, igual con sus logos. Las actualizaciones automáticas no lo hacen.
+- ⚡ **Smoother menus on every box** — the soft glow under focused cards and panels was blurred again on every frame of every move; it is now made once and reused. On weaker boxes the graphics chip spent most of each frame there.
+- 🖼️ **No more blocky backdrops** — a small guide picture stretched across the screen showed as big pixel blocks; it is softened now, and backdrops always load in full colour (the light mode's banding is gone there).

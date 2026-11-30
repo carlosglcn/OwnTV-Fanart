@@ -11,6 +11,7 @@ import androidx.compose.ui.geometry.RoundRect
 import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.geometry.toRect
 import androidx.compose.ui.graphics.ClipOp
+import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Path
@@ -65,6 +66,10 @@ fun DrawScope.drawBoxShadow(
 ) {
     if (color.alpha <= 0f) return
     val shadowRadius = ((blur / 2f - 0.5f) / 0.57735f).coerceAtLeast(0.1f)
+    // glcn: the blur is made once per look and kept as a picture cut in nine (ShadowAtlas); every frame after that
+    // only copies it. A live shadow layer re-blurred, with a path clip, on every frame of every focus move — on the
+    // weaker boxes the graphics chip spent most of each frame there.
+    if (ShadowAtlas.draw(this, color, shadowRadius, radius, dy, spread, bounds)) return
     val box = roundRect(bounds, spread, radius, dy)
     clipPath(roundRectPath(roundRect(bounds, 0f, radius)), ClipOp.Difference) {
         drawIntoCanvas { canvas ->
@@ -80,6 +85,89 @@ fun DrawScope.drawBoxShadow(
             )
         }
     }
+}
+
+/**
+ * glcn: [drawBoxShadow]'s blur, made once in software for each look (colour, blur, corner, offset, spread) on a small
+ * element and kept: the element's own box is cut out of it, as the clip did. To draw, it is cut in nine — the four
+ * corners as they are, the edges stretched along, the middle (the element itself) left out — so one picture serves
+ * every size. Elements too small for the corners fall back to the live shadow.
+ */
+private object ShadowAtlas {
+    private class Entry(val image: androidx.compose.ui.graphics.ImageBitmap, val extent: Int, val core: Int)
+    private data class Key(val color: Int, val shadow: Int, val corner: Int, val dy: Int, val spread: Int)
+
+    private val cache = object : android.util.LruCache<Key, Entry>(MAX_BYTES) {
+        override fun sizeOf(key: Key, value: Entry) = value.image.width * value.image.height * 4
+    }
+
+    fun draw(scope: DrawScope, color: Color, shadowRadius: Float, radius: Float, dy: Float, spread: Float, bounds: Rect): Boolean {
+        // Made at full strength and drawn at the colour's own alpha: a glow fading in reuses one picture. The blur is
+        // kept in steps of 2 px, so a growing glow makes a few pictures, not one per frame.
+        val key = Key(color.copy(alpha = 1f).toArgb(), (kotlin.math.round(shadowRadius / 2f) * 2f).toInt(), kotlin.math.round(radius).toInt(), kotlin.math.round(dy).toInt(), kotlin.math.round(spread).toInt())
+        val entry = cache.get(key) ?: build(key)?.also { cache.put(key, it) } ?: return false
+        val e = entry.extent
+        val k = entry.core
+        val w = kotlin.math.round(bounds.width).toInt()
+        val h = kotlin.math.round(bounds.height).toInt()
+        if (w < 2 * k + 1 || h < 2 * k + 1) return false
+        val img = entry.image
+        val side = e + k
+        val left = kotlin.math.round(bounds.left).toInt() - e
+        val top = kotlin.math.round(bounds.top).toInt() - e
+        val midW = w - 2 * k
+        val midH = h - 2 * k
+        val src = img.width - side
+        fun piece(sx: Int, sy: Int, sw: Int, sh: Int, dx: Int, dyy: Int, dw: Int, dh: Int) {
+            if (dw <= 0 || dh <= 0) return
+            scope.drawImage(
+                img, srcOffset = androidx.compose.ui.unit.IntOffset(sx, sy), srcSize = androidx.compose.ui.unit.IntSize(sw, sh),
+                dstOffset = androidx.compose.ui.unit.IntOffset(dx, dyy), dstSize = androidx.compose.ui.unit.IntSize(dw, dh),
+                alpha = color.alpha,
+                filterQuality = androidx.compose.ui.graphics.FilterQuality.Low,
+            )
+        }
+        val rightX = left + side + midW
+        val bottomY = top + side + midH
+        piece(0, 0, side, side, left, top, side, side)
+        piece(side, 0, 1, side, left + side, top, midW, side)
+        piece(src, 0, side, side, rightX, top, side, side)
+        piece(0, side, side, 1, left, top + side, side, midH)
+        piece(src, side, side, 1, rightX, top + side, side, midH)
+        piece(0, src, side, side, left, bottomY, side, side)
+        piece(side, src, 1, side, left + side, bottomY, midW, side)
+        piece(src, src, side, side, rightX, bottomY, side, side)
+        return true
+    }
+
+    private fun build(key: Key): Entry? = runCatching {
+        // Skia's blur reaches about three sigmas; sigma = 0.57735 × radius + 0.5.
+        val sigma = 0.57735f * key.shadow + 0.5f
+        val extent = kotlin.math.ceil(3f * sigma).toInt() + kotlin.math.abs(key.spread) + kotlin.math.abs(key.dy) + 2
+        val core = key.corner + kotlin.math.abs(key.spread) + kotlin.math.abs(key.dy) + 2
+        val inner = 2 * core + 1
+        val size = inner + 2 * extent
+        if (size > MAX_SIDE) return null
+        val bmp = android.graphics.Bitmap.createBitmap(size, size, android.graphics.Bitmap.Config.ARGB_8888)
+        val canvas = android.graphics.Canvas(bmp)
+        val el = Rect(extent.toFloat(), extent.toFloat(), (extent + inner).toFloat(), (extent + inner).toFloat())
+        val box = roundRect(el, key.spread.toFloat(), key.corner.toFloat(), key.dy.toFloat())
+        val c = Color(key.color)
+        val paint = android.graphics.Paint(android.graphics.Paint.ANTI_ALIAS_FLAG).apply {
+            this.color = c.copy(alpha = 1f / 255f).toArgb()
+            setShadowLayer(key.shadow.toFloat().coerceAtLeast(0.1f), 0f, 0f, key.color)
+        }
+        canvas.drawRoundRect(box.left, box.top, box.right, box.bottom, box.topLeftCornerRadius.x, box.topLeftCornerRadius.y, paint)
+        val clear = android.graphics.Paint(android.graphics.Paint.ANTI_ALIAS_FLAG).apply {
+            xfermode = android.graphics.PorterDuffXfermode(android.graphics.PorterDuff.Mode.CLEAR)
+        }
+        val r = key.corner.toFloat().coerceAtLeast(0f)
+        canvas.drawRoundRect(el.left, el.top, el.right, el.bottom, r, r, clear)
+        Entry(bmp.asImageBitmap().also { it.prepareToDraw() }, extent, core)
+    }.getOrNull()
+
+    private const val MAX_BYTES = 24 * 1024 * 1024
+    private const val MAX_SIDE = 1400
 }
 
 /** CSS `box-shadow: 0 0 0 <width> <color>`: a solid ring just outside the element, starting at [inset] out. */
