@@ -45,3 +45,5 @@ Versión de pruebas de OwnTV Fanart. Se instala al lado de la normal.
 - 🪟 Rediseño de ventanas, paso 6: el menú de pulsación larga (canales, películas, series, guía) se abre al lado del elemento con foco y a su altura. Lo que quita o borra va al final, tras una línea, en el color de peligro (si no has reordenado tú el menú). En Alba (de día), las hojas y menús son blancos casi sin transparencia. Los avisos breves salen abajo a la izquierda, sin tapar el foco. Todo con «Ventanas: Nuevas»; «Como antes» lo deja como estaba.
 
 - 🪟 El menú de Canales recientes en Inicio también se abre al lado del canal, y «Quitar» y «Borrar todos» van en el color de peligro.
+
+- 🃏 Rediseño de ventanas, paso 7 (tarjetas): unas mismas esquinas en toda la app — ventanas 28, tarjetas 22 (pósters, episodios, canales de Inicio, cine de Live TV, deportes, extras y relacionados de la ficha), filas 18, y botones y píldoras redondos. Un mismo fondo de reposo para las tarjetas. Las ventanas centradas aparecen subiendo en 0,2 s (solo fundido en modo accesible; al momento con las animaciones desactivadas). Todo con «Ventanas: Nuevas».

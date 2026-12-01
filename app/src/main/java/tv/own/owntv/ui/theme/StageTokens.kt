@@ -215,15 +215,17 @@ fun stageShadow(alpha: Float): Color = LocalStagePalette.current.shadow(alpha)
 
 /** Corner radii, in design pixels (rail, video, guide cell…). */
 object StageRadii {
-    val Sheet = 32.mpx
+    // glcn (new windows): one set of corners — 28 windows, 22 cards, 18 rows; buttons and pills fully round (see
+    // StageButton, StagePill). "Ventanas: Como antes" keeps the previous values.
+    val Sheet get() = tv.own.owntv.glcn.WindowLook.radius(32.mpx)
     val Menu = 28.mpx
     val Button = 22.mpx
-    val Row = 20.mpx
+    val Row get() = tv.own.owntv.glcn.WindowLook.row(20.mpx)
     val Pill = 17.mpx
-    val Poster = 16.mpx
-    val SheetItem = 16.mpx
+    val Poster get() = tv.own.owntv.glcn.WindowLook.card(16.mpx)
+    val SheetItem get() = tv.own.owntv.glcn.WindowLook.row(16.mpx)
     val Tool = 15.mpx
-    val MenuItem = 14.mpx
+    val MenuItem get() = tv.own.owntv.glcn.WindowLook.row(14.mpx)
     val Plate = 12.mpx
     val Tag = 6.mpx
 }

@@ -398,7 +398,7 @@ fun StageButton(
     pill: Boolean = false,
 ) {
     val a = stageAccent
-    val r = if (pill) height / 2 else StageRadii.Button
+    val r = if (pill || tv.own.owntv.glcn.WindowLook.isNew) height / 2 else StageRadii.Button
     StageSurface(
         onClick = onClick,
         radius = r,
@@ -446,7 +446,7 @@ fun StagePill(
     onLongClick: (() -> Unit)? = null,
 ) {
     val a = stageAccent
-    val r = StageRadii.Pill
+    val r = if (tv.own.owntv.glcn.WindowLook.isNew) 25.mpx else StageRadii.Pill
     StageSurface(
         onClick = onClick,
         onLongClick = onLongClick,
@@ -804,7 +804,7 @@ fun StageMenuItem(
     val look = tv.own.owntv.glcn.WindowLook.isNew
     StageSurface(
         onClick = onClick,
-        radius = if (look) 16.mpx else StageRadii.MenuItem,
+        radius = StageRadii.MenuItem,
         modifier = modifier.fillMaxWidth().height(if (look) 54.mpx else 50.mpx).alpha(if (enabled) 1f else 0.45f),
         enabled = enabled,
     ) { focused ->
@@ -950,7 +950,7 @@ fun StageTile(
     content: @Composable ColumnScope.(focused: Boolean) -> Unit,
 ) {
     val r = 26.mpx
-    val idle = Modifier.background(StageColors.Ink.copy(alpha = 0.05f), RoundedCornerShape(r))
+    val idle = Modifier.background(tv.own.owntv.glcn.WindowLook.cardFill(0.05f), RoundedCornerShape(r))
     if (onClick == null) {
         Column(
             modifier.then(if (focusedLook) Modifier.stageFocusLook(StageFocus.FX, r) else idle).padding(padding),

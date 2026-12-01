@@ -123,6 +123,14 @@ fun StagePopup(
                 return@BoxWithConstraints
             }
             val edge = 40.mpx
+            // glcn (new windows): a centred window appears and rises 0.2 s (fade only in the accessible mode; at once
+            // with Animations off).
+            val rise = look && !ime.visible && tv.own.owntv.ui.theme.animationsOn
+            val enter = androidx.compose.runtime.remember { androidx.compose.animation.core.Animatable(if (rise) 0f else 1f) }
+            androidx.compose.runtime.LaunchedEffect(Unit) {
+                if (rise) enter.animateTo(1f, androidx.compose.animation.core.tween(200, easing = androidx.compose.animation.core.FastOutSlowInEasing))
+            }
+            val lift = !tv.own.owntv.glcn.Accessible.on
             // Room above the keyboard, less a gap; the whole height when it is down.
             val room = if (ime.visible) with(density) { ime.keyboardTopPx.toDp() } - edge - 24.mpx else maxHeight - edge * 2
             Column(
@@ -130,6 +138,12 @@ fun StagePopup(
                     Modifier.anchoredMenu(anchor, 24.mpx.toPx(), edge.toPx(), ((maxWidth - width) / 2).toPx())
                 } else Modifier)
                     .then(modifier)
+                    .graphicsLayer {
+                        if (enter.value < 1f) {
+                            alpha = enter.value
+                            if (lift) translationY = (1f - enter.value) * 24.mpx.toPx()
+                        }
+                    }
                     .padding(top = if (ime.visible) edge else 0.mpx)
                     .width(width.coerceAtMost(maxWidth - edge * 2))
                     .heightIn(max = room.coerceAtLeast(120.mpx))
@@ -232,9 +246,11 @@ private fun NewSheet(
     content: @Composable ColumnScope.() -> Unit,
     heading: @Composable ColumnScope.() -> Unit,
 ) {
-    val enter = androidx.compose.runtime.remember { androidx.compose.animation.core.Animatable(0f) }
+    // glcn: at once with Animations off.
+    val animate = tv.own.owntv.ui.theme.animationsOn
+    val enter = androidx.compose.runtime.remember { androidx.compose.animation.core.Animatable(if (animate) 0f else 1f) }
     androidx.compose.runtime.LaunchedEffect(Unit) {
-        enter.animateTo(1f, androidx.compose.animation.core.tween(250, easing = androidx.compose.animation.core.FastOutSlowInEasing))
+        if (animate) enter.animateTo(1f, androidx.compose.animation.core.tween(250, easing = androidx.compose.animation.core.FastOutSlowInEasing))
     }
     val slide = !tv.own.owntv.glcn.Accessible.on
     val shape = androidx.compose.foundation.shape.RoundedCornerShape(radius)

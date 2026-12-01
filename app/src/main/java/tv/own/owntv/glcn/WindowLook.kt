@@ -44,6 +44,20 @@ object WindowLook {
     /** A window's corner: 28 everywhere in the new look, [previous] in the old one. */
     fun radius(previous: androidx.compose.ui.unit.Dp): androidx.compose.ui.unit.Dp = if (isNew) 28.mpx else previous
 
+    /** A card's corner (posters, stills, channel cards): 22 in the new look, [previous] in the old one. */
+    fun card(previous: androidx.compose.ui.unit.Dp): androidx.compose.ui.unit.Dp = if (isNew) 22.mpx else previous
+
+    /**
+     * A card's resting fill: one level for every card in the new look (page · card · window, nothing in between),
+     * [previousAlpha] of the page's ink in the old one.
+     */
+    @androidx.compose.runtime.Composable
+    fun cardFill(previousAlpha: Float): androidx.compose.ui.graphics.Color =
+        tv.own.owntv.ui.theme.StageColors.Ink.copy(alpha = if (isNew) 0.06f else previousAlpha)
+
+    /** A row's corner (settings, lists, menu items): 18 in the new look, [previous] in the old one. */
+    fun row(previous: androidx.compose.ui.unit.Dp): androidx.compose.ui.unit.Dp = if (isNew) 18.mpx else previous
+
     fun toggle(ctx: Context) {
         isNew = !isNew
         ctx.getSharedPreferences(PREFS, Context.MODE_PRIVATE).edit().putBoolean(KEY, !isNew).apply()

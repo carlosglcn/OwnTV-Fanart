@@ -519,13 +519,13 @@ internal fun MatchCard(
     /** glcn: a channel already found for it (its page was opened before), named at the card's foot. */
     channel: String? = null,
 ) {
-    val r = 20.mpx
+    val r = tv.own.owntv.glcn.WindowLook.card(20.mpx)  // glcn (new windows): the common card corner
     val locale = LocalConfiguration.current.locales[0]
     // glcn: each side's colour, as a bar beside it (see sideColors); tennis tells its surface at the foot.
     val lightCard = tv.own.owntv.ui.theme.LocalStagePalette.current.isLight
     val surface = if (m.sport == tv.own.owntv.core.sports.model.Sport.TENNIS) tv.own.owntv.glcn.TennisSurface.of(m.leagueName) else null
     val (homeBar, awayBar) = sideColors(m)
-    val plain = StageColors.Ink.copy(alpha = 0.045f)
+    val plain = tv.own.owntv.glcn.WindowLook.cardFill(0.045f)
     StageSurface(
         onClick = onClick,
         onLongClick = onHold,

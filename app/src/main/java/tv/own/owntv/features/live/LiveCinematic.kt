@@ -360,10 +360,11 @@ private fun SimilarCard(
 ) {
     val formatTime = rememberSystemTimeFormatter()
     val p = entry.programme
-    val shape = RoundedCornerShape(12.mpx)
+    val cardR = tv.own.owntv.glcn.WindowLook.card(12.mpx)  // glcn (new windows): the common card corner
+    val shape = RoundedCornerShape(cardR)
     StageSurface(
         onClick = onClick,
-        radius = 12.mpx,
+        radius = cardR,
         focusStyle = StageFocus.POSTER,
         modifier = modifier.size(SIM_W.mpx, SIM_H.mpx),
         contentAlignment = Alignment.TopStart,
@@ -565,11 +566,12 @@ internal fun LiveChannelCard(
     modifier: Modifier = Modifier,
 ) {
     val formatTime = rememberSystemTimeFormatter()
-    val shape = RoundedCornerShape(18.mpx)
+    val cardR = tv.own.owntv.glcn.WindowLook.card(18.mpx)  // glcn (new windows): the common card corner
+    val shape = RoundedCornerShape(cardR)
     StageSurface(
         onClick = onClick,
         onLongClick = onLongClick,
-        radius = 18.mpx,
+        radius = cardR,
         focusStyle = StageFocus.POSTER,
         modifier = modifier.size(CARD_W.mpx, CARD_H.mpx),
         contentAlignment = Alignment.TopStart,

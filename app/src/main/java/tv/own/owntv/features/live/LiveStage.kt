@@ -577,16 +577,17 @@ private fun LiveScheduleItem(
 ) {
     val formatTime = rememberSystemTimeFormatter()
     val a = stageAccent
+    val cardR = tv.own.owntv.glcn.WindowLook.card(12.mpx)  // glcn (new windows): the common card corner
     StageSurface(
-        onClick = onClick, radius = 12.mpx, modifier = modifier,
+        onClick = onClick, radius = cardR, modifier = modifier,
         // glcn: as a chip (Ficha's row of what follows) it sits on a faint glass pill.
-        idle = if (chip) Modifier.background(StageColors.ControlFill, RoundedCornerShape(12.mpx)) else Modifier,
+        idle = if (chip) Modifier.background(StageColors.ControlFill, RoundedCornerShape(cardR)) else Modifier,
     ) { focused ->
         // glcn: with pictures, the picture fills the card (wide, so it stays low) with the time and title over its foot —
         // big enough to see, short enough that the synopsis above keeps its lines.
         if (chip && withArt) {
             Box(
-                Modifier.fillMaxWidth().aspectRatio(LATER_CARD_RATIO).clip(RoundedCornerShape(12.mpx)).background(StageColors.Ink.copy(alpha = 0.06f)),
+                Modifier.fillMaxWidth().aspectRatio(LATER_CARD_RATIO).clip(RoundedCornerShape(cardR)).background(StageColors.Ink.copy(alpha = 0.06f)),
             ) {
                 // glcn: the focused card is plain to see — the picture covers the surface's own focus fill, so a ring
                 // in the accent with a white edge inside it is drawn over the picture.
@@ -604,8 +605,8 @@ private fun LiveScheduleItem(
                     Text(p.title, style = stageText(15, 600), color = Color.White, maxLines = 1, overflow = TextOverflow.Ellipsis)
                 }
                 if (focused) {
-                    Box(Modifier.matchParentSize().border(4.mpx, a.accent, RoundedCornerShape(12.mpx)))
-                    Box(Modifier.matchParentSize().padding(4.mpx).border(1.5.mpx, Color.White.copy(alpha = 0.85f), RoundedCornerShape(9.mpx)))
+                    Box(Modifier.matchParentSize().border(4.mpx, a.accent, RoundedCornerShape(cardR)))
+                    Box(Modifier.matchParentSize().padding(4.mpx).border(1.5.mpx, Color.White.copy(alpha = 0.85f), RoundedCornerShape(cardR - 3.mpx)))
                 }
             }
             return@StageSurface

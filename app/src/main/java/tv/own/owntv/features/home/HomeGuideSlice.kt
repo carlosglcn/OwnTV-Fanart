@@ -147,13 +147,14 @@ internal fun OnNowCard(
     onLongClick: (() -> Unit)? = null,
 ) {
     val a = stageAccent
+    val r = tv.own.owntv.glcn.WindowLook.card(20.mpx)
     StageSurface(
         onClick = onClick,
-        radius = StageRadii.Row,
+        radius = r,
         modifier = modifier.size(width, 132.mpx),
         onLongClick = onLongClick,
         focusStyle = StageFocus.FX,
-        idle = Modifier.background(StageColors.Ink.copy(alpha = 0.05f), RoundedCornerShape(StageRadii.Row)),
+        idle = Modifier.background(tv.own.owntv.glcn.WindowLook.cardFill(0.05f), RoundedCornerShape(r)),
         contentAlignment = Alignment.TopStart,
     ) {
         Row(

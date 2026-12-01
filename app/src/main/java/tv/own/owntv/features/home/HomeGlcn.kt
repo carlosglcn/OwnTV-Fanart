@@ -223,6 +223,7 @@ internal fun ArtLiveCard(
     /** glcn: pinned to the front of Recent channels. */
     pinned: Boolean = false,
 ) {
+    val cardR = tv.own.owntv.glcn.WindowLook.card(20.mpx)  // glcn (new windows): the common card corner
     val a = stageAccent
     val setArt = LocalHomeFocusArt.current
     val setInfo = LocalHomeFocusInfo.current
@@ -232,7 +233,7 @@ internal fun ArtLiveCard(
     var held by remember { mutableStateOf(false) }
     StageSurface(
         onClick = onClick,
-        radius = StageRadii.Row,
+        radius = cardR,
         modifier = modifier
             .size(width, width / artRatio + CAPTION_HEIGHT)
             .onFocusChanged {
@@ -257,7 +258,7 @@ internal fun ArtLiveCard(
             .stageTilt(held),
         onLongClick = onLongClick,
         focusStyle = StageFocus.FX,
-        idle = Modifier.background(StageColors.Ink.copy(alpha = 0.06f), RoundedCornerShape(StageRadii.Row)),
+        idle = Modifier.background(tv.own.owntv.glcn.WindowLook.cardFill(0.06f), RoundedCornerShape(cardR)),
         contentAlignment = Alignment.TopStart,
     ) { focused ->
         val animate = tv.own.owntv.ui.theme.animationsOn
@@ -276,12 +277,12 @@ internal fun ArtLiveCard(
                 shine.animateTo(1.6f, androidx.compose.animation.core.tween(900, easing = androidx.compose.animation.core.FastOutSlowInEasing))
             } else shine.snapTo(-1f)
         }
-        Column(Modifier.fillMaxSize().clip(RoundedCornerShape(StageRadii.Row)).specularEdge(focused, StageRadii.Row)) {
+        Column(Modifier.fillMaxSize().clip(RoundedCornerShape(cardR)).specularEdge(focused, cardR)) {
             Box(
                 Modifier
                     .fillMaxWidth()
                     .height(width / artRatio)
-                    .clip(RoundedCornerShape(topStart = StageRadii.Row, topEnd = StageRadii.Row)),
+                    .clip(RoundedCornerShape(topStart = cardR, topEnd = cardR)),
             ) {
                 Box(Modifier.fillMaxSize().graphicsLayer { scaleX = zoom; scaleY = zoom }) {
                     if (art != null) {

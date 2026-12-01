@@ -310,14 +310,14 @@ internal fun MovieTitlePage(
                         extras.forEach { x ->
                             Column(Modifier.width(300.mpx)) {
                                 tv.own.owntv.ui.stage.StageSurface(
-                                    onClick = { fullTrailer = x.key }, radius = 12.mpx, focusStyle = tv.own.owntv.ui.stage.StageFocus.POSTER,
+                                    onClick = { fullTrailer = x.key }, radius = tv.own.owntv.glcn.WindowLook.card(12.mpx), focusStyle = tv.own.owntv.ui.stage.StageFocus.POSTER,
                                     modifier = Modifier.width(300.mpx).height(169.mpx),
                                 ) { _ ->
                                     Box(Modifier.fillMaxSize()) {
                                         coil3.compose.AsyncImage(
                                             model = "https://img.youtube.com/vi/" + x.key + "/mqdefault.jpg", contentDescription = null,
                                             contentScale = androidx.compose.ui.layout.ContentScale.Crop,
-                                            modifier = Modifier.fillMaxSize().clip(RoundedCornerShape(12.mpx)).background(Color.White.copy(alpha = 0.06f)),
+                                            modifier = Modifier.fillMaxSize().clip(RoundedCornerShape(tv.own.owntv.glcn.WindowLook.card(12.mpx))).background(Color.White.copy(alpha = 0.06f)),
                                         )
                                         tv.own.owntv.ui.components.OwnTVIcon(OwnTVIcon.PLAY, Color.White, Modifier.align(Alignment.Center).size(36.mpx))
                                     }
@@ -337,12 +337,12 @@ internal fun MovieTitlePage(
                         related.take(10).forEach { r ->
                             Column(Modifier.width(150.mpx)) {
                                 tv.own.owntv.ui.stage.StageSurface(
-                                    onClick = { onOpenRelated(r) }, radius = 12.mpx, focusStyle = tv.own.owntv.ui.stage.StageFocus.POSTER,
+                                    onClick = { onOpenRelated(r) }, radius = tv.own.owntv.glcn.WindowLook.card(12.mpx), focusStyle = tv.own.owntv.ui.stage.StageFocus.POSTER,
                                     modifier = Modifier.width(150.mpx).height(225.mpx),
                                 ) { _ ->
                                     coil3.compose.AsyncImage(
                                         model = r.posterUrl, contentDescription = null, contentScale = androidx.compose.ui.layout.ContentScale.Crop,
-                                        modifier = Modifier.fillMaxSize().clip(RoundedCornerShape(12.mpx)).background(Color.White.copy(alpha = 0.06f)),
+                                        modifier = Modifier.fillMaxSize().clip(RoundedCornerShape(tv.own.owntv.glcn.WindowLook.card(12.mpx))).background(Color.White.copy(alpha = 0.06f)),
                                     )
                                 }
                                 Text(r.name, style = stageText(14, 600), color = StageColors.Muted, maxLines = 1, overflow = TextOverflow.Ellipsis, modifier = Modifier.padding(top = 6.mpx))
