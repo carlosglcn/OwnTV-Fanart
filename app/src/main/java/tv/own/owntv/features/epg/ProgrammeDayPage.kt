@@ -376,8 +376,9 @@ private fun DayPanel(days: List<Int>, day: Int, today: Long, focused: Boolean, m
             val chosen = d == day
             val bg = when {
                 chosen && focused -> a.accent
-                chosen -> Color(0xFF1D2A1D)
-                else -> Color(0xFF141D21)
+                // glcn: on the light page these were dark slabs with dark text.
+                chosen -> tv.own.owntv.ui.theme.stageTone(Color(0xFF1D2A1D), a.accent.copy(alpha = 0.14f))
+                else -> tv.own.owntv.ui.theme.stageTone(Color(0xFF141D21), StageColors.Ink.copy(alpha = 0.06f))
             }
             val fg = when {
                 chosen && focused -> a.onAccent
@@ -406,7 +407,7 @@ private fun ProgrammeLine(p: EpgProgrammeEntity, now: Long, highlighted: Boolean
     val titleColor = if (time == ProgrammeTime.PAST) StageColors.Dim else StageColors.Text
     Row(
         Modifier.fillMaxWidth().padding(vertical = 3.mpx)
-            .background(if (time == ProgrammeTime.NOW) Color(0xFF111B14) else Color.Transparent, RoundedCornerShape(16.mpx))
+            .background(if (time == ProgrammeTime.NOW) tv.own.owntv.ui.theme.stageTone(Color(0xFF111B14), StageColors.Ink.copy(alpha = 0.05f)) else Color.Transparent, RoundedCornerShape(16.mpx))
             .then(if (highlighted) Modifier.border(2.mpx, stageAccent.accent.copy(alpha = 0.5f), RoundedCornerShape(16.mpx)) else Modifier)
             .padding(horizontal = 20.mpx, vertical = 12.mpx),
         verticalAlignment = Alignment.CenterVertically,
@@ -477,7 +478,7 @@ private fun OpenProgramme(
     ) + programmeFacts(shown.details, length)
     Row(
         Modifier.fillMaxWidth().padding(vertical = 6.mpx)
-            .background(Color(0xFF0F1619), RoundedCornerShape(20.mpx))
+            .background(tv.own.owntv.ui.theme.stageTone(Color(0xFF0F1619), Color.White.copy(alpha = 0.92f)), RoundedCornerShape(20.mpx))
             .border(2.mpx, a.accent, RoundedCornerShape(20.mpx))
             .padding(horizontal = 24.mpx, vertical = 20.mpx),
         horizontalArrangement = Arrangement.spacedBy(20.mpx),
@@ -510,7 +511,7 @@ private fun OpenProgramme(
                         style = stageText(16, 700), maxLines = 1, overflow = TextOverflow.Ellipsis,
                         color = when { on -> a.onAccent; enabled -> StageColors.Text; else -> StageColors.Dim },
                         modifier = Modifier
-                            .background(if (on) a.accent else Color(0xFF1A2427), RoundedCornerShape(12.mpx))
+                            .background(if (on) a.accent else tv.own.owntv.ui.theme.stageTone(Color(0xFF1A2427), StageColors.Ink.copy(alpha = 0.08f)), RoundedCornerShape(12.mpx))
                             .padding(horizontal = 18.mpx, vertical = 10.mpx),
                     )
                 }
