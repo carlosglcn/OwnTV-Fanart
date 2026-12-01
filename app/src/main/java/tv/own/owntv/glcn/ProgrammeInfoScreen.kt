@@ -160,6 +160,9 @@ fun ProgrammeInfoScreen(
             channel = next
             page = first ?: InfoPage(next.id, emptyList(), loading = true)
             swap.snapTo(step.toFloat())
+            // glcn: the new page is built and laid out while it is still unseen — before, that heavy frame was the
+            // first frame of its entrance, and the entrance started with a catch.
+            repeat(SWAP_BUILD_FRAMES) { androidx.compose.runtime.withFrameNanos { } }
             swap.animateTo(0f, androidx.compose.animation.core.tween(if (quick) 140 else SWAP_IN_MS, easing = androidx.compose.animation.core.CubicBezierEasing(0.2f, 0.8f, 0.2f, 1f)))
             if (first?.complete != true) {
                 val b = first ?: base?.await()
@@ -171,9 +174,12 @@ fun ProgrammeInfoScreen(
             if (FrameWatch.screen == "info·swap") FrameWatch.screen = "info"
         }
     }
+    // glcn: a short fade-and-glide — the old page goes out of sight entirely (it used to stay at 10 %, so the swap was
+    // seen), and the fade tints each thing as it draws instead of copying the whole page aside on every frame.
     val slide = Modifier.graphicsLayer {
         translationX = swap.value * SWAP_SHIFT.toPx()
-        alpha = 1f - kotlin.math.abs(swap.value) * 0.9f
+        alpha = (1f - kotlin.math.abs(swap.value)).coerceIn(0f, 1f)
+        compositingStrategy = androidx.compose.ui.graphics.CompositingStrategy.ModulateAlpha
     }
     // glcn: the film player's side-panel motion — the words glide in as one piece from their side (the left),
     // the window's things from the right, together with the picture settling into its window.
@@ -445,7 +451,7 @@ fun ProgrammeInfoScreen(
         Column(Modifier.padding(start = 96.mpx, top = 80.mpx, end = 96.mpx).width(1240.mpx).then(slide)) {
             Row(Modifier.then(slideInLeft), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(18.mpx)) {
                 val logo = channel.displayLogoUrl?.takeIf { it.isNotBlank() }
-                if (logo != null) ChannelLogoTile(logoUrl = logo, modifier = Modifier.size(132.mpx, 80.mpx), fill = Color.Transparent, surfaceLuminance = if (light) 0.95f else 0.02f) { }
+                if (logo != null) ChannelLogoTile(logoUrl = logo, modifier = Modifier.size(132.mpx, 80.mpx), fill = Color.Transparent, surfaceLuminance = if (light) 0.95f else 0.02f, asDrawn = true) { }
                 Column {
                     Text(stringResource(R.string.glcn_pi_on_air).uppercase(), style = stageText(15, 800), color = accentInk, maxLines = 1)
                     Text(
@@ -708,9 +714,11 @@ private val NEXT_CARD_FIRST_W = 330.mpx
 private val NEXT_CARD_W = 250.mpx
 
 /** glcn: walking the channels — the old page leaving, the new one coming in, how far they slide, a held key's pace. */
-private const val SWAP_OUT_MS = 140
-private const val SWAP_IN_MS = 300
-private val SWAP_SHIFT = 90.mpx
+private const val SWAP_OUT_MS = 120
+private const val SWAP_IN_MS = 260
+private val SWAP_SHIFT = 48.mpx
+/** glcn: frames the new page gets, unseen, to be built and laid out before it comes in. */
+private const val SWAP_BUILD_FRAMES = 2
 private const val QUICK_SWAP_MS = 350L
 /** glcn: how long a page change waits for the next page's picture and details before sliding in anyway. */
 private const val SWAP_READY_MS = 350L

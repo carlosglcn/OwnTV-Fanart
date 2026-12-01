@@ -70,3 +70,7 @@ Versión de pruebas de OwnTV Fanart. Se instala al lado de la normal.
 - ⏱️ Dos marcas más en el informe de arranque (pre-shell y frame-after-ready) para localizar los ~2 s que faltan.
 
 - 🎯 Aspecto: el foco toma al instante el color del tema sobre el que estás (también los temas con degradado); el fondo y el resto de la vista previa siguen cambiando tras la breve espera. El foco ya no se queda con el color del tema anterior ni con el de cuando abriste la hoja.
+
+- 🖼️ Info del programa: el logo del canal se ve con sus colores originales también en modo claro (lo blanco ya no pasa a gris).
+
+- 🎞️ Info del programa: el cambio de canal con ◀ ▶ es un fundido con un desplazamiento corto y ya no se traba. La página nueva se prepara sin verse y entra después; la anterior desaparece del todo.

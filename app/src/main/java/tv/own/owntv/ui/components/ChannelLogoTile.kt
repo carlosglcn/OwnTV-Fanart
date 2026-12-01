@@ -58,6 +58,8 @@ fun ChannelLogoTile(
     fill: Color = tv.own.owntv.ui.theme.StageColors.Ink.copy(alpha = 0.04f),
     contentScale: ContentScale = ContentScale.Fit,
     surfaceLuminance: Float = tv.own.owntv.ui.theme.StageColors.GlassOff.luminance(),
+    /** glcn: the logo in its own colours even on a light page (no greyed whites) — over a picture, not a plain page. */
+    asDrawn: Boolean = false,
     fallback: @Composable () -> Unit,
 ) {
     // null = still loading, true = loaded, false = failed. Keyed on the URL so a recycled row
@@ -103,8 +105,8 @@ fun ChannelLogoTile(
     val request = remember(logoUrl, platformContext) {
         ImageRequest.Builder(platformContext).data(logoUrl).allowHardware(false).transformations(LogoTrim).build()
     }
-    val onLightRequest = remember(logoUrl, platformContext, lightPage) {
-        if (!lightPage) null
+    val onLightRequest = remember(logoUrl, platformContext, lightPage, asDrawn) {
+        if (!lightPage || asDrawn) null
         else ImageRequest.Builder(platformContext).data(logoUrl).allowHardware(false).transformations(LogoTrim, LogoOnLight).build()
     }
     val asDrawn by androidx.compose.animation.core.animateFloatAsState(
