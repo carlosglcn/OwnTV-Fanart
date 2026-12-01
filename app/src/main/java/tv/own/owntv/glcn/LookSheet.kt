@@ -44,9 +44,14 @@ import tv.own.owntv.core.theme.GlcnTheme
 import tv.own.owntv.ui.stage.StageGroupLabel
 import tv.own.owntv.ui.stage.StagePopup
 import tv.own.owntv.ui.stage.StageSurface
+import tv.own.owntv.core.theme.AccentColor
+import tv.own.owntv.ui.theme.OwnTVTheme
+import tv.own.owntv.ui.theme.StageAccent
 import tv.own.owntv.ui.theme.StageColors
 import tv.own.owntv.ui.theme.mpx
+import tv.own.owntv.ui.theme.ownTvColors
 import tv.own.owntv.ui.theme.stageAccent
+import tv.own.owntv.ui.theme.stageAccentOf
 import tv.own.owntv.ui.theme.stageText
 
 /**
@@ -98,9 +103,12 @@ internal fun LookSheet(
             GlcnTheme.entries.forEachIndexed { i, theme ->
                 val st = theme.style(light)
                 val isKept = theme == kept
+                // The focus wears this theme's accent at once; the page and the rest follow after PREVIEW_SETTLE_MS.
+                val own = themeAccent(st)
                 StageSurface(
                     onClick = { kept = theme; hovered = null },
                     radius = 16.mpx,
+                    accent = own,
                     modifier = Modifier.fillMaxWidth()
                         .onFocusChanged { if (it.isFocused) hovered = theme else if (hovered == theme) hovered = null }
                         .then(if (isKept || (kept == null && i == 0)) Modifier.focusRequester(first) else Modifier),
@@ -108,13 +116,13 @@ internal fun LookSheet(
                     Row(Modifier.padding(horizontal = 8.mpx, vertical = 6.mpx), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(16.mpx)) {
                         ThemeSwatch(st, Modifier.size(76.mpx, 46.mpx))
                         Column(Modifier.weight(1f)) {
-                            Text(theme.label(), style = stageText(18, 800), maxLines = 1, color = if (focused) stageAccent.onAccent else StageColors.Text)
+                            Text(theme.label(), style = stageText(18, 800), maxLines = 1, color = if (focused) own.onAccent else StageColors.Text)
                             Text(
                                 stringResource(themeLine(theme)), style = stageText(13, 500), maxLines = 1, overflow = TextOverflow.Ellipsis,
-                                color = if (focused) stageAccent.onAccent.copy(alpha = 0.8f) else StageColors.Dim,
+                                color = if (focused) own.onAccent.copy(alpha = 0.8f) else StageColors.Dim,
                             )
                         }
-                        if (isKept) Text("✓", style = stageText(20, 800), color = if (focused) stageAccent.onAccent else stageAccent.accent)
+                        if (isKept) Text("✓", style = stageText(20, 800), color = if (focused) own.onAccent else stageAccent.accent)
                     }
                 }
             }
@@ -160,6 +168,26 @@ internal fun LookSheet(
 }
 
 private const val PREVIEW_SETTLE_MS = 350L
+
+/**
+ * The focus colours [style] will have once applied, worked out the way applying it does (its accent becomes the
+ * custom accent): so a theme row focuses in its own colour at once, not in the one of the theme on screen. A focus
+ * colour the user chose (Personalise › Focus) is kept, as applying a theme keeps it. Keyed on the colours in use, so
+ * it is never left on those of the theme the sheet opened with.
+ */
+@Composable
+private fun themeAccent(style: GlcnStyle): StageAccent {
+    val now = OwnTVTheme.colors
+    return remember(style, now.primary, now.focusBorder) {
+        val c = ownTvColors(isDark = !style.light, accent = AccentColor.TEAL, customAccent = style.accentHex)
+        val focus = if (now.focusBorder != now.primary) now.focusBorder else c.primary
+        stageAccentOf(
+            c.primary, c.onPrimary, focus, style.light, Color(style.text),
+            second = style.accent2Hex?.let { runCatching { Color(android.graphics.Color.parseColor(it)) }.getOrNull() },
+            ownSecond = true,
+        )
+    }
+}
 
 private fun themeLine(theme: GlcnTheme): Int = when (theme) {
     GlcnTheme.RIA -> R.string.glcn_theme_line_ria

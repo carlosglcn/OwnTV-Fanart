@@ -68,3 +68,5 @@ Versión de pruebas de OwnTV Fanart. Se instala al lado de la normal.
 - 🎨 Aspecto nuevo (con «Ventanas: Nuevas»): hoja lateral y la propia app como vista previa. Al moverte por los temas la pantalla de detrás cambia al momento; OK lo deja puesto (✓) y al salir de la lista o con Atrás vuelve al que tenías. Cada tema: nombre, una línea y una muestra pequeña con su fondo, su foco y su color. Modo y Fondo, tres botones cada uno. Personalizar y Otros estilos, abajo.
 
 - ⏱️ Dos marcas más en el informe de arranque (pre-shell y frame-after-ready) para localizar los ~2 s que faltan.
+
+- 🎯 Aspecto: el foco toma al instante el color del tema sobre el que estás (también los temas con degradado); el fondo y el resto de la vista previa siguen cambiando tras la breve espera. El foco ya no se queda con el color del tema anterior ni con el de cuando abriste la hoja.

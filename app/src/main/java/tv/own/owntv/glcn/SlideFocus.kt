@@ -48,7 +48,8 @@ class SlideFocusState {
     var current by mutableStateOf<Any?>(null)
     var style: StageFocus = StageFocus.FILLED
     var radius: Dp = 12.dp
-    var accent: StageAccent? = null
+    /** The focused item's colours — state, so the box repaints when they change while it keeps focus. */
+    var accent by mutableStateOf<StageAccent?>(null)
     /** The focused item's bounds in the window, kept up to date by that item. */
     var live by mutableStateOf(Rect.Zero)
     /** Where the box was drawn last (window coordinates) and the gap it starts from, shrinking with [glide] 1 → 0. */
@@ -199,6 +200,9 @@ fun Modifier.slideFocusReport(st: SlideFocusState, style: StageFocus, radius: Dp
             region.onChange = { r -> rect = r; if (st.current === id) st.live = r }
         }
     }
+    // glcn: the box wears the colours of the item it is on now, not those it had when focus came to it (a theme
+    // applied while focus stays put — the Appearance sheet — would otherwise leave the old colour on it).
+    androidx.compose.runtime.SideEffect { if (st.current === id && st.accent != accent) st.accent = accent }
     return this
         .onFocusChanged {
             if (it.isFocused) {

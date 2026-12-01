@@ -164,8 +164,11 @@ private fun androidx.compose.ui.graphics.drawscope.DrawScope.drawStageFocusInner
         return
     }
     // glcn: a style with a second accent (Brasa) — see EmberFocus.
-    tv.own.owntv.glcn.EmberFocus.second?.let { second ->
-        val sweep = Brush.horizontalGradient(tv.own.owntv.glcn.EmberFocus.sweepOf(a.accent, second))
+    // An accent that brings its own second (a theme not applied yet) is drawn with that pair as it is.
+    (if (a.ownSecond) a.second else tv.own.owntv.glcn.EmberFocus.second)?.let { second ->
+        val sweep = Brush.horizontalGradient(
+            if (a.ownSecond) tv.own.owntv.glcn.EmberFocus.stops(a.accent, second) else tv.own.owntv.glcn.EmberFocus.sweepOf(a.accent, second),
+        )
         when (style) {
             StageFocus.FX -> {
                 drawBoxShadow(a.accent.copy(alpha = 0.18f), 30 * px, r, dy = 6 * px)

@@ -240,7 +240,35 @@ data class StageAccent(
      * vanish there (a white or pale accent under the light theme, a near-black one under the dark).
      */
     val ink: Color = accent,
+    /**
+     * glcn: the second accent this focus is drawn with, when [ownSecond] — a theme shown before it is applied (the
+     * Appearance sheet's theme rows). Otherwise the theme in use decides ([tv.own.owntv.glcn.EmberFocus.second]).
+     */
+    val second: Color? = null,
+    val ownSecond: Boolean = false,
 )
+
+/**
+ * glcn: the accent triple from a theme's colours — what [stageAccent] gives for the theme in use, and the Appearance
+ * sheet for a theme it is about to show.
+ */
+fun stageAccentOf(
+    primary: Color,
+    onPrimary: Color,
+    focusBorder: Color,
+    isLight: Boolean,
+    pageText: Color,
+    second: Color? = null,
+    ownSecond: Boolean = false,
+): StageAccent {
+    val l = primary.luminance()
+    val ink = if ((isLight && l > INK_LIGHT_MAX) || (!isLight && l < INK_DARK_MIN)) pageText else primary
+    // glcn: text on the accent must read whatever the accent — a theme's own "on" colour is kept only while it
+    // stands out on it; otherwise near-black on a pale accent, white on a dark one.
+    val on = if (contrast(onPrimary, primary) >= ON_ACCENT_MIN_CONTRAST) onPrimary
+        else if (l > 0.4f) Color(0xFF111418) else Color.White
+    return StageAccent(primary, on, if (isLight) primary else focusBorder, ink, second, ownSecond)
+}
 
 /**
  * glcn: the small labels' colour — section names in menus and sheets, Home's row names: the theme's own colour, so a
@@ -281,13 +309,7 @@ val stageAccent: StageAccent
     // In light the pale focus colour vanishes on white, so every ring is the accent itself.
     get() = OwnTVTheme.colors.let {
         val pal = LocalStagePalette.current
-        val l = it.primary.luminance()
-        val ink = if ((pal.isLight && l > INK_LIGHT_MAX) || (!pal.isLight && l < INK_DARK_MIN)) pal.text else it.primary
-        // glcn: text on the accent must read whatever the accent — a theme's own "on" colour is kept only while it
-        // stands out on it; otherwise near-black on a pale accent, white on a dark one.
-        val on = if (contrast(it.onPrimary, it.primary) >= ON_ACCENT_MIN_CONTRAST) it.onPrimary
-            else if (l > 0.4f) Color(0xFF111418) else Color.White
-        StageAccent(it.primary, on, if (pal.isLight) it.primary else it.focusBorder, ink)
+        stageAccentOf(it.primary, it.onPrimary, it.focusBorder, pal.isLight, pal.text)
     }
 
 private fun contrast(a: Color, b: Color): Float {
