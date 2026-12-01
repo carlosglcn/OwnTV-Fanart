@@ -132,22 +132,45 @@ private object LightArt {
         val clear = px.count { (it ushr 24) < 26 }
         if (clear < px.size / 4) return null
         val inkRgb = ink and 0xFFFFFF
+        // glcn: a logo with white lettering made for dark backdrops often carries a soft coloured glow or light
+        // streak (Divergent's blue). Once the letters turn dark, that glow is a smudge behind them: when most of the
+        // logo is white lettering, its faint coloured pixels fade out and the white haze around the letters thins, so
+        // only the solid parts stay. Solid coloured letters (INSIDIOUS' red) are opaque and are kept.
+        var visible = 0
+        var white = 0
+        for (p in px) {
+            val a = p ushr 24
+            if (a < 8) continue
+            visible++
+            if (a >= 200 && isWhite(p)) white++
+        }
+        val glowy = visible > 0 && white >= visible * 0.3
         var changed = 0
         for (i in px.indices) {
             val p = px[i]
             val a = p ushr 24
             if (a < 8) continue
-            val r = (p shr 16) and 0xFF
-            val g = (p shr 8) and 0xFF
-            val b = p and 0xFF
-            val luma = (0.2126 * r + 0.7152 * g + 0.0722 * b) / 255.0
-            val chroma = (maxOf(r, g, b) - minOf(r, g, b)) / 255.0
-            if (luma >= 0.6 && chroma < 0.25) {
-                px[i] = (a shl 24) or inkRgb
+            if (isWhite(p)) {
+                val na = if (glowy && a < 200) a * a / 255 else a
+                px[i] = (na shl 24) or inkRgb
+                changed++
+            } else if (glowy && a < 200) {
+                val na = if (a < 110) 0 else a * (a - 110) / 90
+                px[i] = (na.coerceIn(0, a) shl 24) or (p and 0xFFFFFF)
                 changed++
             }
         }
         if (changed == 0) return null
         return Bitmap.createBitmap(px, w, h, Bitmap.Config.ARGB_8888).asImageBitmap()
+    }
+
+    /** White or near-white, with little colour: the lettering the light page has to redraw. */
+    private fun isWhite(p: Int): Boolean {
+        val r = (p shr 16) and 0xFF
+        val g = (p shr 8) and 0xFF
+        val b = p and 0xFF
+        val luma = (0.2126 * r + 0.7152 * g + 0.0722 * b) / 255.0
+        val chroma = (maxOf(r, g, b) - minOf(r, g, b)) / 255.0
+        return luma >= 0.6 && chroma < 0.25
     }
 }

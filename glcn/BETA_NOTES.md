@@ -53,3 +53,5 @@ Versión de pruebas de OwnTV Fanart. Se instala al lado de la normal.
 - 🎞️ Pasarela: el cartel abierto deja aire a ambos lados y ya no se pega a los vecinos al crecer con el foco.
 
 - 🎄 Sonido de Navidad al abrir: «Jingle Bells» completo en celesta, con acordes suaves, un bajo y cascabeles de trineo, en lugar de seis notas iguales.
+
+- 🔤 Logos de películas en modo claro: el brillo o la raya de color que traen algunos logos hechos para fondo oscuro (la sombra azul de Divergente) se desvanece al pasar las letras a oscuro; las letras de color sólido se mantienen.
