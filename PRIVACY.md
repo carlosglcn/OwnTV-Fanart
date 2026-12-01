@@ -30,7 +30,7 @@ If the app crashes it can build a report on the device. It is only sent if you c
 
 ## Contact
 
-[GitHub issues](https://github.com/carlosglcn/OwnTV-Fanart/issues) · Telegram [t.me/owntvfanart](https://t.me/owntvfanart)
+[GitHub issues](https://github.com/galcn10/OwnTV-Fanart/issues) · Telegram [t.me/owntvfanart](https://t.me/owntvfanart)
 
 ---
 
@@ -66,4 +66,4 @@ OwnTV Fanart usa la API de Trakt, pero **no está respaldada ni certificada por 
 
 ## Contacto
 
-[Incidencias en GitHub](https://github.com/carlosglcn/OwnTV-Fanart/issues) · Telegram [t.me/owntvfanart](https://t.me/owntvfanart)
+[Incidencias en GitHub](https://github.com/galcn10/OwnTV-Fanart/issues) · Telegram [t.me/owntvfanart](https://t.me/owntvfanart)

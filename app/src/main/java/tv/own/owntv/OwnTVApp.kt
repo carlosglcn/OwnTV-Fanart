@@ -144,10 +144,10 @@ class OwnTVApp : Application(), SingletonImageLoader.Factory, androidx.work.Conf
         // this value, so the line changes nothing today — it is here so the television names its own
         // repository instead of relying on core to guess it, the same as the phone app does. A
         // default that happens to be right for one app is a trap for every other one.
-        tv.own.owntv.core.CoreBuildInfo.releaseRepo = "carlosglcn/OwnTV-Fanart" // glcn: our own releases
+        tv.own.owntv.core.CoreBuildInfo.releaseRepo = "galcn10/OwnTV-Fanart" // glcn: our own releases
         // glcn: the beta is published only to a private repository, read with the token pasted once in About.
         if (BuildConfig.GLCN_BETA) {
-            tv.own.owntv.core.CoreBuildInfo.releaseRepo = "carlosglcn/OwnTV-Fanart-Beta"
+            tv.own.owntv.core.CoreBuildInfo.releaseRepo = "galcn10/OwnTV-Fanart-Beta"
             tv.own.owntv.core.CoreBuildInfo.releaseTag = "beta-tv"
             tv.own.owntv.core.CoreBuildInfo.releaseNeedsToken = true
         }

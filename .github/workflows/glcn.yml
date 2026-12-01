@@ -1,12 +1,12 @@
 name: Build glcn
 
-# Builds the glcn fork: this app + the forked core (carlosglcn/OwnTV-Fanart-Core at the commit pinned
+# Builds the glcn fork: this app + the forked core (galcn10/OwnTV-Fanart-Core at the commit pinned
 # in glcn/core.ref), as a signed release APK with its own package id (tv.own.owntv.glcn) so it
 # installs next to the official OwnTV.
 #
 # Output:
 #   - Release "glcn-latest" with OwnTV-Fanart.apk  →
-#     https://github.com/carlosglcn/OwnTV-Fanart/releases/download/glcn-latest/OwnTV-Fanart.apk
+#     https://github.com/galcn10/OwnTV-Fanart/releases/download/glcn-latest/OwnTV-Fanart.apk
 #   - Branch "ci-status": status.txt + build.log (last lines), so the result can be read with git.
 on:
   push:
@@ -34,7 +34,7 @@ jobs:
       - name: Checkout core fork
         uses: actions/checkout@v4
         with:
-          repository: carlosglcn/OwnTV-Fanart-Core
+          repository: galcn10/OwnTV-Fanart-Core
           ref: ${{ steps.pin.outputs.ref }}
           path: core-src
 
@@ -143,14 +143,14 @@ jobs:
             | while read -r t; do gh release delete "$t" --yes --cleanup-tag || true; done
 
       # glcn: the dev branch is the beta — every push publishes it, but only to the PRIVATE repository
-      # carlosglcn/OwnTV-Fanart-Beta (tag beta-tv), so nobody else can see or download it. The beta app
+      # galcn10/OwnTV-Fanart-Beta (tag beta-tv), so nobody else can see or download it. The beta app
       # reads that tag with a read-only token pasted once in About. BETA_PUBLISH_TOKEN is a fine-grained
       # token limited to that repository (Contents: read and write).
       - name: Publish beta (private)
         if: success() && github.ref == 'refs/heads/dev'
         env:
           GH_TOKEN: ${{ secrets.BETA_PUBLISH_TOKEN }}
-          BETA_REPO: carlosglcn/OwnTV-Fanart-Beta
+          BETA_REPO: galcn10/OwnTV-Fanart-Beta
           BETA_TAG: beta-tv
         run: |
           if [ -z "$GH_TOKEN" ]; then echo "::error::Missing secret BETA_PUBLISH_TOKEN"; exit 1; fi

@@ -26,8 +26,8 @@ imágenes en primer plano: el fanart de la guía en Inicio, TV en directo y la g
 
 | Dispositivo | Última versión | Código de Downloader |
 |---|---|---|
-| Android TV (NVIDIA SHIELD, Google TV, Fire TV…) | [OwnTV-Fanart.apk](https://github.com/carlosglcn/OwnTV-Fanart/releases/latest/download/OwnTV-Fanart.apk) | **`6823827`** |
-| Móvil / tablet Android | [OwnTV-Fanart-Mobile.apk](https://github.com/carlosglcn/OwnTV-Fanart-Mobile/releases/latest/download/OwnTV-Fanart-Mobile.apk) | **`6823148`** |
+| Android TV (NVIDIA SHIELD, Google TV, Fire TV…) | [OwnTV-Fanart.apk](https://github.com/galcn10/OwnTV-Fanart/releases/latest/download/OwnTV-Fanart.apk) | **`6823827`** |
+| Móvil / tablet Android | [OwnTV-Fanart-Mobile.apk](https://github.com/galcn10/OwnTV-Fanart-Mobile/releases/latest/download/OwnTV-Fanart-Mobile.apk) | **`6823148`** |
 
 En una TV, abre **Downloader** (de AFTVnews), escribe el código e instala: siempre descarga la última versión.
 

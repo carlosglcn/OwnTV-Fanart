@@ -70,7 +70,7 @@ import tv.own.owntv.ui.theme.stageText
  */
 object Wallpapers {
     const val ANIM_PREFIX = "anim:"
-    private const val BASE_URL = "https://raw.githubusercontent.com/carlosglcn/OwnTV-Fanart/wallpapers/"
+    private const val BASE_URL = "https://raw.githubusercontent.com/galcn10/OwnTV-Fanart/wallpapers/"
     val animated = listOf("aurora", "ondas", "brillos", "nieve", "fugaces", "bokeh", "nacar", "amanecer", "petalos")
     /** The animated ones drawn on a light page — darkened under a dark theme so its white text still reads. */
     val lightAnimated = setOf("nacar", "amanecer", "petalos")
