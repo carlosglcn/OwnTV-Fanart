@@ -1046,8 +1046,9 @@ class SeriesViewModel(
             val show = seriesDao.getSeriesById(ep.seriesId) ?: return@launch
             val source = sourceDao.getById(show.sourceId) ?: return@launch
             if (streamUrlResolver.needsResolve(source) || settings.externalPlayerSeries.first()) return@launch
+            val key = tv.own.owntv.core.player.enginePinKey(show.sourceId, "EPISODE", ep.remoteId) ?: return@launch
             player.probeAhead(
-                tv.own.owntv.core.player.enginePinKey(show.sourceId, "EPISODE", ep.remoteId),
+                key,
                 ep.streamUrl, "${show.name} · S${ep.seasonNumber} E${ep.episodeNumber}", source.userAgent,
                 tv.own.owntv.core.settings.SourceOverrides.headersWithReferer(ep.httpHeaders, source),
             )

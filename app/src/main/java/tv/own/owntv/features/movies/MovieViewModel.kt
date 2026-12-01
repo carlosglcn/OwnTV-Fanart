@@ -659,8 +659,9 @@ class MovieViewModel(
         viewModelScope.launch {
             val source = sourceDao.getById(movie.sourceId) ?: return@launch
             if (streamUrlResolver.needsResolve(source) || settings.externalPlayerMovies.first()) return@launch
+            val key = tv.own.owntv.core.player.enginePinKey(movie.sourceId, "MOVIE", movie.remoteId) ?: return@launch
             player.probeAhead(
-                tv.own.owntv.core.player.enginePinKey(movie.sourceId, "MOVIE", movie.remoteId),
+                key,
                 movie.streamUrl, movie.name, source.userAgent, SourceOverrides.headersWithReferer(movie.httpHeaders, source),
             )
         }
