@@ -1,0 +1,17 @@
+run=46754365884 sha=fa00c552320ab035f74fb7db882433425b7c5bbe
+> Task :core-src:core:verifyI18nLiterals FAILED
+i18n literal inventory failed:
+
+--
+* What went wrong:
+Execution failed for task ':core-src:core:verifyI18nLiterals' (registered in build file 'core-src/core/build.gradle.kts').
+> Hardcoded text check failed — see the report above.
+
+--
+org.gradle.api.tasks.TaskExecutionException: Execution failed for task ':core-src:core:verifyI18nLiterals' (registered in build file 'core-src/core/build.gradle.kts').
+	at org.gradle.api.internal.tasks.execution.DefaultTaskNodeExecutor.lambda$doExecute$1(DefaultTaskNodeExecutor.java:367)
+	at org.gradle.internal.Try$Failure.ifSuccessfulOrElse(Try.java:288)
+--
+BUILD FAILED in 21s
+29 actionable tasks: 22 executed, 7 from cache
+Configuration cache entry stored.
