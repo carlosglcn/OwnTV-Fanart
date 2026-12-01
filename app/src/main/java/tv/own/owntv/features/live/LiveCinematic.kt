@@ -41,7 +41,6 @@ import androidx.compose.foundation.layout.widthIn
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.drawscope.clipRect
 import androidx.compose.ui.graphics.drawscope.drawIntoCanvas
-import androidx.compose.ui.graphics.drawscope.scale
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextOverflow
@@ -94,6 +93,8 @@ private const val HERO_SPARE = 56
 private const val HERO_FOOT = 10
 /** glcn: the width over which the words' wash fades out towards the preview box (the gap between them). */
 private const val WASH_FADE = 44
+/** glcn: how far above and below the words the wash melts away. */
+private const val WASH_VFADE = 90
 private const val SYNOPSIS_LINES = 4
 
 @OptIn(androidx.compose.foundation.ExperimentalFoundationApi::class)
@@ -435,29 +436,35 @@ private fun LiveCinematicHero(
         Column(
             Modifier.width(if (showVideo) 1000.mpx else 1100.mpx).heightIn(max = room).padding(top = 6.mpx)
                 .drawBehind {
-                    // glcn: a soft oval of the page colour, no edges anywhere: strongest behind the words, fading out
-                    // well past them on every side (a radial glow stretched to the text's shape).
-                    val cx = size.width * 0.42f
-                    val cy = size.height * 0.5f
-                    val rx = size.width * 0.92f
-                    val ry = size.height * 1.05f
+                    // glcn: a plain sweep of the page colour from the words' side towards the picture — strong behind
+                    // the words, gone well past their end, and melting away above and below. It used to be an oval
+                    // glow, which on a light page read as a pale stain with curved edges over the picture.
                     // glcn: never over the preview box to the left of the words (it lay on its black as a pale glow) — and
                     // with no edge either: the wash fades out across the gap between the box and the words. A plain
                     // clip there left a line down the page.
                     val fade = WASH_FADE.mpx.toPx()
-                    val bounds = androidx.compose.ui.geometry.Rect(-fade, -size.height, size.width * 2f, size.height * 2f)
+                    val v = WASH_VFADE.mpx.toPx()
+                    val bounds = androidx.compose.ui.geometry.Rect(-fade, -v, size.width * 1.3f, size.height + v)
                     drawIntoCanvas { canvas ->
                         canvas.saveLayer(bounds, androidx.compose.ui.graphics.Paint())
                         clipRect(left = bounds.left, top = bounds.top, right = bounds.right, bottom = bounds.bottom) {
-                            scale(scaleX = rx / ry, scaleY = 1f, pivot = androidx.compose.ui.geometry.Offset(cx, cy)) {
-                                drawCircle(
-                                    Brush.radialGradient(
-                                        0f to wash.copy(alpha = 0.92f), 0.6f to wash.copy(alpha = 0.78f), 1f to wash.copy(alpha = 0f),
-                                        center = androidx.compose.ui.geometry.Offset(cx, cy), radius = ry,
-                                    ),
-                                    radius = ry, center = androidx.compose.ui.geometry.Offset(cx, cy),
-                                )
-                            }
+                            drawRect(
+                                Brush.horizontalGradient(
+                                    0f to wash.copy(alpha = 0.9f), 0.45f to wash.copy(alpha = 0.8f), 0.75f to wash.copy(alpha = 0.35f), 1f to wash.copy(alpha = 0f),
+                                    startX = bounds.left, endX = bounds.right,
+                                ),
+                                topLeft = bounds.topLeft, size = bounds.size,
+                            )
+                            // Soft top and bottom: no line where the sweep ends.
+                            drawRect(
+                                Brush.verticalGradient(
+                                    0f to Color.Transparent, (v / bounds.height) to Color.Black,
+                                    (1f - v / bounds.height) to Color.Black, 1f to Color.Transparent,
+                                    startY = bounds.top, endY = bounds.bottom,
+                                ),
+                                topLeft = bounds.topLeft, size = bounds.size,
+                                blendMode = androidx.compose.ui.graphics.BlendMode.DstIn,
+                            )
                             drawRect(
                                 Brush.horizontalGradient(0f to Color.Transparent, 1f to Color.Black, startX = -fade, endX = 0f),
                                 topLeft = androidx.compose.ui.geometry.Offset(-fade, bounds.top),

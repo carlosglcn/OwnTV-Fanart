@@ -78,3 +78,5 @@ Versión de pruebas de OwnTV Fanart. Se instala al lado de la normal.
 - 📺 Tira de canales: con ▼, «A continuación» muestra 5 programas por canal (antes 3); la ficha de la derecha sube para dejarles sitio.
 
 - ✅ VLC y otros reproductores externos: un capítulo o película visto hasta el final, dejando que termine solo, se marca como visto (VLC cerraba sin decir dónde se quedó y no se guardaba nada).
+
+- 🌫️ TV en directo (diseño Cine): el velo detrás del título y la sinopsis es ahora un degradado limpio que se funde hacia la imagen, en vez de un óvalo que en el tema claro parecía una mancha.
