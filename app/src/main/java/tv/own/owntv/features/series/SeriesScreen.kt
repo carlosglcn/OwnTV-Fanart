@@ -736,11 +736,16 @@ private fun SeriesGrid(
         if (idx >= 0) runwayAt = idx
     }
     val openMenu: (tv.own.owntv.core.database.entity.SeriesEntity, Int) -> Unit = { show, index -> if (index >= 0) stripMenu = null; contextSeries = show; contextSeriesId = show.id; contextSeriesIndex = index }
+    val restorePending by androidx.compose.runtime.rememberUpdatedState(restoreShowId != null)
     val onShowFocus: (tv.own.owntv.core.database.entity.SeriesEntity) -> Unit = { show ->
         vm.onSeriesFocused(show)
         gridTitleIds[selectedKey] = show.id
-        stripOpenAt = -1
-        memory.stripId = null
+        // glcn: back from a show opened in Keep watching, a poster can take the focus for a moment before the strip is
+        // back; that must not forget where the show was opened from, or the focus ends on its poster below.
+        if (!restorePending) {
+            stripOpenAt = -1
+            memory.stripId = null
+        }
         if (rememberSeries) perCategorySeriesIds[selectedKey] = show.id
     }
     val stripCards = stripShows.map { st ->

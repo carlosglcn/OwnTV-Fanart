@@ -80,3 +80,7 @@ Versión de pruebas de OwnTV Fanart. Se instala al lado de la normal.
 - ✅ VLC y otros reproductores externos: un capítulo o película visto hasta el final, dejando que termine solo, se marca como visto (VLC cerraba sin decir dónde se quedó y no se guardaba nada).
 
 - 🌫️ TV en directo (diseño Cine): el velo detrás del título y la sinopsis es ahora un degradado limpio que se funde hacia la imagen, en vez de un óvalo que en el tema claro parecía una mancha.
+
+- 📺 Series › Seguir viendo: la serie vuelve a salir la primera tras acabar un capítulo, aunque luego empieces el siguiente y no llegue a abrirse (esos arranques de pocos segundos ya no cuentan).
+
+- 🎯 Series: al volver de la ficha de una serie abierta desde «Seguir viendo», el foco vuelve a esa tarjeta y no al póster de la fila de abajo.
