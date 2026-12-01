@@ -18,6 +18,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.drawscope.clipPath
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.res.stringResource
@@ -240,7 +241,7 @@ private fun AutoSketch(theme: GlcnTheme, modifier: Modifier) {
             val night = androidx.compose.ui.graphics.Path().apply {
                 moveTo(size.width, 0f); lineTo(size.width, size.height); lineTo(0f, size.height); close()
             }
-            androidx.compose.ui.graphics.drawscope.clipPath(night) { drawStyleScreen(theme.dark) }
+            clipPath(night) { drawStyleScreen(theme.dark) }
         }
         Text("☀", style = stageText(14, 700), color = Color(0xFFFFB020), modifier = Modifier.align(androidx.compose.ui.Alignment.TopStart).padding(4.mpx))
         Text("☾", style = stageText(14, 700), color = Color.White, modifier = Modifier.align(androidx.compose.ui.Alignment.BottomEnd).padding(4.mpx))
