@@ -1518,12 +1518,14 @@
 1	log	app/src/main/java/tv/own/owntv/glcn/LogoRefresh.kt	logo list failed: ${it.message}
 1	log	app/src/main/java/tv/own/owntv/glcn/LogoRefresh.kt	logo refresh failed: ${it.message}
 1	technical	app/src/main/java/tv/own/owntv/glcn/LookPopup.kt	1 ·
-1	technical	app/src/main/java/tv/own/owntv/glcn/LookPopup.kt	2 ·
-1	technical	app/src/main/java/tv/own/owntv/glcn/LookPopup.kt	3 ·
+2	technical	app/src/main/java/tv/own/owntv/glcn/LookPopup.kt	2 ·
+2	technical	app/src/main/java/tv/own/owntv/glcn/LookPopup.kt	3 ·
 1	technical	app/src/main/java/tv/own/owntv/glcn/LookPopup.kt	›
 1	technical	app/src/main/java/tv/own/owntv/glcn/LookPopup.kt	▾
 1	technical	app/src/main/java/tv/own/owntv/glcn/LookPopup.kt	●
-1	technical	app/src/main/java/tv/own/owntv/glcn/LookPopup.kt	✓
+1	technical	app/src/main/java/tv/own/owntv/glcn/LookPopup.kt	☀
+1	technical	app/src/main/java/tv/own/owntv/glcn/LookPopup.kt	☾
+2	technical	app/src/main/java/tv/own/owntv/glcn/LookPopup.kt	✓
 1	preference-key	app/src/main/java/tv/own/owntv/glcn/LowRam.kt	asked
 1	technical	app/src/main/java/tv/own/owntv/glcn/LowRam.kt	asked_slow
 1	preference-key	app/src/main/java/tv/own/owntv/glcn/LowRam.kt	forced

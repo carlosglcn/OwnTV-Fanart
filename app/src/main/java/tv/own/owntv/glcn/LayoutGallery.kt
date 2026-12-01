@@ -5,6 +5,7 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
@@ -38,14 +39,58 @@ import tv.own.owntv.ui.theme.stageText
  * glcn: the way to choose a layout — a card per option with a small drawing of how the screen will look,
  * the same as Home's. One card is one choice; OK picks it and closes.
  */
-internal class GalleryOption(val key: String, val name: Int, val desc: Int, val sketch: DrawScope.(Color, Color, Color) -> Unit)
+internal class GalleryOption(val key: String, val name: Int, val desc: Int, val sketch: DrawScope.(Color, Color, Color) -> Unit, val screen: LayoutSketch? = null)
 
 @Composable
 internal fun GalleryPopup(title: Int, body: Int?, options: List<GalleryOption>, current: String, onPick: (String) -> Unit, onDismiss: () -> Unit) {
     val first = remember { FocusRequester() }
     LaunchedEffect(Unit) { delay(80); runCatching { first.requestFocus() } }
     StagePopup(onDismiss = onDismiss, title = stringResource(title), body = body?.let { stringResource(it) }, width = 1620.mpx) {
-        Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(18.mpx)) {
+        if (WindowLook.isNew) {
+            // glcn (new windows): each option as its screen in small; the chosen one with a ✓, the focus a ring.
+            val perRow = if (options.size == 4) 2 else options.size
+            val page = tv.own.owntv.ui.theme.LocalStagePalette.current.page
+            val ink = StageColors.Ink
+            val accent = stageAccent.accent
+            Column(Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(18.mpx)) {
+                options.chunked(perRow).forEachIndexed { r, row ->
+                    Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(28.mpx)) {
+                        row.forEachIndexed { c, o ->
+                            val oi = r * perRow + c
+                            val picked = o.key == current
+                            StageSurface(
+                                onClick = { onPick(o.key); onDismiss() },
+                                radius = 22.mpx,
+                                focusStyle = tv.own.owntv.ui.stage.StageFocus.POSTER,
+                                modifier = Modifier.weight(1f).staggerAt(oi, step = 90).then(if (picked || (options.none { it.key == current } && o === options.first())) Modifier.focusRequester(first) else Modifier),
+                            ) { _ ->
+                                val picture: @Composable (Modifier) -> Unit = { m ->
+                                    Box(m) {
+                                        Canvas(Modifier.fillMaxWidth().aspectRatio(16f / 9f)) {
+                                            drawLayoutScreen(o.screen ?: LayoutSketch { }, ink, accent, page)
+                                        }
+                                        if (picked) PickedMark(Modifier.align(androidx.compose.ui.Alignment.TopEnd).padding(10.mpx), 30.mpx)
+                                    }
+                                }
+                                val words: @Composable (Modifier) -> Unit = { m ->
+                                    Column(m, verticalArrangement = Arrangement.spacedBy(6.mpx)) {
+                                        Text(stringResource(o.name), style = stageText(21, 800), maxLines = 1, color = StageColors.Text)
+                                        if (o.desc != 0) Text(stringResource(o.desc), style = stageText(15, 500), maxLines = 4, overflow = TextOverflow.Ellipsis, color = StageColors.Dim)
+                                    }
+                                }
+                                if (perRow == 2) Row(Modifier.padding(12.mpx), horizontalArrangement = Arrangement.spacedBy(18.mpx)) {
+                                    picture(Modifier.weight(1.15f))
+                                    words(Modifier.weight(1f).padding(top = 6.mpx))
+                                } else Column(Modifier.padding(12.mpx), verticalArrangement = Arrangement.spacedBy(10.mpx)) {
+                                    picture(Modifier.fillMaxWidth())
+                                    words(Modifier.fillMaxWidth().padding(horizontal = 2.mpx))
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        } else Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(18.mpx)) {
             options.forEachIndexed { oi, o ->
                 val picked = o.key == current
                 StageSurface(
@@ -196,9 +241,9 @@ fun LiveLayoutGallery(current: SettingsRepository.LiveLayout, onPick: (SettingsR
     GalleryPopup(
         title = R.string.settings_live_layout, body = R.string.settings_live_layout_description,
         options = listOf(
-            GalleryOption(SettingsRepository.LiveLayout.STAGE.name, R.string.settings_live_layout_stage, R.string.settings_live_layout_stage_description, liveStage),
-            GalleryOption(SettingsRepository.LiveLayout.SEPARATE.name, R.string.settings_vod_layout_separate, R.string.settings_live_layout_separate_description, liveSeparate),
-            GalleryOption(SettingsRepository.LiveLayout.CINEMATIC.name, R.string.settings_vod_layout_cinematic, R.string.settings_live_layout_cinematic_description, liveCinematic),
+            GalleryOption(SettingsRepository.LiveLayout.STAGE.name, R.string.settings_live_layout_stage, R.string.settings_live_layout_stage_description, liveStage, sketchLiveStage),
+            GalleryOption(SettingsRepository.LiveLayout.SEPARATE.name, R.string.settings_vod_layout_separate, R.string.settings_live_layout_separate_description, liveSeparate, sketchLiveSeparate),
+            GalleryOption(SettingsRepository.LiveLayout.CINEMATIC.name, R.string.settings_vod_layout_cinematic, R.string.settings_live_layout_cinematic_description, liveCinematic, sketchLiveCinematic),
         ),
         current = current.name, onPick = { onPick(SettingsRepository.LiveLayout.valueOf(it)) }, onDismiss = onDismiss,
     )
@@ -208,10 +253,10 @@ fun VodLayoutGallery(current: SettingsRepository.VodLayout, onPick: (SettingsRep
     GalleryPopup(
         title = R.string.settings_vod_layout, body = R.string.settings_vod_layout_screen_description,
         options = listOf(
-            GalleryOption(SettingsRepository.VodLayout.SEPARATE.name, R.string.settings_vod_layout_separate, R.string.settings_vod_layout_separate_description, vodSeparate),
-            GalleryOption(SettingsRepository.VodLayout.CINEMATIC.name, R.string.settings_vod_layout_cinematic, R.string.settings_vod_layout_cinematic_description, vodCinematic),
-            GalleryOption(SettingsRepository.VodLayout.RUNWAY.name, R.string.settings_vod_layout_runway, R.string.settings_vod_layout_runway_description, vodRunway),
-            GalleryOption(SettingsRepository.VodLayout.SHELVES.name, R.string.glcn_vod_layout_shelves, R.string.glcn_vod_layout_shelves_description, vodShelves),
+            GalleryOption(SettingsRepository.VodLayout.SEPARATE.name, R.string.settings_vod_layout_separate, R.string.settings_vod_layout_separate_description, vodSeparate, sketchVodSeparate),
+            GalleryOption(SettingsRepository.VodLayout.CINEMATIC.name, R.string.settings_vod_layout_cinematic, R.string.settings_vod_layout_cinematic_description, vodCinematic, sketchVodCinematic),
+            GalleryOption(SettingsRepository.VodLayout.RUNWAY.name, R.string.settings_vod_layout_runway, R.string.settings_vod_layout_runway_description, vodRunway, sketchVodRunway),
+            GalleryOption(SettingsRepository.VodLayout.SHELVES.name, R.string.glcn_vod_layout_shelves, R.string.glcn_vod_layout_shelves_description, vodShelves, sketchVodShelves),
         ),
         current = current.name, onPick = { onPick(SettingsRepository.VodLayout.valueOf(it)) }, onDismiss = onDismiss,
     )
@@ -244,8 +289,8 @@ fun LiveOpensInGallery(current: SettingsRepository.LiveView, onPick: (SettingsRe
     GalleryPopup(
         title = R.string.settings_live_opens_in, body = R.string.settings_live_opens_in_description,
         options = listOf(
-            GalleryOption(SettingsRepository.LiveView.LIST.name, R.string.content_live_list_view, 0, openInList),
-            GalleryOption(SettingsRepository.LiveView.GUIDE.name, R.string.content_live_guide_view, 0, openInGuide),
+            GalleryOption(SettingsRepository.LiveView.LIST.name, R.string.content_live_list_view, R.string.glcn_live_open_list_desc, openInList, sketchLiveList),
+            GalleryOption(SettingsRepository.LiveView.GUIDE.name, R.string.content_live_guide_view, R.string.glcn_live_open_guide_desc, openInGuide, sketchLiveGuide),
         ),
         current = current.name, onPick = { onPick(SettingsRepository.LiveView.valueOf(it)) }, onDismiss = onDismiss,
     )

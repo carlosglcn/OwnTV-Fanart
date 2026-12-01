@@ -1,6 +1,9 @@
 package tv.own.owntv.glcn
 
+import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.aspectRatio
+import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -14,6 +17,7 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.res.stringResource
@@ -72,7 +76,16 @@ fun LookPopup(
                     row.forEachIndexed { c, theme ->
                         val picked = theme == current
                         val idx = r * THEMES_PER_ROW + c
-                        StageSurface(
+                        if (WindowLook.isNew) {
+                            val st = theme.style(light)
+                            PickTile(
+                                picked = picked, onClick = { onTheme(theme) },
+                                label = theme.label(),
+                                sub = stringResource(if (st.accent2Hex != null) R.string.glcn_look_kind_outline else if (st.glass) R.string.glcn_look_kind_glass else R.string.glcn_look_kind_filled),
+                                modifier = Modifier.weight(1f).staggerAt(idx, step = 40)
+                                    .then(if (picked || (current == null && idx == 0)) Modifier.focusRequester(first) else Modifier),
+                            ) { StyleSketch(st, false, it) }
+                        } else StageSurface(
                             onClick = { onTheme(theme) },
                             radius = 18.mpx,
                             modifier = Modifier.weight(1f).staggerAt(idx, step = 40)
@@ -91,7 +104,44 @@ fun LookPopup(
                 }
             }
 
-            Row(Modifier.fillMaxWidth().padding(top = 6.mpx), horizontalArrangement = Arrangement.spacedBy(28.mpx)) {
+            if (WindowLook.isNew) {
+                // glcn (new windows): the mode and the background as small pictures too, in the theme in use.
+                val theme = current ?: GlcnTheme.RIA
+                val inUse = style ?: theme.style(light)
+                val chosenMode = mode ?: if (light) GLCN_MODE_LIGHT else GLCN_MODE_DARK
+                Row(Modifier.fillMaxWidth().padding(top = 6.mpx), horizontalArrangement = Arrangement.spacedBy(40.mpx)) {
+                    Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(8.mpx)) {
+                        StageGroupLabel("2 · " + stringResource(R.string.glcn_look_mode), sheet = true)
+                        Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(14.mpx)) {
+                            PickTile(chosenMode == GLCN_MODE_AUTO, { onMode(GLCN_MODE_AUTO) }, stringResource(R.string.glcn_look_mode_auto), null, Modifier.weight(1f), small = true) {
+                                AutoSketch(theme, it)
+                            }
+                            PickTile(chosenMode == GLCN_MODE_DARK, { onMode(GLCN_MODE_DARK) }, stringResource(R.string.glcn_look_mode_dark), null, Modifier.weight(1f), small = true) {
+                                StyleSketch(theme.dark, false, it)
+                            }
+                            PickTile(chosenMode == GLCN_MODE_LIGHT, { onMode(GLCN_MODE_LIGHT) }, stringResource(R.string.glcn_look_mode_light), null, Modifier.weight(1f), small = true) {
+                                StyleSketch(theme.light, false, it)
+                            }
+                        }
+                        Text(stringResource(R.string.glcn_look_mode_auto_desc), style = stageText(14, 500), color = StageColors.Dim)
+                    }
+                    Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(8.mpx)) {
+                        StageGroupLabel("3 · " + stringResource(R.string.glcn_look_backdrop), sheet = true)
+                        Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(14.mpx)) {
+                            listOf(
+                                Triple(GLCN_BACKDROP_PLAIN, R.string.glcn_look_backdrop_plain, SKETCH_BACKDROP_PLAIN),
+                                Triple(GLCN_BACKDROP_THEME, R.string.glcn_look_backdrop_theme, SKETCH_BACKDROP_THEME),
+                                Triple(GLCN_BACKDROP_FANART, R.string.glcn_look_backdrop_fanart, SKETCH_BACKDROP_FANART),
+                            ).forEach { (value, label, kind) ->
+                                PickTile(backdrop == value, { onBackdrop(value) }, stringResource(label), null, Modifier.weight(1f), small = true) {
+                                    StyleSketch(inUse, false, it, backdrop = kind)
+                                }
+                            }
+                        }
+                        Text(stringResource(R.string.glcn_look_backdrop_fanart_desc), style = stageText(14, 500), color = StageColors.Dim)
+                    }
+                }
+            } else Row(Modifier.fillMaxWidth().padding(top = 6.mpx), horizontalArrangement = Arrangement.spacedBy(28.mpx)) {
                 Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(8.mpx)) {
                     StageGroupLabel("2 · " + stringResource(R.string.glcn_look_mode), sheet = true)
                     Segments(
@@ -138,6 +188,64 @@ fun LookPopup(
 }
 
 private const val THEMES_PER_ROW = 4
+
+/**
+ * glcn (new windows): a choice shown as a small picture. The chosen one carries a ✓ on its picture, which stays as it
+ * is; the remote's focus is a ring round the tile (it never fills it, so the picture is never hidden).
+ */
+@Composable
+internal fun PickTile(
+    picked: Boolean,
+    onClick: () -> Unit,
+    label: String,
+    sub: String?,
+    modifier: Modifier = Modifier,
+    small: Boolean = false,
+    sketch: @Composable (Modifier) -> Unit,
+) {
+    StageSurface(onClick = onClick, radius = 18.mpx, focusStyle = tv.own.owntv.ui.stage.StageFocus.POSTER, modifier = modifier) { _ ->
+        Column(Modifier.padding(if (small) 6.mpx else 8.mpx), verticalArrangement = Arrangement.spacedBy(if (small) 6.mpx else 8.mpx)) {
+            Box(Modifier.fillMaxWidth()) {
+                sketch(Modifier.fillMaxWidth().aspectRatio(if (small) 1.9f else 2f))
+                if (picked) PickedMark(Modifier.align(androidx.compose.ui.Alignment.TopEnd).padding(if (small) 5.mpx else 8.mpx), if (small) 22.mpx else 28.mpx)
+            }
+            Row(verticalAlignment = androidx.compose.ui.Alignment.Bottom, horizontalArrangement = Arrangement.spacedBy(8.mpx)) {
+                Text(
+                    label, style = stageText(if (small) 15 else 18, if (picked) 800 else 700), maxLines = 1, overflow = TextOverflow.Ellipsis,
+                    color = if (picked || !small) StageColors.Text else StageColors.Muted,
+                )
+                sub?.let { Text(it, style = stageText(13, 500), maxLines = 1, overflow = TextOverflow.Ellipsis, color = StageColors.Dim) }
+            }
+        }
+    }
+}
+
+/** glcn: the ✓ on a chosen picture — a disc in the accent. */
+@Composable
+internal fun PickedMark(modifier: Modifier, size: androidx.compose.ui.unit.Dp) {
+    Box(
+        modifier.size(size).background(stageAccent.accent, androidx.compose.foundation.shape.CircleShape),
+        contentAlignment = androidx.compose.ui.Alignment.Center,
+    ) {
+        Text("✓", style = stageText(if (size > 24.mpx) 16 else 13, 800), color = stageAccent.onAccent)
+    }
+}
+
+/** glcn: the automatic mode — the theme's day side and night side, cut corner to corner, with a sun and a moon. */
+@Composable
+private fun AutoSketch(theme: GlcnTheme, modifier: Modifier) {
+    Box(modifier) {
+        androidx.compose.foundation.Canvas(Modifier.matchParentSize()) {
+            drawStyleScreen(theme.light)
+            val night = androidx.compose.ui.graphics.Path().apply {
+                moveTo(size.width, 0f); lineTo(size.width, size.height); lineTo(0f, size.height); close()
+            }
+            androidx.compose.ui.graphics.drawscope.clipPath(night) { drawStyleScreen(theme.dark) }
+        }
+        Text("☀", style = stageText(14, 700), color = Color(0xFFFFB020), modifier = Modifier.align(androidx.compose.ui.Alignment.TopStart).padding(4.mpx))
+        Text("☾", style = stageText(14, 700), color = Color.White, modifier = Modifier.align(androidx.compose.ui.Alignment.BottomEnd).padding(4.mpx))
+    }
+}
 
 /** A row of choices: the chosen one filled, the rest plain; OK chooses. */
 @Composable

@@ -209,4 +209,9 @@
     <string name="glcn_keys_choose">Elegir</string>
     <string name="glcn_keys_move">Moverse</string>
     <string name="glcn_keys_close">Cerrar</string>
+    <string name="glcn_look_kind_outline">Foco de contorno</string>
+    <string name="glcn_look_kind_glass">Cristal</string>
+    <string name="glcn_look_kind_filled">Foco relleno</string>
+    <string name="glcn_live_open_list_desc">Los canales a la izquierda y el programa en emisión, grande, a la derecha.</string>
+    <string name="glcn_live_open_guide_desc">La parrilla: canales en filas y programas en el tiempo, con la línea de ahora.</string>
 </resources>

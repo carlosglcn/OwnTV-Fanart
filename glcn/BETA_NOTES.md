@@ -55,3 +55,5 @@ Versión de pruebas de OwnTV Fanart. Se instala al lado de la normal.
 - 🎄 Sonido de Navidad al abrir: «Jingle Bells» completo en celesta, con acordes suaves, un bajo y cascabeles de trineo, en lugar de seis notas iguales.
 
 - 🔤 Logos de películas en modo claro: el brillo o la raya de color que traen algunos logos hechos para fondo oscuro (la sombra azul de Divergente) se desvanece al pasar las letras a oscuro; las letras de color sólido se mantienen.
+
+- 🖼️ Selectores con miniaturas fieles (con «Ventanas: Nuevas»): Aspecto dibuja cada tema como un Inicio en pequeño con su foco (contorno en degradado o anillo), su fondo y su cristal, en el modo que tengas; Modo y Fondo pasan a miniaturas (Automático mitad día, mitad noche). Diseño de Películas y Series, Diseño de TV en directo y «TV en directo se abre en» muestran cada pantalla reconocible (menú, barra y colores de tu tema). El elegido lleva ✓ sin rellenar la tarjeta; el foco del mando es un anillo.

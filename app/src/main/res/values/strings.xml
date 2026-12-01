@@ -211,4 +211,9 @@
     <string name="glcn_keys_close">Close</string>
     <string name="glcn_key_up_down" translatable="false">▲ ▼</string>
     <string name="glcn_key_all_ways" translatable="false">▲ ▼ ◀ ▶</string>
+    <string name="glcn_look_kind_outline">Outline focus</string>
+    <string name="glcn_look_kind_glass">Glass</string>
+    <string name="glcn_look_kind_filled">Filled focus</string>
+    <string name="glcn_live_open_list_desc">Channels on the left and the programme on now, large, on the right.</string>
+    <string name="glcn_live_open_guide_desc">The grid: channels in rows, programmes along the time, with the line of now.</string>
 </resources>

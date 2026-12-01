@@ -103,9 +103,89 @@ fun StylePickerPopup(current: GlcnStyle?, onPick: (GlcnStyle?) -> Unit, onDismis
 
 /** A Home in the style's own colours: its page, its panels (glass ones see-through), its accent and text. */
 @Composable
-internal fun StyleSketch(style: GlcnStyle, focused: Boolean, modifier: Modifier) {
+internal fun StyleSketch(style: GlcnStyle, focused: Boolean, modifier: Modifier, backdrop: Int = SKETCH_BACKDROP_THEME) {
+    val newLook = WindowLook.isNew
     Box(modifier) {
-        Canvas(Modifier.matchParentSize()) { drawStyle(style) }
+        Canvas(Modifier.matchParentSize()) { if (newLook) drawStyleScreen(style, backdrop) else drawStyle(style) }
+    }
+}
+
+/** glcn: what the background row's sketches show — the theme's page alone, its own backdrop, or a picture's colours. */
+internal const val SKETCH_BACKDROP_PLAIN = 0
+internal const val SKETCH_BACKDROP_THEME = 1
+internal const val SKETCH_BACKDROP_FANART = 2
+
+/** glcn: the colours the little posters of the sketches are painted in (pairs, top-left → bottom-right). */
+internal val SketchPosters = listOf(
+    Color(0xFF3B5B7A) to Color(0xFFC98B5A), Color(0xFF7A2E3B) to Color(0xFFE0A35A), Color(0xFF2D5A46) to Color(0xFF9BD0A0),
+    Color(0xFF4B3B7A) to Color(0xFFC08AD9), Color(0xFF6A5A2E) to Color(0xFFE6CF7A), Color(0xFF2E4A6A) to Color(0xFF8EC5E6),
+)
+
+/**
+ * glcn (new windows): a theme drawn as a small Home in its own colours — rail, top bar, the title with its buttons and
+ * picture, a row of posters — showing only what sets the theme apart: its page and backdrop, its surfaces (glass where
+ * it has it), the focused button (a gradient where the theme has two accents) and its focus on a picture (an outline in
+ * that gradient, or a solid ring).
+ */
+internal fun DrawScope.drawStyleScreen(style: GlcnStyle, backdrop: Int = SKETCH_BACKDROP_THEME) {
+    val w = size.width
+    val h = size.height
+    val page = Color(style.page)
+    val accent = Color(android.graphics.Color.parseColor(style.accentHex))
+    val accent2 = style.accent2Hex?.let { Color(android.graphics.Color.parseColor(it)) }
+    val text = Color(style.text)
+    val muted = Color(style.muted)
+    val corner = CornerRadius(w * 0.045f, w * 0.045f)
+    val frame = androidx.compose.ui.graphics.Path().apply { addRoundRect(androidx.compose.ui.geometry.RoundRect(0f, 0f, w, h, corner)) }
+    clipPath(frame) {
+        drawRect(page)
+        when (backdrop) {
+            SKETCH_BACKDROP_THEME -> style.gradient?.map { Color(it) }?.let { stops ->
+                if (style.motion == GlcnStyle.MOTION_STILL) drawStill(stops) else drawLights(stops.take(3), stops.last(), 0.18f)
+            }
+            SKETCH_BACKDROP_FANART -> {
+                val (a, b) = SketchPosters[1]
+                drawRect(Brush.radialGradient(listOf(b.copy(alpha = 0.6f), Color.Transparent), Offset(w * 0.75f, h * 0.2f), w * 0.6f))
+                drawRect(Brush.radialGradient(listOf(a.copy(alpha = 0.8f), Color.Transparent), Offset(w * 0.2f, h * 0.85f), w * 0.7f))
+            }
+        }
+        fun surface(x: Float, y: Float, bw: Float, bh: Float, r: Float) {
+            if (style.glass) {
+                drawRoundRect((if (style.light) Color.White.copy(alpha = 0.65f) else Color.White.copy(alpha = 0.10f)), Offset(x, y), Size(bw, bh), CornerRadius(r, r))
+                drawRoundRect(text.copy(alpha = 0.14f), Offset(x, y), Size(bw, bh), CornerRadius(r, r), style = Stroke(1.2f))
+            } else {
+                drawRoundRect(Color(style.glassTint), Offset(x, y), Size(bw, bh), CornerRadius(r, r))
+            }
+        }
+        fun line(x: Float, y: Float, lw: Float, th: Float, c: Color) = drawRoundRect(c, Offset(x, y), Size(lw, th), CornerRadius(th / 2, th / 2))
+        val u = w / 300f
+        // rail and top bar
+        surface(6 * u, 26 * u, 10 * u, h - 34 * u, 5 * u)
+        surface(22 * u, 7 * u, 42 * u, 9 * u, 4.5f * u)
+        surface(w - 38 * u, 7 * u, 30 * u, 9 * u, 4.5f * u)
+        // the title, its lines and buttons (the first focused), the picture to the right
+        val x0 = 24 * u
+        line(x0, 30 * u, 80 * u, 6.4f * u, text)
+        line(x0, 41 * u, 120 * u, 4 * u, muted.copy(alpha = 0.6f))
+        line(x0, 49 * u, 100 * u, 4 * u, muted.copy(alpha = 0.6f))
+        val by = 61 * u
+        if (accent2 != null) drawRoundRect(Brush.horizontalGradient(listOf(accent, accent2), x0, x0 + 40 * u), Offset(x0, by), Size(40 * u, 11 * u), CornerRadius(5.5f * u, 5.5f * u))
+        else drawRoundRect(accent, Offset(x0, by), Size(40 * u, 11 * u), CornerRadius(5.5f * u, 5.5f * u))
+        surface(x0 + 45 * u, by, 28 * u, 11 * u, 5.5f * u)
+        val (pa, pb) = SketchPosters[0]
+        drawRoundRect(Brush.linearGradient(listOf(pa, pb), Offset(w - 104 * u, 26 * u), Offset(w - 8 * u, 82 * u)), Offset(w - 104 * u, 26 * u), Size(96 * u, 56 * u), CornerRadius(9 * u, 9 * u))
+        // a row of posters, the first focused in the theme's own way
+        val py = 90 * u
+        val pw = 40 * u
+        val ph = (h - py - 8 * u).coerceAtLeast(20 * u)
+        repeat(6) { i ->
+            val px = x0 + i * (pw + 7 * u) + if (i > 0) 4 * u else 0f
+            val (a, b) = SketchPosters[(i + 1) % SketchPosters.size]
+            drawRoundRect(Brush.linearGradient(listOf(a, b), Offset(px, py), Offset(px + pw, py + ph)), Offset(px, py), Size(pw, ph), CornerRadius(7 * u, 7 * u))
+        }
+        val pad = 2.5f * u
+        val ringBrush = if (accent2 != null) Brush.linearGradient(listOf(accent, accent2), Offset(x0, py), Offset(x0 + pw, py + ph)) else androidx.compose.ui.graphics.SolidColor(accent)
+        drawRoundRect(ringBrush, Offset(x0 - pad, py - pad), Size(pw + 2 * pad, ph + 2 * pad), CornerRadius(9.5f * u, 9.5f * u), style = Stroke(2.2f * u))
     }
 }
 
