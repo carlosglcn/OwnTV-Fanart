@@ -1111,7 +1111,9 @@ fun PlayerHud(
                                 appendLine(player.streamInfo().joinToString("\n") { (k, v) -> "  $k: $v" })
                                 appendLine("  position: $reportPosition${reportDuration?.let { " / $it" }.orEmpty()}")
                                 // glcn: the file's own sheet, read before it played, against this device.
-                                (player as? tv.own.owntv.player.OwnTVPlayer)?.currentSheetLines()?.forEach { appendLine("  file · $it") }
+                                meta.contentKey?.let { tv.own.owntv.player.MediaProbe.sheet(it) }?.let { sheet ->
+                                    tv.own.owntv.player.MediaProbe.verdict(sheet, tv.own.owntv.player.DeviceMediaMap.snapshot(reportContext))
+                                }?.forEach { appendLine("  file · $it") }
                             }
                             PlaybackErrorLog.report(
                                 context = reportContext,
