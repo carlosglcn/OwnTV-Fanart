@@ -943,7 +943,7 @@ internal fun AboutPage(vm: MoreCountsViewModel, entry: FocusRequester, onOpenLan
         Column(Modifier.padding(top = 12.mpx), verticalArrangement = Arrangement.spacedBy(10.mpx)) {
             for ((label, repo) in listOf(
                 stringResource(R.string.glcn_about_original) + " · " + stringResource(R.string.glcn_about_by, "ahXN00") to GITHUB_REPO,
-                stringResource(R.string.glcn_about_this) + " · " + stringResource(R.string.glcn_about_by, "carlosglcn") to GLCN_REPO,
+                stringResource(R.string.glcn_about_this) + " · " + stringResource(R.string.glcn_about_by, "galcn10") to GLCN_REPO,
             )) {
                 Row(
                     Modifier.height(44.mpx).background(StageColors.ControlFill, RoundedCornerShape(15.mpx)).padding(horizontal = 16.mpx),

@@ -5,7 +5,7 @@
 🇬🇧 **[Read in English](README.md)**
 
 **Una versión no oficial y modificada de [OwnTV](https://github.com/ahXN00/OwnTV) de [ahXN00](https://github.com/ahXN00)**,
-mantenida por [Carlos (carlosglcn)](https://github.com/carlosglcn). Conserva todo lo que hace OwnTV y pone las
+mantenida por [Carlos (galcn10)](https://github.com/galcn10). Conserva todo lo que hace OwnTV y pone las
 imágenes en primer plano: el fanart de la guía en Inicio, TV en directo y la guía, y algunos extras más.
 
 > Los problemas de esta versión, por favor, repórtalos **aquí**, no al autor original.
@@ -26,8 +26,8 @@ imágenes en primer plano: el fanart de la guía en Inicio, TV en directo y la g
 
 | Dispositivo | Última versión | Código de Downloader |
 |---|---|---|
-| Android TV (NVIDIA SHIELD, Google TV, Fire TV…) | [OwnTV-Fanart.apk](https://github.com/carlosglcn/OwnTV-Fanart/releases/latest/download/OwnTV-Fanart.apk) | **`6823827`** |
-| Móvil / tablet Android | [OwnTV-Fanart-Mobile.apk](https://github.com/carlosglcn/OwnTV-Fanart-Mobile/releases/latest/download/OwnTV-Fanart-Mobile.apk) | **`6823148`** |
+| Android TV (NVIDIA SHIELD, Google TV, Fire TV…) | [OwnTV-Fanart.apk](https://github.com/galcn10/OwnTV-Fanart/releases/latest/download/OwnTV-Fanart.apk) | **`6823827`** |
+| Móvil / tablet Android | [OwnTV-Fanart-Mobile.apk](https://github.com/galcn10/OwnTV-Fanart-Mobile/releases/latest/download/OwnTV-Fanart-Mobile.apk) | **`6823148`** |
 
 En una TV, abre **Downloader** (de AFTVnews), escribe el código e instala: siempre descarga la última versión.
 

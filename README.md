@@ -5,7 +5,7 @@
 🇪🇸 **[Leer en español](README.es.md)**
 
 **An unofficial, modified version of [OwnTV](https://github.com/ahXN00/OwnTV) by [ahXN00](https://github.com/ahXN00)**,
-maintained by [Carlos (carlosglcn)](https://github.com/carlosglcn). It keeps everything OwnTV does and puts the
+maintained by [Carlos (galcn10)](https://github.com/galcn10). It keeps everything OwnTV does and puts the
 pictures first: the guide's fanart across Home, Live TV and the guide, and a few extras on top.
 
 > Please report problems with this version **here**, not to the original author.
@@ -26,13 +26,13 @@ pictures first: the guide's fanart across Home, Live TV and the guide, and a few
 
 | Device | Latest release | Downloader code |
 |---|---|---|
-| Android TV (NVIDIA SHIELD, Google TV, Fire TV…) | [OwnTV-Fanart.apk](https://github.com/carlosglcn/OwnTV-Fanart/releases/latest/download/OwnTV-Fanart.apk) | **`6823827`** |
-| Android phone / tablet | [OwnTV-Fanart-Mobile.apk](https://github.com/carlosglcn/OwnTV-Fanart-Mobile/releases/latest/download/OwnTV-Fanart-Mobile.apk) | **`6823148`** |
+| Android TV (NVIDIA SHIELD, Google TV, Fire TV…) | [OwnTV-Fanart.apk](https://github.com/galcn10/OwnTV-Fanart/releases/latest/download/OwnTV-Fanart.apk) | **`6823827`** |
+| Android phone / tablet | [OwnTV-Fanart-Mobile.apk](https://github.com/galcn10/OwnTV-Fanart-Mobile/releases/latest/download/OwnTV-Fanart-Mobile.apk) | **`6823148`** |
 
 On a TV, open **Downloader** (by AFTVnews), type the code and install — it always fetches the newest version.
 
-[![TV downloads](https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fraw.githubusercontent.com%2Fcarlosglcn%2FOwnTV-Fanart%2Fstats%2Fdownloads.json&query=%24.total&label=TV%20downloads&color=00c2a8)](https://github.com/carlosglcn/OwnTV-Fanart/releases)
-[![Phone downloads](https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fraw.githubusercontent.com%2Fcarlosglcn%2FOwnTV-Fanart-Mobile%2Fstats%2Fdownloads.json&query=%24.total&label=Phone%20downloads&color=00c2a8)](https://github.com/carlosglcn/OwnTV-Fanart-Mobile/releases)
+[![TV downloads](https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fraw.githubusercontent.com%2Fgalcn10%2FOwnTV-Fanart%2Fstats%2Fdownloads.json&query=%24.total&label=TV%20downloads&color=00c2a8)](https://github.com/galcn10/OwnTV-Fanart/releases)
+[![Phone downloads](https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fraw.githubusercontent.com%2Fgalcn10%2FOwnTV-Fanart-Mobile%2Fstats%2Fdownloads.json&query=%24.total&label=Phone%20downloads&color=00c2a8)](https://github.com/galcn10/OwnTV-Fanart-Mobile/releases)
 
 It installs **beside** the official app (its own package, `tv.own.owntv.glcn`), and tells you in-app when a new version is out.
 
