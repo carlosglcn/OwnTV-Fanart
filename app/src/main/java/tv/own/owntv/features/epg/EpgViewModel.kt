@@ -488,7 +488,8 @@ class EpgViewModel(
         // launch for each playlist, and again for a playlist turned on later (switching lists left the new
         // ones without guide until a manual sync). Only the confident hits; nothing to review, nothing on screen.
         viewModelScope.launch {
-            kotlinx.coroutines.delay(8_000)
+            tv.own.owntv.core.util.Calm.quiet(quietMs = 3_000, afterStartMs = 20_000, maxWaitMs = 120_000) // glcn: a calm moment
+            tv.own.owntv.core.util.Perf.stamp("guide-match")
             silentMatchNewPlaylists()
         }
         settings.defaultSourceId

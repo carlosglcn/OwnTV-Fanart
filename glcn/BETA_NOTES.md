@@ -57,3 +57,10 @@ Versión de pruebas de OwnTV Fanart. Se instala al lado de la normal.
 - 🔤 Logos de películas en modo claro: el brillo o la raya de color que traen algunos logos hechos para fondo oscuro (la sombra azul de Divergente) se desvanece al pasar las letras a oscuro; las letras de color sólido se mantienen.
 
 - 🖼️ Selectores con miniaturas fieles (con «Ventanas: Nuevas»): Aspecto dibuja cada tema como un Inicio en pequeño con su foco (contorno en degradado o anillo), su fondo y su cristal, en el modo que tengas; Modo y Fondo pasan a miniaturas (Automático mitad día, mitad noche). Diseño de Películas y Series, Diseño de TV en directo y «TV en directo se abre en» muestran cada pantalla reconocible (menú, barra y colores de tu tema). El elegido lleva ✓ sin rellenar la tarjeta; el foco del mando es un anillo.
+
+- ⚡ Arranque más ágil (primera tanda; mídelo con un informe):
+  - Las filas de Inicio empiezan a leerse mientras la app arranca, en paralelo, en lugar de esperar a que la pantalla esté montada.
+  - Lo pesado del arranque espera a un momento tranquilo (unos segundos sin pulsar el mando): la precarga de la guía, la sincronización de inicio, el enlace automático de guías, los logos de la guía, el estado de Emby y los deportes. Nada se salta: solo va un poco después.
+  - Las sincronizaciones largas y la escritura de la guía hacen pausas breves entre tandas mientras usas el mando.
+  - Como mucho dos imágenes se decodifican a la vez, para dejar procesador a los menús.
+  - El informe trae más marcas de arranque (shell-enter, shell-viewmodels, startup-sync, guide-match) para seguir afinando.

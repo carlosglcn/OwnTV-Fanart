@@ -171,6 +171,7 @@ fun OwnTVShell(
     var showPlaylistPicker by remember { mutableStateOf(false) }
     // Held by the Activity-scoped ShellViewModel, so a recreation (a script-family language switch)
     // does not close a film that is playing.
+    remember { tv.own.owntv.core.util.Perf.stamp("shell-enter") } // glcn: finer start-up timeline (first composition only)
     val shellVm = org.koin.androidx.compose.koinViewModel<ShellViewModel>()
     var playerMode by shellVm.playerMode
     // glcn: the programme-reminder card takes no focus; while it shows, this accepts it (set where the card is drawn).
@@ -365,6 +366,7 @@ fun OwnTVShell(
         onDispose { playbackSession.livePrevious = null }
     }
     val epgVm = org.koin.androidx.compose.koinViewModel<tv.own.owntv.features.epg.EpgViewModel>()
+    remember { tv.own.owntv.core.util.Perf.stamp("shell-viewmodels") }
     val liveCanZap by liveVm.canZap.collectAsStateWithLifecycle()
     // Full-screen is running on the ExoPlayer engine (a promoted Live preview) rather than mpv.
     val liveOnExo by liveVm.liveOnExo.collectAsStateWithLifecycle()
@@ -393,6 +395,7 @@ fun OwnTVShell(
     val customizeForLogos = koinInject<tv.own.owntv.core.customize.CustomizationStore>()
     val logoScope = rememberCoroutineScope()
     LaunchedEffect(Unit) {
+        tv.own.owntv.core.util.Calm.quiet(quietMs = 2_000, afterStartMs = 5_000, maxWaitMs = 30_000) // glcn: after the first moves
         tv.own.owntv.core.epg.EpgLogoStore.start(logoScope, settingsRepo, epgDaoForLogos, customizeForLogos)
     }
     // Live rewind / timeshift: whether the live channel supports catch-up, and how far behind live we are.
@@ -771,7 +774,9 @@ fun OwnTVShell(
     // instant, matching how it behaved before. (EpgScreen also calls load() on mount, so this is a pure pre-warm
     // and is skipped if the user is already on EPG.)
     LaunchedEffect(Unit) {
-        kotlinx.coroutines.delay(1_200)
+        // glcn: the guide's warm-up is the heaviest read of the start — it waits for a calm moment (no key for 2.5 s,
+        // not in the first 6 s) instead of landing on the first moves through the menus.
+        tv.own.owntv.core.util.Calm.quiet(quietMs = 2_500, afterStartMs = 6_000, maxWaitMs = 45_000)
         if (selectedSection != MainSection.EPG) { tv.own.owntv.core.util.Perf.stamp("epg-preload"); epgVm.load() }
     }
 

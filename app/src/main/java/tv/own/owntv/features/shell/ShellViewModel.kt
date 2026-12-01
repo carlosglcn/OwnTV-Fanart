@@ -126,6 +126,10 @@ class ShellViewModel(
             // and memory is tightest): the start-up syncs wait a little, so the app opens light.
             val sinceBoot = android.os.SystemClock.elapsedRealtime()
             if (includeStartup && sinceBoot < JUST_BOOTED_MS) kotlinx.coroutines.delay(JUST_BOOTED_MS - sinceBoot)
+            // glcn: the start-up sync waits for a calm moment (no key for 3 s, never in the first 15 s), so moving
+            // through the menus right after opening the app is not slowed by a list being rewritten behind.
+            if (includeStartup) tv.own.owntv.core.util.Calm.quiet(quietMs = 3_000, afterStartMs = 15_000, maxWaitMs = 90_000)
+            if (includeStartup) tv.own.owntv.core.util.Perf.stamp("startup-sync")
             autoRefresh.check(includeStartup)
         }
     }

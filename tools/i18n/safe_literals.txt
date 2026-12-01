@@ -134,6 +134,7 @@
 1	log	app/src/main/java/tv/own/owntv/features/epg/EpgViewModel.kt	Stalker catch-up resolve failed channelId=${channel.id}
 1	log	app/src/main/java/tv/own/owntv/features/epg/EpgViewModel.kt	cache-reused
 1	log	app/src/main/java/tv/own/owntv/features/epg/EpgViewModel.kt	first-load
+1	performance	app/src/main/java/tv/own/owntv/features/epg/EpgViewModel.kt	guide-match
 1	log	app/src/main/java/tv/own/owntv/features/epg/EpgViewModel.kt	guide_load channels=${channels.size} rawChannels=${rawChannels.size}
 1	log	app/src/main/java/tv/own/owntv/features/epg/EpgViewModel.kt	lookbackH=${lookbackMs / 3_600_000}
 1	log	app/src/main/java/tv/own/owntv/features/epg/EpgViewModel.kt	rebuilt=$windowChanged reason=$rebuildReason cachedRows=${cachedRowCount()}
@@ -828,6 +829,8 @@
 1	technical	app/src/main/java/tv/own/owntv/features/shell/OwnTVShell.kt	infoShiftMpv
 1	technical	app/src/main/java/tv/own/owntv/features/shell/OwnTVShell.kt	player
 1	performance	app/src/main/java/tv/own/owntv/features/shell/OwnTVShell.kt	shell-composed
+1	performance	app/src/main/java/tv/own/owntv/features/shell/OwnTVShell.kt	shell-enter
+1	performance	app/src/main/java/tv/own/owntv/features/shell/OwnTVShell.kt	shell-viewmodels
 1	protocol	app/src/main/java/tv/own/owntv/features/shell/OwnTVShell.kt	srt
 1	protocol	app/src/main/java/tv/own/owntv/features/shell/OwnTVShell.kt	ssa
 1	log	app/src/main/java/tv/own/owntv/features/shell/OwnTVShell.kt	startup-settled
@@ -845,6 +848,7 @@
 1	technical	app/src/main/java/tv/own/owntv/features/shell/ShellViewModel.kt	glcn_sources
 1	technical	app/src/main/java/tv/own/owntv/features/shell/ShellViewModel.kt	manual_resync
 1	log	app/src/main/java/tv/own/owntv/features/shell/ShellViewModel.kt	resync enqueue sourceId=${source.id} from=playlist_menu
+1	performance	app/src/main/java/tv/own/owntv/features/shell/ShellViewModel.kt	startup-sync
 1	technical	app/src/main/java/tv/own/owntv/features/shell/components/AutoStartSettingsRows.kt	auto_start_boot
 1	technical	app/src/main/java/tv/own/owntv/features/shell/components/AutoStartSettingsRows.kt	auto_start_wake
 1	technical	app/src/main/java/tv/own/owntv/features/shell/components/AvatarPickerDialog.kt	\0

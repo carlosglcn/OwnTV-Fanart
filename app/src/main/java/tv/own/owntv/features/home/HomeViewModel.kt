@@ -226,7 +226,7 @@ class HomeViewModel(
         // glcn: what was watched on an Emby/Jellyfin server since the last sync — read a few seconds after
         // Home is up (never at launch), at most every two minutes, and only reloads Home if something changed.
         viewModelScope.launch {
-            kotlinx.coroutines.delay(4_000)
+            tv.own.owntv.core.util.Calm.quiet(quietMs = 2_000, afterStartMs = 8_000, maxWaitMs = 60_000) // glcn: a calm moment
             val pid = currentProfileId() ?: return@launch
             if (runCatching { sourceRepository.refreshEmbyWatchState(pid) }.getOrDefault(0) > 0) refresh(pid)
         }
@@ -540,7 +540,8 @@ class HomeViewModel(
      */
     private suspend fun loadHomeData(profileId: Long) {
         val previous = _uiState.value
-        val data = feed.load(profileId)
+        // glcn: the first load takes the rows read while the app was starting (HomePrefetch), if they are for this profile.
+        val data = tv.own.owntv.glcn.HomePrefetch.take(profileId) ?: feed.load(profileId)
         _uiState.value = HomeUiState(
             trendingItems = data.trendingItems,
             trendingMovies = data.trendingMovies,
