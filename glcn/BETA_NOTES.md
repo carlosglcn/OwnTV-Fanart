@@ -64,3 +64,7 @@ Versión de pruebas de OwnTV Fanart. Se instala al lado de la normal.
   - Las sincronizaciones largas y la escritura de la guía hacen pausas breves entre tandas mientras usas el mando.
   - Como mucho dos imágenes se decodifican a la vez, para dejar procesador a los menús.
   - El informe trae más marcas de arranque (shell-enter, shell-viewmodels, startup-sync, guide-match) para seguir afinando.
+
+- 🎨 Aspecto nuevo (con «Ventanas: Nuevas»): hoja lateral y la propia app como vista previa. Al moverte por los temas la pantalla de detrás cambia al momento; OK lo deja puesto (✓) y al salir de la lista o con Atrás vuelve al que tenías. Cada tema: nombre, una línea y una muestra pequeña con su fondo, su foco y su color. Modo y Fondo, tres botones cada uno. Personalizar y Otros estilos, abajo.
+
+- ⏱️ Dos marcas más en el informe de arranque (pre-shell y frame-after-ready) para localizar los ~2 s que faltan.

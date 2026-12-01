@@ -214,4 +214,12 @@
     <string name="glcn_look_kind_filled">Foco relleno</string>
     <string name="glcn_live_open_list_desc">Los canales a la izquierda y el programa en emisión, grande, a la derecha.</string>
     <string name="glcn_live_open_guide_desc">La parrilla: canales en filas y programas en el tiempo, con la línea de ahora.</string>
+    <string name="glcn_theme_line_ria">Azul marino, turquesa a verde</string>
+    <string name="glcn_theme_line_brasa">Grafito, ámbar a coral</string>
+    <string name="glcn_theme_line_lumen">Negro y cristal turquesa</string>
+    <string name="glcn_theme_line_aurora">Luces violeta y azul</string>
+    <string name="glcn_theme_line_crepusculo">Atardecer rosa y morado</string>
+    <string name="glcn_theme_line_estudio">Gris neutro, azul suave</string>
+    <string name="glcn_theme_line_neon">Negro y rosa intenso</string>
+    <string name="glcn_theme_line_vitrina">Negro puro y blanco</string>
 </resources>

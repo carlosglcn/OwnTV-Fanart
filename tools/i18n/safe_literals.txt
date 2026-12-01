@@ -26,7 +26,7 @@
 1	log	app/src/main/java/tv/own/owntv/BlurredBackdropLoader.kt	blur: produceState failed: ${it.javaClass.simpleName}: ${it.message}
 1	technical	app/src/main/java/tv/own/owntv/MainActivity.kt	.odex
 1	log	app/src/main/java/tv/own/owntv/MainActivity.kt	OwnTVHome
-1	compiler	app/src/main/java/tv/own/owntv/MainActivity.kt	RememberReturnType
+2	compiler	app/src/main/java/tv/own/owntv/MainActivity.kt	RememberReturnType
 1	log	app/src/main/java/tv/own/owntv/MainActivity.kt	activity closed · finishing=$isFinishing changing=$isChangingConfigurations
 1	technical	app/src/main/java/tv/own/owntv/MainActivity.kt	activity-create
 1	log	app/src/main/java/tv/own/owntv/MainActivity.kt	app off screen · playing=${tv.own.owntv.features.home.CinemaTrailer.blocked} finishing=$isFinishing changing=$isChangingConfigurations
@@ -36,12 +36,14 @@
 1	performance	app/src/main/java/tv/own/owntv/MainActivity.kt	db-probed
 1	performance	app/src/main/java/tv/own/owntv/MainActivity.kt	destination-ready
 1	performance	app/src/main/java/tv/own/owntv/MainActivity.kt	first-composition
+1	performance	app/src/main/java/tv/own/owntv/MainActivity.kt	frame-after-ready
 1	technical	app/src/main/java/tv/own/owntv/MainActivity.kt	glcn_sounds
 2	technical	app/src/main/java/tv/own/owntv/MainActivity.kt	natural_once
 2	technical	app/src/main/java/tv/own/owntv/MainActivity.kt	none
 1	technical	app/src/main/java/tv/own/owntv/MainActivity.kt	oat
 1	log	app/src/main/java/tv/own/owntv/MainActivity.kt	onCreate deepLinkHost=${intent.data?.host} deepLinkType=${pendingDeepLink?.javaClass?.simpleName ?: "none"}
 1	log	app/src/main/java/tv/own/owntv/MainActivity.kt	onNewIntent deepLinkHost=${intent.data?.host} deepLinkType=${pendingDeepLink?.javaClass?.simpleName ?: "none"}
+1	performance	app/src/main/java/tv/own/owntv/MainActivity.kt	pre-shell
 1	performance	app/src/main/java/tv/own/owntv/MainActivity.kt	profile-id-loaded
 1	performance	app/src/main/java/tv/own/owntv/MainActivity.kt	profiles-loaded
 1	log	app/src/main/java/tv/own/owntv/MainActivity.kt	screen left by the person (Home or another app) while playing
@@ -1530,6 +1532,11 @@
 1	technical	app/src/main/java/tv/own/owntv/glcn/LookPopup.kt	☀
 1	technical	app/src/main/java/tv/own/owntv/glcn/LookPopup.kt	☾
 2	technical	app/src/main/java/tv/own/owntv/glcn/LookPopup.kt	✓
+1	technical	app/src/main/java/tv/own/owntv/glcn/LookSheet.kt	$title ›
+2	technical	app/src/main/java/tv/own/owntv/glcn/LookSheet.kt	▾
+1	technical	app/src/main/java/tv/own/owntv/glcn/LookSheet.kt	☀
+1	technical	app/src/main/java/tv/own/owntv/glcn/LookSheet.kt	☾
+1	technical	app/src/main/java/tv/own/owntv/glcn/LookSheet.kt	✓
 1	preference-key	app/src/main/java/tv/own/owntv/glcn/LowRam.kt	asked
 1	technical	app/src/main/java/tv/own/owntv/glcn/LowRam.kt	asked_slow
 1	preference-key	app/src/main/java/tv/own/owntv/glcn/LowRam.kt	forced

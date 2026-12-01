@@ -631,6 +631,12 @@ open class MainActivity : ComponentActivity() {
                         }
 
                         Box(modifier = Modifier.fillMaxSize()) {
+                        // glcn: finer start-up timeline — when this pass reaches the shell's place, and the next frame.
+                        @Suppress("RememberReturnType")
+                        remember(destinationReady && shellReady) { if (destinationReady && shellReady) Perf.stamp("pre-shell"); Unit }
+                        LaunchedEffect(destinationReady && shellReady) {
+                            if (destinationReady && shellReady) { androidx.compose.runtime.withFrameNanos { }; Perf.stamp("frame-after-ready") }
+                        }
                         tv.own.owntv.glcn.LowRamPrompt()
                         val profile = activeProfileId
                         when {

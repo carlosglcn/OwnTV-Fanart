@@ -63,6 +63,11 @@ fun LookPopup(
     onGlass: () -> Unit,
     onDismiss: () -> Unit,
 ) {
+    // glcn (new windows): a side sheet, with the app itself as the preview (LookSheet).
+    if (WindowLook.isNew) {
+        LookSheet(style, mode, backdrop, onTheme, onMode, onBackdrop, onAccent, onFocus, onSounds, onGlass, onOlder, onDismiss)
+        return
+    }
     val current = GlcnTheme.of(style)
     val first = remember { FocusRequester() }
     var customise by remember { mutableStateOf(false) }
