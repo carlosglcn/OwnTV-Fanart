@@ -74,3 +74,5 @@ Versión de pruebas de OwnTV Fanart. Se instala al lado de la normal.
 - 🖼️ Info del programa: el logo del canal se ve con sus colores originales también en modo claro (lo blanco ya no pasa a gris).
 
 - 🎞️ Info del programa: el cambio de canal con ◀ ▶ es un fundido con un desplazamiento corto y ya no se traba. La página nueva se prepara sin verse y entra después; la anterior desaparece del todo.
+
+- 📺 Tira de canales: con ▼, «A continuación» muestra 5 programas por canal (antes 3); la ficha de la derecha sube para dejarles sitio.

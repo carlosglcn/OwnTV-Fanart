@@ -207,7 +207,7 @@ fun ZapPosterOverlay(
                     )
                     if (showNext) {
                         val after = programmes[ch.id]?.stopMs ?: now
-                        val rows = scheduleCache[ch.id]?.filter { it.startMs >= after }?.take(3).orEmpty()
+                        val rows = scheduleCache[ch.id]?.filter { it.startMs >= after }?.take(ZAP_NEXT_ROWS).orEmpty()
                         if (rows.isNotEmpty()) ZapNextList(rows, timeFmt)
                     }
                     }
@@ -222,7 +222,7 @@ fun ZapPosterOverlay(
             loadSchedule = loadSchedule,
             cache = scheduleCache,
             loadDescription = loadDescription,
-            modifier = Modifier.align(Alignment.BottomEnd).padding(end = 64.mpx, bottom = if (showNext) 556.mpx else 418.mpx).staggerIn(260, fromRight = true),
+            modifier = Modifier.align(Alignment.BottomEnd).padding(end = 64.mpx, bottom = if (showNext) (556 + (ZAP_NEXT_ROWS - 3) * ZAP_NEXT_ROW_H).mpx else 418.mpx).staggerIn(260, fromRight = true),
         )
     }
 }
@@ -431,4 +431,7 @@ private const val DARK_CARD_GLASS = 0.92f
  * ((1920 − 2 × 56 − 2 × 8 − 4 × 20) ÷ 5 ≈ 342), so no card is cut at the edge — and a squarer picture, 3:2.
  */
 private const val ZAP_CARD_W = 342
+/** glcn: programmes under each card with ▼, and the height one of them adds (the info card rises by as much). */
+private const val ZAP_NEXT_ROWS = 5
+private const val ZAP_NEXT_ROW_H = 25
 private const val ZAP_CARD_RATIO = 3f / 2f
