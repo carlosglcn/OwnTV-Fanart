@@ -43,3 +43,5 @@ Versión de pruebas de OwnTV Fanart. Se instala al lado de la normal.
 - 🔁 Copia automática semanal: la fila se puede seleccionar siempre. Mientras no haya una copia a mano, explica que hay que hacer antes una con «Archivo en este televisor».
 
 - 🪟 Rediseño de ventanas, paso 6: el menú de pulsación larga (canales, películas, series, guía) se abre al lado del elemento con foco y a su altura. Lo que quita o borra va al final, tras una línea, en el color de peligro (si no has reordenado tú el menú). En Alba (de día), las hojas y menús son blancos casi sin transparencia. Los avisos breves salen abajo a la izquierda, sin tapar el foco. Todo con «Ventanas: Nuevas»; «Como antes» lo deja como estaba.
+
+- 🪟 El menú de Canales recientes en Inicio también se abre al lado del canal, y «Quitar» y «Borrar todos» van en el color de peligro.

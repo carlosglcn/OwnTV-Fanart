@@ -1,5 +1,6 @@
 package tv.own.owntv.ui.stage
 
+import tv.own.owntv.glcn.anchoredMenu
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.setValue
 import androidx.compose.foundation.background
@@ -89,10 +90,13 @@ fun StagePopup(
      * what it acts on stays in view. Centred as before while the TV keyboard is up.
      */
     sheet: Boolean = false,
+    /** glcn (new windows): a held-OK menu — opens beside the focused item it acts on, at its height (MenuAnchor). */
+    anchored: Boolean = false,
     buttons: (@Composable RowScope.() -> Unit)? = null,
     content: @Composable ColumnScope.() -> Unit = {},
 ) {
     val look = tv.own.owntv.glcn.WindowLook.isNew
+    val anchor = if (anchored) tv.own.owntv.glcn.rememberMenuAnchor() else null
     val radius = if (look) 28.mpx else 30.mpx
     OwnTVPopup(onDismissRequest = onDismiss, dismissOnBackPress = dismissOnBackPress, stageLayout = true) {
         val ime = LocalTvImeMetrics.current
@@ -122,7 +126,10 @@ fun StagePopup(
             // Room above the keyboard, less a gap; the whole height when it is down.
             val room = if (ime.visible) with(density) { ime.keyboardTopPx.toDp() } - edge - 24.mpx else maxHeight - edge * 2
             Column(
-                modifier
+                (if (anchor != null && !ime.visible) with(density) {
+                    Modifier.anchoredMenu(anchor, 24.mpx.toPx(), edge.toPx(), ((maxWidth - width) / 2).toPx())
+                } else Modifier)
+                    .then(modifier)
                     .padding(top = if (ime.visible) edge else 0.mpx)
                     .width(width.coerceAtMost(maxWidth - edge * 2))
                     .heightIn(max = room.coerceAtLeast(120.mpx))

@@ -219,7 +219,7 @@ private fun programmeProgress(programme: EpgProgrammeEntity, now: Long): Float {
 /** glcn: hold OK on a recent channel — pin it to the front (or unpin it), or take it out of the row. */
 @Composable
 private fun RecentChannelMenu(title: String, pinned: Boolean, onPin: (() -> Unit)?, onRemove: () -> Unit, onClearAll: (() -> Unit)? = null, onDismiss: () -> Unit) {
-    tv.own.owntv.ui.stage.StagePopup(onDismiss = onDismiss, title = title, width = 600.mpx) {
+    tv.own.owntv.ui.stage.StagePopup(onDismiss = onDismiss, title = title, width = 600.mpx, anchored = true) {
         onPin?.let { pin ->
             tv.own.owntv.ui.stage.StagePopupOption(
                 title = stringResource(if (pinned) R.string.glcn_recent_unpin else R.string.glcn_recent_pin),
@@ -228,11 +228,13 @@ private fun RecentChannelMenu(title: String, pinned: Boolean, onPin: (() -> Unit
         }
         tv.own.owntv.ui.stage.StagePopupOption(
             title = stringResource(R.string.glcn_remove_from_recent),
+            danger = tv.own.owntv.glcn.WindowLook.isNew,
             onClick = { onRemove(); onDismiss() },
         )
         onClearAll?.let { clear ->
             tv.own.owntv.ui.stage.StagePopupOption(
                 title = stringResource(R.string.glcn_recent_clear_all),
+                danger = tv.own.owntv.glcn.WindowLook.isNew,
                 onClick = { clear(); onDismiss() },
             )
         }
