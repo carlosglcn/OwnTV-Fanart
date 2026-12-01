@@ -31,6 +31,7 @@ import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.layout.Layout
 import androidx.compose.ui.unit.Constraints
 import androidx.compose.ui.unit.Dp
+import tv.own.owntv.ui.theme.mpx
 import kotlin.math.abs
 import kotlin.math.floor
 
@@ -117,7 +118,13 @@ fun PosterRunway(
             val w = wide.roundToPx()
             val widths = IntArray(measurables.size) { j -> n + ((w - n) * wideness(from + j, t)).toInt() }
             val left = IntArray(measurables.size)
-            for (j in 1 until measurables.size) left[j] = left[j - 1] + widths[j - 1] + gapPx
+            // The open poster grows on focus (about 4 % each side) and its ring sits outside it: room on both sides of it
+            // so it never touches its neighbours. Follows the same position value, so the glide stays one motion.
+            val aside = (w * 0.04f + 14.mpx.toPx())
+            for (j in 1 until measurables.size) {
+                val open = wideness(from + j - 1, t) + wideness(from + j, t)
+                left[j] = left[j - 1] + widths[j - 1] + gapPx + (aside * open).toInt()
+            }
             fun at(i: Int) = left[(i - from).coerceIn(0, measurables.size - 1)]
             val scroll = at(kk) + (at(kk + 1) - at(kk)) * frac
             val placeables = measurables.mapIndexed { j, m ->

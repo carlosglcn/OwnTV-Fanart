@@ -49,3 +49,7 @@ Versión de pruebas de OwnTV Fanart. Se instala al lado de la normal.
 - 🃏 Rediseño de ventanas, paso 7 (tarjetas): unas mismas esquinas en toda la app — ventanas 28, tarjetas 22 (pósters, episodios, canales de Inicio, cine de Live TV, deportes, extras y relacionados de la ficha), filas 18, y botones y píldoras redondos. Un mismo fondo de reposo para las tarjetas. Las ventanas centradas aparecen subiendo en 0,2 s (solo fundido en modo accesible; al momento con las animaciones desactivadas). Todo con «Ventanas: Nuevas».
 
 - 🌤️ Detalles del programa en modo claro: los días, el programa en emisión y sus botones ya no son bloques oscuros con texto oscuro; siguen el tema claro.
+
+- 🎞️ Pasarela: el cartel abierto deja aire a ambos lados y ya no se pega a los vecinos al crecer con el foco.
+
+- 🎄 Sonido de Navidad al abrir: «Jingle Bells» completo en celesta, con acordes suaves, un bajo y cascabeles de trineo, en lugar de seis notas iguales.

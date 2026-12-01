@@ -316,6 +316,56 @@ object UiSounds {
          * section playing together), each a handful of soft harmonics, rising slowly over [attack] seconds and letting
          * go over [release]. Nothing is struck: it is the sound of a cinema's logo, not of a bell.
          */
+        /**
+         * glcn: a celesta / glockenspiel note — the partials of a struck metal bar (1, 2.76, 5.40, 8.93, not multiples),
+         * each dying at its own speed, a second voice a hair sharp for the shimmer, and a short metallic tick at the strike.
+         */
+        fun celesta(atSec: Double, freq: Double, durSec: Double, amp: Double, decay: Double = 3.2) {
+            val start = (atSec * RATE).toInt()
+            val n = (durSec * RATE).toInt()
+            val ratios = doubleArrayOf(1.0, 2.76, 5.40, 8.93)
+            val levels = doubleArrayOf(1.0, 0.42, 0.16, 0.07)
+            val decays = doubleArrayOf(decay, decay * 2.2, decay * 4.0, decay * 7.0)
+            for (i in 0 until n) {
+                val idx = start + i
+                if (idx >= buf.size) break
+                val t = i.toDouble() / RATE
+                val attackEnv = (t / 0.002).coerceAtMost(1.0)
+                var v = 0.0
+                for (k in ratios.indices) {
+                    val e = exp(-decays[k] * t)
+                    v += levels[k] * e * (sin(2 * PI * freq * ratios[k] * t) + 0.35 * sin(2 * PI * freq * 1.0025 * ratios[k] * t))
+                }
+                // the strike: a few milliseconds of bright tick
+                v += 0.25 * exp(-900.0 * t) * sin(2 * PI * freq * 11.7 * t)
+                buf[idx] += (amp * attackEnv * v / 1.35).toFloat()
+            }
+        }
+
+        /**
+         * glcn: a shake of sleigh bells — a cluster of tiny jingles (bright noise rung through high resonances), each with
+         * its own pitch and a quick decay, scattered over a few tens of milliseconds as when a strap of bells is shaken.
+         */
+        fun sleigh(atSec: Double, amp: Double, seed: Long) {
+            val rnd = java.util.Random(seed)
+            repeat(7) {
+                val at = atSec + rnd.nextDouble() * 0.06
+                val f = 5200.0 + rnd.nextDouble() * 3600.0
+                val start = (at * RATE).toInt()
+                val n = (0.16 * RATE).toInt()
+                val dec = 28.0 + rnd.nextDouble() * 22.0
+                val g = amp * (0.6 + 0.4 * rnd.nextDouble())
+                for (i in 0 until n) {
+                    val idx = start + i
+                    if (idx >= buf.size) break
+                    val t = i.toDouble() / RATE
+                    val e = exp(-dec * t)
+                    val v = sin(2 * PI * f * t) * 0.6 + sin(2 * PI * f * 1.48 * t) * 0.3 + (rnd.nextDouble() * 2 - 1) * 0.25 * exp(-120.0 * t)
+                    buf[idx] += (g * e * v).toFloat()
+                }
+            }
+        }
+
         fun pad(atSec: Double, freq: Double, durSec: Double, amp: Double, attack: Double, release: Double, bright: Double = 0.5) {
             val start = (atSec * RATE).toInt()
             val n = (durSec * RATE).toInt()
@@ -490,12 +540,33 @@ object UiSounds {
         glide(0.35, note(0), note(7), 1.6, 0.16) // A4 up to E5, wavering
     }.pcm()
 
-    /** Christmas: the first notes of "Jingle Bells" on little bells, with a sleigh-bell shimmer. */
-    private fun christmas() = Mix(1.8).apply {
-        val bells = doubleArrayOf(1.0, 0.5, 0.25, 0.12)
-        listOf(0.0 to 7, 0.18 to 7, 0.36 to 7).forEach { (t, s) -> bell(t, note(s), 0.6, 0.24, decay = 5.0, partials = bells) }
-        listOf(0.62 to 7, 0.80 to 7, 0.98 to 7).forEach { (t, s) -> bell(t, note(s), 0.6, 0.24, decay = 5.0, partials = bells) }
-        repeat(10) { k -> bell(k * 0.11, 5200.0 + (k % 3) * 300, 0.06, 0.05, decay = 70.0, partials = doubleArrayOf(1.0)) }
+    /**
+     * Christmas: the whole first phrase of "Jingle Bells" (E E E · E E E · E G C D E) on a celesta, over a warm C-major
+     * pad with a soft bass, and real sleigh bells shaken on the beats — a little scene rather than a beep.
+     */
+    private fun christmas() = Mix(4.2).apply {
+        val e = 0.15 // an eighth note
+        // melody (E5 = +7, G5 = +10, C5 = +3, D5 = +5)
+        listOf(
+            0 to 7, 1 to 7, 2 to 7,     // E E E(held)
+            4 to 7, 5 to 7, 6 to 7,     // E E E(held)
+            8 to 7, 9 to 10, 10 to 3,   // E G C(dotted)
+            13 to 5, 14 to 7,           // D E(held)
+        ).forEach { (step, s) ->
+            val held = step == 2 || step == 6 || step == 10 || step == 14
+            celesta(step * e, note(s), if (held) 2.2 else 1.0, if (held) 0.26 else 0.22, decay = if (held) 2.0 else 3.4)
+        }
+        // the final E doubled an octave down for body
+        celesta(14 * e, note(-5), 2.0, 0.12, decay = 1.8)
+        // harmony: C major, then G7 under the "D", back to C
+        listOf(-21, -17, -14).forEach { st -> pad(0.0, note(st), 13 * e, 0.05, attack = 0.35, release = 0.6, bright = 0.3) }
+        listOf(-26, -19, -14).forEach { st -> pad(13 * e, note(st), e, 0.045, attack = 0.04, release = 0.1, bright = 0.3) }
+        listOf(-21, -17, -14).forEach { st -> pad(14 * e, note(st), 1.8, 0.05, attack = 0.1, release = 1.2, bright = 0.3) }
+        bell(0.0, note(-33), 1.6, 0.10, decay = 1.6, partials = doubleArrayOf(1.0, 0.25)) // C2… a soft bass
+        bell(14 * e, note(-33), 1.6, 0.10, decay = 1.8, partials = doubleArrayOf(1.0, 0.25))
+        // sleigh bells on the beats
+        for (beat in 0..7) sleigh(beat * 2 * e, if (beat % 2 == 0) 0.05 else 0.035, seed = 11L + beat)
+        room(0.9)
     }.pcm()
 
     /** New Year's Eve: a quick sparkle rising to a bright chord. */
