@@ -407,7 +407,9 @@ internal fun LiveStagePane(
         ) {
             // glcn: until the video plays — and while a new channel loads — the frame holds the channel's logo alone;
             // the programme's picture is already the screen's backdrop.
-            if (playing) tv.own.owntv.player.ExoPreviewSurface(engine = previewEngine, modifier = Modifier.fillMaxSize())
+            // glcn: a TextureView — drawn with the page, so it follows the section's entrance; a SurfaceView's hole stayed
+            // where the entrance left it, a black band behind the page until the preview was rebuilt.
+            if (playing) tv.own.owntv.player.ExoPreviewSurface(engine = previewEngine, modifier = Modifier.fillMaxSize(), useTextureView = true)
             // glcn: Ficha — until the video plays (or with the preview off) the box shows the programme's picture, not a
             // black frame with the channel's number.
             val still = (nowNext?.nowDetails?.imageUrl?.takeIf { it.isNotBlank() } ?: lentArt)?.takeIf { ficha && (!playing || loading) }

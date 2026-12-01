@@ -84,3 +84,5 @@ Versión de pruebas de OwnTV Fanart. Se instala al lado de la normal.
 - 📺 Series › Seguir viendo: la serie vuelve a salir la primera tras acabar un capítulo, aunque luego empieces el siguiente y no llegue a abrirse (esos arranques de pocos segundos ya no cuentan).
 
 - 🎯 Series: al volver de la ficha de una serie abierta desde «Seguir viendo», el foco vuelve a esa tarjeta y no al póster de la fila de abajo.
+
+- ⬛ TV en directo y Guía: al entrar desde Inicio ya no sale una franja negra detrás de la página hasta enfocar un canal (la vista previa se dibuja ahora con la página).

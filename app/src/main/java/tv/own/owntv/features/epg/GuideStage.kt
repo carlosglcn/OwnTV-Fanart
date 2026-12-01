@@ -130,7 +130,9 @@ internal fun GuideVideo(
             .background(Color.Black),
         contentAlignment = Alignment.Center,
     ) {
-        if (playing) tv.own.owntv.player.ExoPreviewSurface(engine = previewEngine, modifier = Modifier.fillMaxSize())
+        // glcn: a TextureView — drawn with the page, so it follows the section's entrance; a SurfaceView's hole stayed
+        // where the entrance left it, a black band behind the page until the preview was rebuilt.
+        if (playing) tv.own.owntv.player.ExoPreviewSurface(engine = previewEngine, modifier = Modifier.fillMaxSize(), useTextureView = true)
         if (channel != null && (!playing || loading)) {
             // glcn: the channel's logo large and soft toward the right while nothing plays — and while the new channel
             // is still loading, instead of a black square with a spinner.

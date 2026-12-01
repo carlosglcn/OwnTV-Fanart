@@ -489,7 +489,9 @@ private fun LiveCinematicVideo(
         modifier.clip(RoundedCornerShape(24.mpx)).background(Color.Black),
         contentAlignment = Alignment.Center,
     ) {
-        if (playing) tv.own.owntv.player.ExoPreviewSurface(engine = previewEngine, modifier = Modifier.fillMaxSize())
+        // glcn: a TextureView — drawn with the page, so it follows the section's entrance; a SurfaceView's hole stayed
+        // where the entrance left it, a black band behind the page until the preview was rebuilt.
+        if (playing) tv.own.owntv.player.ExoPreviewSurface(engine = previewEngine, modifier = Modifier.fillMaxSize(), useTextureView = true)
         // glcn: the picture shows until the video plays and while a new channel loads, not a black square.
         if (!playing || loading) {
             if (!art.isNullOrBlank()) {
