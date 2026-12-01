@@ -1030,7 +1030,38 @@ class SeriesViewModel(
     // --- Episode enrichment: the focused episode's TMDB still/plot/rating for the right detail pane ---
     private val _selectedEpisode = MutableStateFlow<EpisodeEntity?>(null)
     val selectedEpisode: StateFlow<EpisodeEntity?> = _selectedEpisode.asStateFlow()
-    fun onEpisodeFocused(ep: EpisodeEntity) { _selectedEpisode.value = ep }
+    fun onEpisodeFocused(ep: EpisodeEntity) {
+        _selectedEpisode.value = ep
+        probeAhead(ep)
+    }
+
+    /**
+     * glcn: the episode on screen (the one Play would start, or the one focused) has its header read ahead — tracks,
+     * HDR, sound formats (see MediaProbe). Not for Stalker (its URL is minted per play), protected episodes or an
+     * external player; the read waits for the focus to settle and stops the moment anything plays.
+     */
+    private fun probeAhead(ep: EpisodeEntity) {
+        if (ep.drmConfig != null) return
+        viewModelScope.launch {
+            val show = seriesDao.getSeriesById(ep.seriesId) ?: return@launch
+            val source = sourceDao.getById(show.sourceId) ?: return@launch
+            if (streamUrlResolver.needsResolve(source) || settings.externalPlayerSeries.first()) return@launch
+            player.probeAhead(
+                tv.own.owntv.core.player.enginePinKey(show.sourceId, "EPISODE", ep.remoteId),
+                ep.streamUrl, "${show.name} · S${ep.seasonNumber} E${ep.episodeNumber}", source.userAgent,
+                tv.own.owntv.core.settings.SourceOverrides.headersWithReferer(ep.httpHeaders, source),
+            )
+        }
+    }
+
+    init {
+        // glcn: a show's page opens on the episode Play would start: its header is read ahead.
+        viewModelScope.launch {
+            combine(episodes, nextUpEpisodeId) { eps, id -> eps.firstOrNull { it.id == id } }
+                .distinctUntilChanged { a, b -> a?.id == b?.id }
+                .collect { ep -> if (ep != null) probeAhead(ep) }
+        }
+    }
 
     /**
      * Manual "Refetch TMDB details": clear this episode's cache AND its show's match (so an

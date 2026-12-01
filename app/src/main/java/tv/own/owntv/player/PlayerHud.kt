@@ -1110,6 +1110,8 @@ fun PlayerHud(
                             val snapshot = buildString {
                                 appendLine(player.streamInfo().joinToString("\n") { (k, v) -> "  $k: $v" })
                                 appendLine("  position: $reportPosition${reportDuration?.let { " / $it" }.orEmpty()}")
+                                // glcn: the file's own sheet, read before it played, against this device.
+                                player.currentSheetLines().forEach { appendLine("  file · $it") }
                             }
                             PlaybackErrorLog.report(
                                 context = reportContext,

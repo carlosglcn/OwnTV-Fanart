@@ -644,7 +644,27 @@ class MovieViewModel(
         }
     }
     fun setSearchQuery(query: String) { _search.value = query }
-    fun onMovieFocused(movie: MovieEntity) { _selectedMovie.value = movie }
+    fun onMovieFocused(movie: MovieEntity) {
+        _selectedMovie.value = movie
+        probeAhead(movie)
+    }
+
+    /**
+     * glcn: a film that stays on screen has its header read ahead (tracks, HDR, sound formats — see MediaProbe), so
+     * its sheet is there when it plays. Not for Stalker (its URL is minted per play), protected films or an external
+     * player; the read itself waits for the focus to settle and stops the moment anything plays.
+     */
+    private fun probeAhead(movie: MovieEntity) {
+        if (movie.drmConfig != null) return
+        viewModelScope.launch {
+            val source = sourceDao.getById(movie.sourceId) ?: return@launch
+            if (streamUrlResolver.needsResolve(source) || settings.externalPlayerMovies.first()) return@launch
+            player.probeAhead(
+                tv.own.owntv.core.player.enginePinKey(movie.sourceId, "MOVIE", movie.remoteId),
+                movie.streamUrl, movie.name, source.userAgent, SourceOverrides.headersWithReferer(movie.httpHeaders, source),
+            )
+        }
+    }
 
     /**
      * glcn: the TMDB details already in the local cache for [movies] (the titles around the focused one), kept so

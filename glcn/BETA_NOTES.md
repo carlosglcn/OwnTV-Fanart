@@ -86,3 +86,7 @@ Versión de pruebas de OwnTV Fanart. Se instala al lado de la normal.
 - 🎯 Series: al volver de la ficha de una serie abierta desde «Seguir viendo», el foco vuelve a esa tarjeta y no al póster de la fila de abajo.
 
 - ⬛ TV en directo y Guía: al entrar desde Inicio ya no sale una franja negra detrás de la página hasta enfocar un canal (la vista previa se dibuja ahora con la página).
+
+- 🔬 Películas y series: al dejar un título en pantalla, la app lee la cabecera del archivo (contenedor, vídeo, HDR/Dolby Vision, cada pista de audio y subtítulos) y la compara con lo que admiten la SHIELD, la tele y la barra. Por ahora va al informe de reproducción (Más › Registro de errores › Exportar) y a «Informar de este flujo»; es la base para elegir el reproductor sin probar y fallar.
+
+- 🧾 Informe de reproducción: incluye el mapa del equipo (decodificadores de vídeo, formatos de audio que acepta el HDMI, HDR y frecuencias de la pantalla).
