@@ -773,9 +773,12 @@ class MovieViewModel(
      *  to the end counts as watched. Before, nothing came back: no progress bar, never watched. */
     private fun saveExternalMovie(pid: Long, movie: MovieEntity, outcome: tv.own.owntv.core.player.ExternalPlayerLauncher.Outcome) {
         viewModelScope.launch {
-            val dur = outcome.durationMs
-            if (dur <= 0) return@launch
-            val pos = if (outcome.finished) dur else outcome.positionMs
+            // glcn: VLC, after playing to the end on its own, answers with no position or length: the film's own
+            // length stands in, and open that long counts as watched.
+            val known = (movie.durationSecs ?: 0) * 1000L
+            val ended = outcome.finishedWithin(known)
+            val dur = if (outcome.durationMs > 0) outcome.durationMs else if (ended) known else return@launch
+            val pos = if (ended || outcome.finished) dur else outcome.positionMs
             if (pos <= 0) return@launch
             Log.d(TAG, "saveExternalMovie movieId=${movie.id} positionMs=$pos durationMs=$dur finished=${outcome.finished}")
             runCatching {

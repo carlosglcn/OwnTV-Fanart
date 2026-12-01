@@ -76,3 +76,5 @@ Versión de pruebas de OwnTV Fanart. Se instala al lado de la normal.
 - 🎞️ Info del programa: el cambio de canal con ◀ ▶ es un fundido con un desplazamiento corto y ya no se traba. La página nueva se prepara sin verse y entra después; la anterior desaparece del todo.
 
 - 📺 Tira de canales: con ▼, «A continuación» muestra 5 programas por canal (antes 3); la ficha de la derecha sube para dejarles sitio.
+
+- ✅ VLC y otros reproductores externos: un capítulo o película visto hasta el final, dejando que termine solo, se marca como visto (VLC cerraba sin decir dónde se quedó y no se guardaba nada).

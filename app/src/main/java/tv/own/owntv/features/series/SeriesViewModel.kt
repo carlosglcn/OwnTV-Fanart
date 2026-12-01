@@ -1213,9 +1213,12 @@ class SeriesViewModel(
      *  the end credits or the end count as watched. Before, nothing came back: no progress bar, never watched. */
     private fun saveExternalEpisode(pid: Long, episode: EpisodeEntity, outcome: tv.own.owntv.core.player.ExternalPlayerLauncher.Outcome) {
         viewModelScope.launch {
-            val dur = outcome.durationMs
-            if (dur <= 0) return@launch
-            val pos = if (outcome.finished || inCredits(outcome.positionMs, dur)) dur else outcome.positionMs
+            // glcn: VLC, after playing to the end on its own, answers with no position or length: the episode's own
+            // length stands in, and open that long counts as watched.
+            val known = (episode.durationSecs ?: 0) * 1000L
+            val ended = outcome.finishedWithin(known)
+            val dur = if (outcome.durationMs > 0) outcome.durationMs else if (ended) known else return@launch
+            val pos = if (ended || outcome.finished || inCredits(outcome.positionMs, dur)) dur else outcome.positionMs
             if (pos <= 0) return@launch
             Log.d(TAG, "saveExternalEpisode episodeId=${episode.id} positionMs=$pos durationMs=$dur finished=${outcome.finished}")
             runCatching {
