@@ -782,7 +782,7 @@ private fun SeriesGrid(
         tv.own.owntv.glcn.ContinueStrip(
             stripCards, start, end,
             onFocus = { i ->
-                stripShows.getOrNull(i)?.let { memory.stripId = it.series.id; vm.onSeriesFocused(it.series) }
+                stripShows.getOrNull(i)?.let { memory.stripId = it.series.id; vm.onSeriesFocused(it.series); vm.onStripFocused(it) }
                 // glcn: above the shelves the strip is scrolled away: it comes back into view with the focus.
                 if (shelves.isNotEmpty()) scope.launch { runCatching { if (tv.own.owntv.glcn.SmoothScroll.still) effectiveGridState.scrollToItem(0) else effectiveGridState.animateScrollToItem(0) } }
             },

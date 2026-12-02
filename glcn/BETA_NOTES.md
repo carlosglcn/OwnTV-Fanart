@@ -90,3 +90,9 @@ Versión de pruebas de OwnTV Fanart. Se instala al lado de la normal.
 - 🔬 Películas y series: al dejar un título en pantalla, la app lee la cabecera del archivo (contenedor, vídeo, HDR/Dolby Vision, cada pista de audio y subtítulos) y la compara con lo que admiten la SHIELD, la tele y la barra. Por ahora va al informe de reproducción (Más › Registro de errores › Exportar) y a «Informar de este flujo»; es la base para elegir el reproductor sin probar y fallar.
 
 - 🧾 Informe de reproducción: incluye el mapa del equipo (decodificadores de vídeo, formatos de audio que acepta el HDMI, HDR y frecuencias de la pantalla).
+
+- 🎬 Reproductor: si la ficha técnica dice que la SHIELD no tiene decodificador por hardware para el vídeo (AV1, por ejemplo), empieza directamente en mpv por software, sin pasar antes por ExoPlayer.
+
+- 🖼️ mpv por software a 10 bits: si la GPU admite texturas de 16 bits, se pintan los 10 bits tal cual; si no, se convierten a 8 bits. Antes podía quedarse en audio con pantalla negra.
+
+- 🔬 Seguir viendo (Series): al enfocar una tarjeta se lee la ficha del capítulo en el que estás. El informe dice además qué imagen pinta mpv de verdad y qué admite la GPU.

@@ -1055,6 +1055,12 @@ class SeriesViewModel(
         }
     }
 
+    /** glcn: a Keep watching card in focus — the episode it stands at has its header read ahead. */
+    fun onStripFocused(show: StripShow) {
+        if (show.episodeId <= 0) return
+        viewModelScope.launch { seriesDao.getEpisodeById(show.episodeId)?.let { probeAhead(it) } }
+    }
+
     init {
         // glcn: a show's page opens on the episode Play would start: its header is read ahead.
         viewModelScope.launch {
