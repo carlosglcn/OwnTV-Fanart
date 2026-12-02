@@ -942,7 +942,7 @@ private fun SeriesGrid(
                                 count = series.itemCount,
                                 focusedAt = runwayAt.coerceIn(0, (series.itemCount - 1).coerceAtLeast(0)),
                                 narrow = 196.mpx, wide = 520.mpx, gap = 26.mpx,
-                                modifier = Modifier.padding(start = fx(84), end = fx(64)).fillMaxWidth().padding(vertical = 18.mpx),
+                                modifier = Modifier.padding(start = fx(84), end = fx(64)).fillMaxWidth().padding(top = 18.mpx, bottom = 48.mpx), // glcn: the open poster grows and its title sits under it — room above the screen edge
                                 onWindow = { runwayWindow = it },
                             ) { index, wideness ->
                                 val show = series[index]
