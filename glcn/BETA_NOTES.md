@@ -98,3 +98,5 @@ Versión de pruebas de OwnTV Fanart. Se instala al lado de la normal.
 - 🔬 Seguir viendo (Series): al enfocar una tarjeta se lee la ficha del capítulo en el que estás. El informe dice además qué imagen pinta mpv de verdad y qué admite la GPU.
 
 - 🌈 Mapa del equipo: ahora encuentra el decodificador Dolby Vision de la SHIELD (antes salía «ninguno») y sabe que no decodifica H.264 de 10 bits por hardware (esos archivos van directos a software). Al convertir 10 bits a 8 se activa el deband para evitar bandas en degradados.
+
+- 🧭 Películas y series: el reproductor se elige con la ficha técnica del archivo y no por su nombre. ExoPlayer para Dolby Vision, 4K, HDR y sonido Atmos/TrueHD/DTS-HD si la barra lo acepta; mpv para lo que ExoPlayer no sabe leer, VC-1, DivX/Xvid y subtítulos ASS con estilo. El informe dice qué motor eligió y por qué.
