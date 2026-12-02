@@ -96,3 +96,5 @@ Versión de pruebas de OwnTV Fanart. Se instala al lado de la normal.
 - 🖼️ mpv por software a 10 bits: si la GPU admite texturas de 16 bits, se pintan los 10 bits tal cual; si no, se convierten a 8 bits. Antes podía quedarse en audio con pantalla negra.
 
 - 🔬 Seguir viendo (Series): al enfocar una tarjeta se lee la ficha del capítulo en el que estás. El informe dice además qué imagen pinta mpv de verdad y qué admite la GPU.
+
+- 🌈 Mapa del equipo: ahora encuentra el decodificador Dolby Vision de la SHIELD (antes salía «ninguno») y sabe que no decodifica H.264 de 10 bits por hardware (esos archivos van directos a software). Al convertir 10 bits a 8 se activa el deband para evitar bandas en degradados.
