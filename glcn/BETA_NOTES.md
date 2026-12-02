@@ -105,3 +105,4 @@ Versión de pruebas de OwnTV Fanart. Se instala al lado de la normal.
 - 🔐 Arreglado: al poner el código correcto no se activaba nada, porque la casilla se cerraba antes de terminar la comprobación.
 - 🎯 Galería de diseños (TV en directo, Películas…): el foco ya no se sale de la ventana ni dibuja un marco doble; la tarjeta enfocada se ilumina dentro de su sitio.
 - 📐 Pasarela (Películas y Series): más margen abajo; el título de la tarjeta abierta ya no queda pegado al borde de la pantalla.
+- 🔍 Canales SD: los que se llaman «SD» o que la app ya ha visto en 576 líneas o menos se abren en mpv con imagen mejorada: desentrelazado a 50 imágenes por segundo, menos bandas y reescalado con RAVU-Lite por la gráfica. La primera vez que abres un canal SD sin «SD» en el nombre la app aprende que lo es; desde la segunda sale mejorado.
