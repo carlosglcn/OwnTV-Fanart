@@ -82,7 +82,10 @@ object Labs {
 
     private fun toggle(context: Context) {
         ensure(context)
-        if (on) set(context, false) else if (android.os.SystemClock.uptimeMillis() >= lockedUntil) asking = true
+        if (on) set(context, false) else if (android.os.SystemClock.uptimeMillis() >= lockedUntil) {
+            asking = true
+            tv.own.owntv.player.LiveDiagnosticsLog.event("labs: access code asked")
+        }
     }
 
     fun dismiss() { asking = false }
@@ -97,6 +100,9 @@ object Labs {
         val app = context.applicationContext
         checks.launch {
             val right = kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.Default) { matches(code) }
+            val verdict = if (right) "right" else "wrong"
+            val digits = code.length
+            tv.own.owntv.player.LiveDiagnosticsLog.event("labs: access code $verdict ($digits digits)")
             if (right) {
                 misses = 0
                 set(app, true)
@@ -115,11 +121,11 @@ object Labs {
         tv.own.owntv.ui.components.AppToast.show(context.getString(if (on) tv.own.owntv.R.string.glcn_labs_on else tv.own.owntv.R.string.glcn_labs_off))
     }
 
-    private fun matches(code: String): Boolean = runCatching {
+    private fun matches(code: String): Boolean = runCatching<Boolean> {
         val spec = javax.crypto.spec.PBEKeySpec(code.toCharArray(), hex(SALT), ROUNDS, 256)
         val got = javax.crypto.SecretKeyFactory.getInstance(KDF).generateSecret(spec).encoded
         java.security.MessageDigest.isEqual(got, hex(DIGEST))
-    }.getOrDefault(false)
+    }.onFailure { val kind = it.javaClass.simpleName; tv.own.owntv.player.LiveDiagnosticsLog.event("labs: code check failed: $kind") }.getOrDefault(false)
 
     private fun hex(s: String) = ByteArray(s.length / 2) { s.substring(it * 2, it * 2 + 2).toInt(16).toByte() }
 

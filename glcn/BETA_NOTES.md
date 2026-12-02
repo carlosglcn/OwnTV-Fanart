@@ -103,3 +103,4 @@ Versión de pruebas de OwnTV Fanart. Se instala al lado de la normal.
 - 🔐 Las funciones ocultas (fila de Apps, arranque automático) ya no se activan solo con el gesto: el gesto pide un código de acceso, y sin él no se activa nada. Se desactivan con el mismo gesto, sin código.
 - 🎞️ Películas y series: si la tele no tiene ningún decodificador para el vídeo (por ejemplo AV1 en la SHIELD), ExoPlayer lo pasa a mpv en cuanto lee el archivo, en lugar de quedarse con sonido y pantalla en negro.
 - 🔐 Arreglado: al poner el código correcto no se activaba nada, porque la casilla se cerraba antes de terminar la comprobación.
+- 🎯 Galería de diseños (TV en directo, Películas…): el foco ya no se sale de la ventana ni dibuja un marco doble; la tarjeta enfocada se ilumina dentro de su sitio.

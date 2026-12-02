@@ -61,7 +61,9 @@ internal fun GalleryPopup(title: Int, body: Int?, options: List<GalleryOption>, 
                             StageSurface(
                                 onClick = { onPick(o.key); onDismiss() },
                                 radius = 22.mpx,
-                                focusStyle = tv.own.owntv.ui.stage.StageFocus.POSTER,
+                                // FX, not POSTER: a poster lifts 1.08 with a ring outside, and a card a third of the
+                                // window wide then spilled past the window's own edge with a doubled frame.
+                                focusStyle = tv.own.owntv.ui.stage.StageFocus.FX,
                                 modifier = Modifier.weight(1f).staggerAt(oi, step = 90).then(if (picked || (options.none { it.key == current } && o === options.first())) Modifier.focusRequester(first) else Modifier),
                             ) { _ ->
                                 val picture: @Composable (Modifier) -> Unit = { m ->

@@ -1513,7 +1513,12 @@
 1	technical	app/src/main/java/tv/own/owntv/glcn/Labs.kt	PBKDF2WithHmacSHA256
 1	technical	app/src/main/java/tv/own/owntv/glcn/Labs.kt	autostart
 1	technical	app/src/main/java/tv/own/owntv/glcn/Labs.kt	glcn_labs
+1	log	app/src/main/java/tv/own/owntv/glcn/Labs.kt	labs: access code $verdict ($digits digits)
+1	log	app/src/main/java/tv/own/owntv/glcn/Labs.kt	labs: access code asked
+1	log	app/src/main/java/tv/own/owntv/glcn/Labs.kt	labs: code check failed: $kind
 1	technical	app/src/main/java/tv/own/owntv/glcn/Labs.kt	on
+1	log	app/src/main/java/tv/own/owntv/glcn/Labs.kt	right
+1	log	app/src/main/java/tv/own/owntv/glcn/Labs.kt	wrong
 1	technical	app/src/main/java/tv/own/owntv/glcn/ListFocusPref.kt	fixed
 1	technical	app/src/main/java/tv/own/owntv/glcn/ListFocusPref.kt	glcn_list_focus
 2	technical	app/src/main/java/tv/own/owntv/glcn/LiveBanner.kt	\0
