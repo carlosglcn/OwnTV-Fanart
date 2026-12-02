@@ -101,3 +101,4 @@ Versión de pruebas de OwnTV Fanart. Se instala al lado de la normal.
 
 - 🧭 Películas y series: el reproductor se elige con la ficha técnica del archivo y no por su nombre. ExoPlayer para Dolby Vision, 4K, HDR y sonido Atmos/TrueHD/DTS-HD si la barra lo acepta; mpv para lo que ExoPlayer no sabe leer, VC-1, DivX/Xvid y subtítulos ASS con estilo. El informe dice qué motor eligió y por qué.
 - 🔐 Las funciones ocultas (fila de Apps, arranque automático) ya no se activan solo con el gesto: el gesto pide un código de acceso, y sin él no se activa nada. Se desactivan con el mismo gesto, sin código.
+- 🎞️ Películas y series: si la tele no tiene ningún decodificador para el vídeo (por ejemplo AV1 en la SHIELD), ExoPlayer lo pasa a mpv en cuanto lee el archivo, en lugar de quedarse con sonido y pantalla en negro.
