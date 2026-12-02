@@ -9,11 +9,14 @@ import androidx.compose.ui.input.key.KeyEvent
 import androidx.compose.ui.input.key.KeyEventType
 import androidx.compose.ui.input.key.key
 import androidx.compose.ui.input.key.type
+import kotlinx.coroutines.launch
 
 /**
  * glcn: features still being tried (today: the Apps row on TV Home), hidden from everyone until switched on on this
- * device with a key sequence in Settings — ▲ ▼ four times — or OK seven times on About in More (for remotes whose
- * arrows never reach Settings whole, as on the XGIMI projector). Either switches them off again.
+ * device. A key sequence in Settings — ▲ ▼ four times — or OK seven times on About in More (for remotes whose
+ * arrows never reach Settings whole, as on the XGIMI projector) only asks for the access code; the right code
+ * switches them on, and the same gesture switches them off again with no code. The code itself is not in this
+ * file, only its PBKDF2 digest with a salt, so reading the source does not give it away.
  */
 object Labs {
     var on by mutableStateOf(false)
@@ -73,12 +76,46 @@ object Labs {
     private var taps = 0
     private var lastTap = 0L
 
+    /** True while the access code is being asked for (drawn by [LabsCodeDialog] at the root). */
+    var asking by mutableStateOf(false)
+        private set
+
     private fun toggle(context: Context) {
         ensure(context)
-        on = !on
+        if (on) set(context, false) else if (android.os.SystemClock.uptimeMillis() >= lockedUntil) asking = true
+    }
+
+    fun dismiss() { asking = false }
+
+    /** Checks [code] off the main thread; a wrong one just closes the box, and five in a row pause asking a while. */
+    suspend fun submit(context: Context, code: String) {
+        asking = false
+        val right = kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.Default) { matches(code) }
+        if (right) {
+            misses = 0
+            set(context, true)
+        } else if (++misses >= MAX_MISSES) {
+            misses = 0
+            lockedUntil = android.os.SystemClock.uptimeMillis() + LOCK_MS
+        }
+    }
+
+    private fun set(context: Context, value: Boolean) {
+        on = value
         prefs(context).edit().putBoolean(KEY, on).apply()
         tv.own.owntv.ui.components.AppToast.show(context.getString(if (on) tv.own.owntv.R.string.glcn_labs_on else tv.own.owntv.R.string.glcn_labs_off))
     }
+
+    private fun matches(code: String): Boolean = runCatching {
+        val spec = javax.crypto.spec.PBEKeySpec(code.toCharArray(), hex(SALT), ROUNDS, 256)
+        val got = javax.crypto.SecretKeyFactory.getInstance(KDF).generateSecret(spec).encoded
+        java.security.MessageDigest.isEqual(got, hex(DIGEST))
+    }.getOrDefault(false)
+
+    private fun hex(s: String) = ByteArray(s.length / 2) { s.substring(it * 2, it * 2 + 2).toInt(16).toByte() }
+
+    private var misses = 0
+    private var lockedUntil = 0L
 
     // Up and down only: ◀ in a list goes to the menu (and the menu opens other sections), so a sequence with sideways
     // steps left Settings half way through and was never seen whole.
@@ -93,4 +130,23 @@ object Labs {
     private const val KEY_AUTOSTART = "autostart"
     private const val TAPS = 7
     private const val TAP_GAP_MS = 1_500L
+    private const val KDF = "PBKDF2WithHmacSHA256"
+    private const val ROUNDS = 210_000
+    private const val SALT = "3cf36a767017ae3bb572af39a9d7cba1"
+    private const val DIGEST = "32365f5b8c9421155bc693333b4849a7521467f4b368274ca0079f3970181746"
+    private const val MAX_MISSES = 5
+    private const val LOCK_MS = 5 * 60_000L
+}
+
+/** The access-code box, shown over everything while [Labs.asking]. */
+@androidx.compose.runtime.Composable
+fun LabsCodeDialog() {
+    if (!Labs.asking) return
+    val context = androidx.compose.ui.platform.LocalContext.current.applicationContext
+    val scope = androidx.compose.runtime.rememberCoroutineScope()
+    tv.own.owntv.features.profiles.PinDialog(
+        title = androidx.compose.ui.res.stringResource(tv.own.owntv.R.string.glcn_labs_code),
+        onSubmit = { code -> scope.launch { Labs.submit(context, code) } },
+        onDismiss = { Labs.dismiss() },
+    )
 }
