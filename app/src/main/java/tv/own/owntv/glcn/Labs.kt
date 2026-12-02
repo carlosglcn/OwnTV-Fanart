@@ -87,18 +87,27 @@ object Labs {
 
     fun dismiss() { asking = false }
 
-    /** Checks [code] off the main thread; a wrong one just closes the box, and five in a row pause asking a while. */
-    suspend fun submit(context: Context, code: String) {
+    /**
+     * Checks [code] off the main thread; a wrong one just closes the box, and five in a row pause asking a while.
+     * Runs in this object's own scope: the box leaves the screen as soon as OK is pressed, and a check started
+     * in the box's scope was cancelled with it before it could switch anything on.
+     */
+    fun submit(context: Context, code: String) {
         asking = false
-        val right = kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.Default) { matches(code) }
-        if (right) {
-            misses = 0
-            set(context, true)
-        } else if (++misses >= MAX_MISSES) {
-            misses = 0
-            lockedUntil = android.os.SystemClock.uptimeMillis() + LOCK_MS
+        val app = context.applicationContext
+        checks.launch {
+            val right = kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.Default) { matches(code) }
+            if (right) {
+                misses = 0
+                set(app, true)
+            } else if (++misses >= MAX_MISSES) {
+                misses = 0
+                lockedUntil = android.os.SystemClock.uptimeMillis() + LOCK_MS
+            }
         }
     }
+
+    private val checks = kotlinx.coroutines.CoroutineScope(kotlinx.coroutines.SupervisorJob() + kotlinx.coroutines.Dispatchers.Main)
 
     private fun set(context: Context, value: Boolean) {
         on = value
@@ -143,10 +152,9 @@ object Labs {
 fun LabsCodeDialog() {
     if (!Labs.asking) return
     val context = androidx.compose.ui.platform.LocalContext.current.applicationContext
-    val scope = androidx.compose.runtime.rememberCoroutineScope()
     tv.own.owntv.features.profiles.PinDialog(
         title = androidx.compose.ui.res.stringResource(tv.own.owntv.R.string.glcn_labs_code),
-        onSubmit = { code -> scope.launch { Labs.submit(context, code) } },
+        onSubmit = { code -> Labs.submit(context, code) },
         onDismiss = { Labs.dismiss() },
     )
 }
