@@ -43,7 +43,10 @@ internal object AutoStart {
     fun onBroadcast(context: Context, trigger: AutoStartTrigger) {
         val options = AutoStartStore(context).read()
         val canStart = canStartFromBackground(context)
-        if (AutoStartPolicy.shouldLaunch(trigger, options, canStart)) launch(context)
+        // glcn: an update started from inside the app opens it again once installed (Fire TV leaves the person on the
+        // launcher otherwise, as if it had failed). Android 9 and older allow it; newer ones need "Display over other apps".
+        val afterOwnUpdate = trigger == AutoStartTrigger.APP_UPDATED && tv.own.owntv.core.update.UpdateRelaunch.take(context)
+        if (AutoStartPolicy.shouldLaunch(trigger, options, canStart) || (afterOwnUpdate && canStart)) launch(context)
         syncWakeListener(context, options, canStart)
     }
 

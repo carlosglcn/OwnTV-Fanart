@@ -112,3 +112,4 @@ Versión de pruebas de OwnTV Fanart. Se instala al lado de la normal.
 - 🪟 Info del programa: la ventana del canal es más grande (un tercio de la pantalla, en cualquier tamaño de TV) y la imagen encoge hasta ella con una animación más suave, sin tirones; los datos técnicos se muestran ahora a la izquierda.
 - ✨ Canales SD, más mejora: en una TV 4K la imagen se dibuja a 4K (antes se quedaba en 1080 y se perdía casi todo el reescalado); se limpian los bloques y el ruido del MPEG antes de reescalar y se añade nitidez adaptativa. Cada caja recibe lo que puede mover y, si pierde fotogramas, baja de nivel sola y lo recuerda. En «Información técnica» aparece la fila «Imagen» con lo que se está aplicando.
 - 🏷️ Los canales 720×576 se marcan como 576p (antes 480p).
+- 🔄 Actualizar desde la app: al terminar de instalarse, la app se vuelve a abrir sola (en Fire TV se quedaba en el menú del sistema y parecía que había fallado).
