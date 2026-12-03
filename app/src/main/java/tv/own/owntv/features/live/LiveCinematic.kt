@@ -1,5 +1,7 @@
 package tv.own.owntv.features.live
 
+import tv.own.owntv.ui.stage.FocusArtFx
+import tv.own.owntv.ui.stage.specularEdge
 import tv.own.owntv.core.live.ProviderTags
 import androidx.compose.ui.focus.focusRequester
 import androidx.compose.foundation.background
@@ -540,12 +542,10 @@ internal fun LiveChannelCard(
     ) { focused ->
         // glcn: the same life as Home's cards when focused — the picture drifts closer, a band of light crosses it and
         // a catch of light runs along its edge (it had none of it, so the two pages felt different).
-        Box(Modifier.fillMaxSize().clip(shape).background(Color(0xFF15191C)).then(with(tv.own.owntv.ui.stage.SpecularEdgeBridge) { edge(focused, cardR) })) {
+        Box(Modifier.fillMaxSize().clip(shape).background(Color(0xFF15191C)).specularEdge(focused, cardR)) {
             val art = tv.own.owntv.ui.components.programmeArtOrTmdb(programme)
             if (!art.isNullOrBlank()) {
-                with(tv.own.owntv.ui.stage.SpecularEdgeBridge) {
-                    artFx(focused) { tv.own.owntv.ui.components.ProgrammeArt(url = art, modifier = Modifier.fillMaxSize()) }
-                }
+                FocusArtFx(focused) { tv.own.owntv.ui.components.ProgrammeArt(url = art, modifier = Modifier.fillMaxSize()) }
             } else {
                 ChannelLogoTile(
                     logoUrl = channel.displayLogoUrl,
