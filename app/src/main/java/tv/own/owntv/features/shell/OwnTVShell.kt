@@ -2358,7 +2358,7 @@ fun OwnTVShell(
                     if (isFull && !inPip && (tv.own.owntv.glcn.InfoStage.liveWindow || tv.own.owntv.glcn.ZapStage.liveWindow)) 1f else 0f,
                     androidx.compose.animation.core.tween(
                         if (tv.own.owntv.glcn.DeviceClass.richMotion) INFO_SHIFT_MS else 0,
-                        easing = androidx.compose.animation.core.CubicBezierEasing(0.2f, 0.8f, 0.2f, 1f), // glcn: the cinema panel's curve
+                        easing = INFO_SHIFT_EASING, // glcn: starts gently and lands softly
                     ),
                     label = "infoShift",
                 )
@@ -2378,7 +2378,7 @@ fun OwnTVShell(
                     if (isFull && !inPip && (tv.own.owntv.glcn.InfoStage.liveWindow || tv.own.owntv.glcn.ZapStage.liveWindow)) 1f else 0f,
                     androidx.compose.animation.core.tween(
                         if (tv.own.owntv.glcn.DeviceClass.richMotion) INFO_SHIFT_MS else 0,
-                        easing = androidx.compose.animation.core.CubicBezierEasing(0.2f, 0.8f, 0.2f, 1f), // glcn: the cinema panel's curve
+                        easing = INFO_SHIFT_EASING, // glcn: starts gently and lands softly
                     ),
                     label = "infoShiftMpv",
                 )
@@ -3298,28 +3298,37 @@ private var infoSurfaceOrigin = androidx.compose.ui.geometry.Offset.Zero
 /** glcn: how long the film takes to slide aside for the cinema panel. */
 private const val CINEMA_SHIFT_MS = 380
 /** glcn: the picture folding into the programme info's window — long enough to be seen, eased to land softly. */
-private const val INFO_SHIFT_MS = 420
+private const val INFO_SHIFT_MS = 520
+private val INFO_SHIFT_EASING = androidx.compose.animation.core.CubicBezierEasing(0.3f, 0f, 0.1f, 1f)
 
 /**
  * glcn: the film's box as the cinema panel opens — at [p] = 0 the whole screen, at 1 a 16:9 picture filling
  * the left 56% of the width, centred top to bottom. Measured, not scaled: the picture is a SurfaceView, which
  * follows its layout box but not a drawing transform.
  */
-/** glcn: the picture moved into the programme info screen's live window ([tv.own.owntv.glcn.InfoStage]) as [p] goes 0 → 1. */
+/**
+ * glcn: the picture moved into the programme info screen's live window ([tv.own.owntv.glcn.InfoStage]) as [p] goes 0 → 1.
+ * Laid out once at full size and only scaled and moved while it travels: re-measuring the video box on every frame
+ * made the surface (and mpv's own drawing size) change sixty times a second, which is what stuttered. Since Android 7
+ * a SurfaceView's picture follows its parents' scale and move as they are drawn, so the decoder never notices.
+ */
 private fun Modifier.infoWindow(p: Float): Modifier = if (p <= 0f) this else this
     // glcn: where this box sits on screen, so the measured frame of the info screen lands in its own terms.
     .onGloballyPositioned { infoSurfaceOrigin = it.positionInWindow() }
-    .layout { measurable, constraints ->
-    val fullW = constraints.maxWidth
-    val fullH = constraints.maxHeight
-    val r = tv.own.owntv.glcn.InfoStage.windowRect(fullW.toFloat(), fullH.toFloat(), infoSurfaceOrigin)
-    val w = (fullW + (r.width - fullW) * p).toInt()
-    val h = (fullH + (r.height - fullH) * p).toInt()
-    val x = (r.left * p).toInt()
-    val y = (r.top * p).toInt()
-    val placeable = measurable.measure(androidx.compose.ui.unit.Constraints.fixed(w.coerceAtLeast(1), h.coerceAtLeast(1)))
-    layout(fullW, fullH) { placeable.place(x, y) }
-}
+    .graphicsLayer {
+        val fullW = size.width
+        val fullH = size.height
+        if (fullW <= 0f || fullH <= 0f) return@graphicsLayer
+        val r = tv.own.owntv.glcn.InfoStage.windowRect(fullW, fullH, infoSurfaceOrigin)
+        // One scale for both sides, so the picture keeps its shape on any screen; centred in the window if they differ.
+        val target = minOf(r.width / fullW, r.height / fullH)
+        val s = 1f + (target - 1f) * p
+        transformOrigin = androidx.compose.ui.graphics.TransformOrigin(0f, 0f)
+        scaleX = s
+        scaleY = s
+        translationX = (r.left + (r.width - fullW * target) / 2f) * p
+        translationY = (r.top + (r.height - fullH * target) / 2f) * p
+    }
 
 private fun Modifier.cinemaInset(p: Float): Modifier = if (p <= 0f) this else this.layout { measurable, constraints ->
     val fullW = constraints.maxWidth

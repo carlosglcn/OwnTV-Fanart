@@ -109,3 +109,4 @@ Versión de pruebas de OwnTV Fanart. Se instala al lado de la normal.
 - 🔐 Código de acceso: la comprobación usa ahora un cálculo que da lo mismo en cualquier Android, y si el código no es correcto sale «Código incorrecto».
 - 🔍 Canales SD: si un canal resulta ser SD sin decirlo en el nombre, se reabre al momento en mpv con la imagen mejorada (solo esa primera vez; después ya se abre así).
 - 📺 Inicio: al volver de ver un canal, Canales recientes vuelve a la primera tarjeta (el último canal visto), a la izquierda del todo.
+- 🪟 Info del programa: la ventana del canal es más grande (un tercio de la pantalla, en cualquier tamaño de TV) y la imagen encoge hasta ella con una animación más suave, sin tirones; los datos técnicos se muestran ahora a la izquierda.
