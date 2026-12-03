@@ -31,6 +31,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.widthIn
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.ui.unit.dp
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.runtime.Composable
@@ -339,12 +340,14 @@ fun ProgrammeInfoScreen(
     var showTech by remember { mutableStateOf(false) }
     // glcn: the live window is a third of the screen's width, whatever the screen — big enough to follow the channel,
     // and the left column takes what is left (it used to be a fixed 420 × 236 box, small on a large TV).
-    val pageWidth = with(androidx.compose.ui.platform.LocalDensity.current) {
-        androidx.compose.ui.platform.LocalWindowInfo.current.containerSize.width.toDp()
-    }.takeIf { it > 0.dp } ?: 1920.mpx
+    val pageSize = androidx.compose.ui.platform.LocalWindowInfo.current.containerSize
+    val pageWidth = with(androidx.compose.ui.platform.LocalDensity.current) { pageSize.width.toDp() }.takeIf { it > 0.dp } ?: 1920.mpx
+    val pageHeight = with(androidx.compose.ui.platform.LocalDensity.current) { pageSize.height.toDp() }.takeIf { it > 0.dp } ?: 1080.mpx
     val windowW = pageWidth * WINDOW_SHARE
     val windowH = windowW * 9f / 16f
     val leftW = (pageWidth - windowW - (96 * 2 + 48).mpx).coerceAtLeast(SYNOPSIS_W)
+    // glcn: the panels under the window end where the buttons do; one that would not fit whole is left out.
+    val columnRoom = (pageHeight - WINDOW_TOP - windowH - 16.mpx - INFO_ACTIONS_BOTTOM).coerceAtLeast(0.dp)
     // glcn: the channel goes on in a small window up on the right (the shell moves the picture there).
     androidx.compose.runtime.DisposableEffect(Unit) {
         InfoStage.liveWindow = true
@@ -562,9 +565,10 @@ fun ProgrammeInfoScreen(
         }
 
         // Right: when it airs again this week, and under it a film's cast.
-        if (cur != null) Column(
-            Modifier.align(Alignment.TopEnd).padding(end = 96.mpx, top = WINDOW_TOP + windowH + 16.mpx).width(windowW).then(slide),
-            verticalArrangement = Arrangement.spacedBy(16.mpx),
+        if (cur != null) FitColumn(
+            Modifier.align(Alignment.TopEnd).padding(end = 96.mpx, top = WINDOW_TOP + windowH + 16.mpx).width(windowW)
+                .heightIn(max = columnRoom).then(slide),
+            gap = 16.mpx,
         ) {
         // glcn: only when it does air again — "no repeats this week" was a panel saying nothing.
         if (again.isNotEmpty()) Column(
@@ -774,7 +778,32 @@ private val SYNOPSIS_W = 860.mpx
 /** glcn: the cast panel on the right: four a row, two rows unless the repeats above take more than this many lines. */
 private const val CAST_PER_ROW = 4
 /** glcn: the live window up on the right (the shell places the picture in the same box, see [InfoStage]). */
-private val WINDOW_TOP = 150.mpx
+private val WINDOW_TOP = 80.mpx // glcn: level with the channel logo, so the panels under the window have room
+/**
+ * glcn: a column that stacks its children from the top and leaves out, whole, any that would run past its height —
+ * the info screen's right-hand panels end above the page's edge on any screen instead of spilling over it.
+ */
+@Composable
+private fun FitColumn(modifier: Modifier, gap: androidx.compose.ui.unit.Dp, content: @Composable () -> Unit) {
+    androidx.compose.ui.layout.Layout(content, modifier) { measurables, constraints ->
+        val loose = constraints.copy(minHeight = 0)
+        val gapPx = gap.roundToPx()
+        val placeables = mutableListOf<androidx.compose.ui.layout.Placeable>()
+        var used = 0
+        for (m in measurables) {
+            val p = m.measure(loose)
+            val next = if (placeables.isEmpty()) p.height else used + gapPx + p.height
+            if (next > constraints.maxHeight) break
+            placeables += p
+            used = next
+        }
+        layout(constraints.maxWidth, used) {
+            var y = 0
+            placeables.forEach { it.place(0, y); y += it.height + gapPx }
+        }
+    }
+}
+
 /** glcn: the live window's share of the screen's width (16:9 high). */
 private const val WINDOW_SHARE = 1f / 3f
 /** glcn: repeats listed under the window, so the column never reaches "Up next". */
@@ -816,7 +845,7 @@ object InfoStage {
         frame?.let { return it.translate(-origin.x, -origin.y) }
         val ww = w * WINDOW_SHARE
         val left = w - 96f * w / 1920f - ww
-        val top = 150f * h / 1080f
+        val top = 80f * h / 1080f
         return androidx.compose.ui.geometry.Rect(left, top, left + ww, top + ww * 9f / 16f)
     }
 }
