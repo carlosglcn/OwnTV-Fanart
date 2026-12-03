@@ -262,6 +262,13 @@ fun LumenHome(
     }
     LaunchedEffect(restoreFocus, tabs.isNotEmpty()) {
         if (restoreFocus && tabs.isNotEmpty()) {
+            // glcn: back from watching, Recent channels starts again at its first card — the channel just watched —
+            // not on the card that was open before; the row has reordered under it meanwhile.
+            if (tabs.getOrNull(selected)?.row == HomeRow.RECENT_CHANNELS && focusedKey != null) {
+                focusedKey = null
+                androidx.compose.runtime.withFrameNanos { }
+                androidx.compose.runtime.withFrameNanos { }
+            }
             delay(80)
             runCatching { entry.requestFocus() }
             onRestored()
