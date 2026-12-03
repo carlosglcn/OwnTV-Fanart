@@ -107,3 +107,4 @@ Versión de pruebas de OwnTV Fanart. Se instala al lado de la normal.
 - 📐 Pasarela (Películas y Series): más margen abajo; el título de la tarjeta abierta ya no queda pegado al borde de la pantalla.
 - 🔍 Canales SD: los que se llaman «SD» o que la app ya ha visto en 576 líneas o menos se abren en mpv con imagen mejorada: desentrelazado a 50 imágenes por segundo, menos bandas y reescalado con RAVU-Lite por la gráfica. La primera vez que abres un canal SD sin «SD» en el nombre la app aprende que lo es; desde la segunda sale mejorado.
 - 🔐 Código de acceso: la comprobación usa ahora un cálculo que da lo mismo en cualquier Android, y si el código no es correcto sale «Código incorrecto».
+- 🔍 Canales SD: si un canal resulta ser SD sin decirlo en el nombre, se reabre al momento en mpv con la imagen mejorada (solo esa primera vez; después ya se abre así).
