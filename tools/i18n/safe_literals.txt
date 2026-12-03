@@ -1508,10 +1508,10 @@
 1	preference-key	app/src/main/java/tv/own/owntv/glcn/HiddenCategories.kt	playlist:$id
 1	regex	app/src/main/java/tv/own/owntv/glcn/IntroSkip.kt	(?i)\\b(credits|end credits|ending|outro|cr[ée]ditos|cr[ée]dits|abspann|ed)\\b
 1	regex	app/src/main/java/tv/own/owntv/glcn/IntroSkip.kt	(?i)\\b(intro|introduction|opening|openings|op|apertura|cabecera|generique|générique|vorspann)\\b
-1	technical	app/src/main/java/tv/own/owntv/glcn/Labs.kt	32365f5b8c9421155bc693333b4849a7521467f4b368274ca0079f3970181746
-1	technical	app/src/main/java/tv/own/owntv/glcn/Labs.kt	3cf36a767017ae3bb572af39a9d7cba1
-1	technical	app/src/main/java/tv/own/owntv/glcn/Labs.kt	PBKDF2WithHmacSHA256
+1	technical	app/src/main/java/tv/own/owntv/glcn/Labs.kt	6a5bc1e4a1de2d11fb7bfa5085588bb5
+1	technical	app/src/main/java/tv/own/owntv/glcn/Labs.kt	SHA-256
 1	technical	app/src/main/java/tv/own/owntv/glcn/Labs.kt	autostart
+1	technical	app/src/main/java/tv/own/owntv/glcn/Labs.kt	cc7d28a85f96ff4ec478555579b32fadc3d4a80551edbcc9f8f4040f2befdfaf
 1	technical	app/src/main/java/tv/own/owntv/glcn/Labs.kt	glcn_labs
 1	log	app/src/main/java/tv/own/owntv/glcn/Labs.kt	labs: access code $verdict ($digits digits)
 1	log	app/src/main/java/tv/own/owntv/glcn/Labs.kt	labs: access code asked
