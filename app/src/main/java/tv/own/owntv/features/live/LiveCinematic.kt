@@ -538,10 +538,14 @@ internal fun LiveChannelCard(
         modifier = modifier.size(CARD_W.mpx, CARD_H.mpx),
         contentAlignment = Alignment.TopStart,
     ) { focused ->
-        Box(Modifier.fillMaxSize().clip(shape).background(Color(0xFF15191C))) {
+        // glcn: the same life as Home's cards when focused — the picture drifts closer, a band of light crosses it and
+        // a catch of light runs along its edge (it had none of it, so the two pages felt different).
+        Box(Modifier.fillMaxSize().clip(shape).background(Color(0xFF15191C)).then(with(tv.own.owntv.ui.stage.SpecularEdgeBridge) { edge(focused, cardR) })) {
             val art = tv.own.owntv.ui.components.programmeArtOrTmdb(programme)
             if (!art.isNullOrBlank()) {
-                tv.own.owntv.ui.components.ProgrammeArt(url = art, modifier = Modifier.fillMaxSize())
+                with(tv.own.owntv.ui.stage.SpecularEdgeBridge) {
+                    artFx(focused) { tv.own.owntv.ui.components.ProgrammeArt(url = art, modifier = Modifier.fillMaxSize()) }
+                }
             } else {
                 ChannelLogoTile(
                     logoUrl = channel.displayLogoUrl,
