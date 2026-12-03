@@ -651,6 +651,16 @@ internal fun BottomBar(
                             if (onToggleVodEngine != null) {
                                 EngineToggle(label = stringResource(if (vodOnExo == true) R.string.player_engine_exo else R.string.player_engine_mpv), active = vodOnExo == true, toolLabel = stringResource(R.string.player_tool_engine)) { onToggleVodEngine() }
                             }
+                            // glcn: an SD channel on mpv's enhanced chain — switch the enhancement off and on again on
+                            // the same picture, to compare (accent while it is on).
+                            val sdOn by player.sdState.collectAsStateWithLifecycle()
+                            sdOn?.let { on ->
+                                EngineToggle(
+                                    label = stringResource(if (on) R.string.glcn_sd_toggle_on else R.string.glcn_sd_toggle_off),
+                                    active = on,
+                                    toolLabel = stringResource(R.string.glcn_sd_toggle_tool),
+                                ) { player.toggleSdCompare() }
+                            }
                         }
                         // Aspect/zoom works in every mode now — direct mode resizes the surface view
                         // itself (see MpvVideoSurface), GL mode scales internally.

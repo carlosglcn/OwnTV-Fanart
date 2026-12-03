@@ -114,3 +114,4 @@ Versión de pruebas de OwnTV Fanart. Se instala al lado de la normal.
 - 🏷️ Los canales 720×576 se marcan como 576p (antes 480p).
 - 🔄 Actualizar desde la app: al terminar de instalarse, la app se vuelve a abrir sola (en Fire TV se quedaba en el menú del sistema y parecía que había fallado).
 - 📐 Info del programa: la ventana sube a la altura del logo y los paneles de la derecha ya no se salen por abajo; si uno no cabe entero, no se muestra.
+- 🔬 Canales SD: botón «SD mejorado / SD original» en la barra del reproductor para comparar la mejora en el mismo fotograma; en cajas potentes (como la SHIELD) el reescalado pasa a FSRCNNX, una red neuronal pequeña que reconstruye mejor los bordes, y la nitidez es algo más fuerte. La fila «Imagen» de los datos técnicos ahora cabe entera.
