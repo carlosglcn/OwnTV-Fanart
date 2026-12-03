@@ -115,3 +115,4 @@ Versión de pruebas de OwnTV Fanart. Se instala al lado de la normal.
 - 🔄 Actualizar desde la app: al terminar de instalarse, la app se vuelve a abrir sola (en Fire TV se quedaba en el menú del sistema y parecía que había fallado).
 - 📐 Info del programa: la ventana sube a la altura del logo y los paneles de la derecha ya no se salen por abajo; si uno no cabe entero, no se muestra.
 - 🔬 Canales SD: botón «SD mejorado / SD original» en la barra del reproductor para comparar la mejora en el mismo fotograma; en cajas potentes (como la SHIELD) el reescalado pasa a FSRCNNX, una red neuronal pequeña que reconstruye mejor los bordes, y la nitidez es algo más fuerte. La fila «Imagen» de los datos técnicos ahora cabe entera.
+- 🔧 El botón de comparar SD es ahora un icono ✨ como los demás (su nombre y estado salen al enfocarlo), para que quepan todas las herramientas.

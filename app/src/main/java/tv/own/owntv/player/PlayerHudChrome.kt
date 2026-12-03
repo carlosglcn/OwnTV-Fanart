@@ -517,7 +517,7 @@ internal fun BottomBar(
         if (!toolsUp) ToolLabelLine(toolFocus, compact = isLive && side != null)
         androidx.compose.runtime.CompositionLocalProvider(LocalToolFocus provides toolFocus) {
         androidx.compose.foundation.layout.BoxWithConstraints(Modifier.fillMaxWidth().onGloballyPositioned { toolFocus.origin = it.positionInWindow() }) {
-        val toolsMaxWidth = maxWidth * 0.62f
+        val toolsMaxWidth = maxWidth * 0.66f
         ToolFocusBox(toolFocus, Modifier.matchParentSize())
         Row(
             verticalAlignment = Alignment.CenterVertically,
@@ -655,10 +655,13 @@ internal fun BottomBar(
                             // the same picture, to compare (accent while it is on).
                             val sdOn by player.sdState.collectAsStateWithLifecycle()
                             sdOn?.let { on ->
-                                EngineToggle(
-                                    label = stringResource(if (on) R.string.glcn_sd_toggle_on else R.string.glcn_sd_toggle_off),
+                                // An icon like the other tools (a word pill pushed the last ones off the bar); its name and
+                                // state are written above the row while it has focus.
+                                CtrlButton(
+                                    OwnTVIcon.SPARKLE,
                                     active = on,
-                                    toolLabel = stringResource(R.string.glcn_sd_toggle_tool),
+                                    label = stringResource(R.string.glcn_sd_toggle_tool),
+                                    value = stringResource(if (on) R.string.glcn_sd_toggle_on else R.string.glcn_sd_toggle_off),
                                 ) { player.toggleSdCompare() }
                             }
                         }
