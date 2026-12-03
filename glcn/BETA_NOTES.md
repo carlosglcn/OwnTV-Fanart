@@ -110,3 +110,5 @@ Versión de pruebas de OwnTV Fanart. Se instala al lado de la normal.
 - 🔍 Canales SD: si un canal resulta ser SD sin decirlo en el nombre, se reabre al momento en mpv con la imagen mejorada (solo esa primera vez; después ya se abre así).
 - 📺 Inicio: al volver de ver un canal, Canales recientes vuelve a la primera tarjeta (el último canal visto), a la izquierda del todo.
 - 🪟 Info del programa: la ventana del canal es más grande (un tercio de la pantalla, en cualquier tamaño de TV) y la imagen encoge hasta ella con una animación más suave, sin tirones; los datos técnicos se muestran ahora a la izquierda.
+- ✨ Canales SD, más mejora: en una TV 4K la imagen se dibuja a 4K (antes se quedaba en 1080 y se perdía casi todo el reescalado); se limpian los bloques y el ruido del MPEG antes de reescalar y se añade nitidez adaptativa. Cada caja recibe lo que puede mover y, si pierde fotogramas, baja de nivel sola y lo recuerda. En «Información técnica» aparece la fila «Imagen» con lo que se está aplicando.
+- 🏷️ Los canales 720×576 se marcan como 576p (antes 480p).

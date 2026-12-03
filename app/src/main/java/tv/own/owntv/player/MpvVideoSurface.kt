@@ -86,6 +86,7 @@ fun MpvVideoSurface(
     val videoSize by player.videoSize.collectAsStateWithLifecycle()
     val zoom by player.zoomMode.collectAsStateWithLifecycle()
     val fps by player.videoFps.collectAsStateWithLifecycle()
+    val sdSize by player.sdSurfaceSize.collectAsStateWithLifecycle()
 
     // Auto frame rate, mechanism 2: window-level display-mode switch. Complements the per-surface
     // setFrameRate() hint below, which is a no-op before Android 11 (e.g. Fire OS 7 boxes). Read per
@@ -121,7 +122,16 @@ fun MpvVideoSurface(
                 // The surface-level hint is part of AFR too. Previously this stayed active when the
                 // setting was Off, so Android 11+ TVs could still perform the exact HDMI handshake the
                 // user had disabled AFR to avoid.
-                update = { it.applyVideoFrameRate(if (autoFrameRate) fps ?: 0f else 0f) },
+                update = {
+                    it.applyVideoFrameRate(if (autoFrameRate) fps ?: 0f else 0f)
+                    // glcn: an SD channel on a 4K TV is drawn at 4K, so the upscaler's work reaches the screen whole
+                    // instead of being cut back to the app's 1080 window; the TV's video plane scales it into the box.
+                    val fixed = sdSize
+                    if (it.tag != fixed) {
+                        it.tag = fixed
+                        if (fixed != null) it.holder.setFixedSize(fixed.width, fixed.height) else it.holder.setSizeFromLayout()
+                    }
+                },
             )
         }
         // Image-subtitle (PGS/VOBSUB/DVB) overlay for the ExoPlayer handoff. Mounted ONLY while ExoPlayer
