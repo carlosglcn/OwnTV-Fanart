@@ -1,22 +1,19 @@
-run=46765514767 sha=54cc0eeeceb386a1fd0078a42bf07e74efb79186
-e: file:///home/runner/work/OwnTV-Fanart/OwnTV-Fanart/app/src/main/java/tv/own/owntv/features/movies/MovieViewModel.kt:663:17 Argument type mismatch: actual type is 'String?', but 'String' was expected.
-e: file:///home/runner/work/OwnTV-Fanart/OwnTV-Fanart/app/src/main/java/tv/own/owntv/features/series/SeriesViewModel.kt:1050:17 Argument type mismatch: actual type is 'String?', but 'String' was expected.
-e: file:///home/runner/work/OwnTV-Fanart/OwnTV-Fanart/app/src/main/java/tv/own/owntv/player/PlayerHud.kt:1114:40 Unresolved reference 'currentSheetLines' on receiver of type 'PlaybackEngine'.
-e: file:///home/runner/work/OwnTV-Fanart/OwnTV-Fanart/app/src/main/java/tv/own/owntv/player/PlayerHud.kt:1114:92 Unresolved reference 'it'.
+run=47210767232 sha=f2e3b704276939aa12d00f3411b805b9a9bcb783
+e: file:///home/runner/work/OwnTV-Fanart/OwnTV-Fanart/app/src/main/java/tv/own/owntv/features/live/LiveCinematic.kt:543:132 Candidate 'fun Modifier.edge(focused: Boolean, radius: Dp): Modifier' is inapplicable because of a receiver type mismatch.
 
 > Task :app:compileStandardReleaseKotlin FAILED
-gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/build-1796166051804.json
+gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/build-1796334606891.json
 
 --
 * What went wrong:
 Execution failed for task ':app:compileStandardReleaseKotlin' (registered by plugin 'com.android.internal.application').
 > A failure occurred while executing org.jetbrains.kotlin.compilerRunner.btapi.BuildToolsApiCompilationWork
-   > Kotlin compiler: ARGUMENT_TYPE_MISMATCH
+   > Kotlin compiler: UNRESOLVED_REFERENCE_WRONG_RECEIVER
 --
 org.gradle.api.tasks.TaskExecutionException: Execution failed for task ':app:compileStandardReleaseKotlin' (registered by plugin 'com.android.internal.application').
 	at org.gradle.api.internal.tasks.execution.DefaultTaskNodeExecutor.lambda$doExecute$1(DefaultTaskNodeExecutor.java:367)
 	at org.gradle.internal.Try$Failure.ifSuccessfulOrElse(Try.java:288)
 --
-BUILD FAILED in 3m 56s
-112 actionable tasks: 106 executed, 6 from cache
+BUILD FAILED in 5m 13s
+112 actionable tasks: 107 executed, 5 from cache
 Configuration cache entry stored.
