@@ -1549,16 +1549,15 @@ internal fun androidx.compose.foundation.layout.ColumnScope.DeckPlaylistsPanel(
             horizontalArrangement = Arrangement.spacedBy(16.mpx),
         ) {
             // glcn: the logo chosen for the playlist (Playlists › Logo), else the service's own when the name says it
-            // (Emby, Jellyfin, Plex), else its initial. A logo gets a wider tile (a wordmark is lost in a square), and
+            // (Emby, Jellyfin, Plex), else its initial. Every tile is a little wide, so a wordmark reads and the names stay in line; and
             // on a light ground or a lit row the service's version for light backgrounds.
             val logoVersion by tv.own.owntv.core.repository.SourceGlcnPrefs.version.collectAsState()
             val chosenLogo = if (id > 0L) remember(id, logoVersion) { tv.own.owntv.core.repository.SourceGlcnPrefs.logo(id) } else null
             val context = androidx.compose.ui.platform.LocalContext.current
             val lightGround = focused || tv.own.owntv.ui.theme.LocalStagePalette.current.isLight
             val serviceLogo = if (id > 0L && chosenLogo == null) remember(name, lightGround) { tv.own.owntv.ui.stage.sourceLogoRes(context, name, light = lightGround) } else 0
-            val hasLogo = chosenLogo != null || serviceLogo != 0
             Box(
-                Modifier.size(width = if (hasLogo) 104.mpx else 52.mpx, height = 52.mpx).clip(RoundedCornerShape(14.mpx))
+                Modifier.size(width = 84.mpx, height = 52.mpx).clip(RoundedCornerShape(14.mpx))
                     .background(if (focused) litInk().copy(alpha = 0.18f) else color.copy(alpha = 0.18f)),
                 contentAlignment = Alignment.Center,
             ) {
