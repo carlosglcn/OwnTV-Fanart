@@ -858,60 +858,6 @@ private fun VodTimeline(player: PlaybackEngine, position: () -> Long, duration: 
     }
 }
 
-/** Next-episode countdown card: "Next episode in Ns" + title, with Play now / Cancel. Play now advances
- *  immediately; Cancel suppresses the automatic advance for the current item. [seconds] is read inside,
- *  so the countdown redraws this card rather than the whole HUD. */
-@Composable
-internal fun NextEpisodeCard(
-    seconds: () -> Int,
-    title: String,
-    playFocus: FocusRequester,
-    onPlayNow: () -> Unit,
-    onCancel: () -> Unit,
-    modifier: Modifier = Modifier,
-    /** At the start of the end credits, staying means watching them: "Watch credits" instead of Cancel. */
-    atCredits: Boolean = false,
-) {
-    Column(
-        modifier = modifier
-            .widthIn(max = 360.dp)
-            .clip(RoundedCornerShape(16.dp))
-            .background(hudShade(0.82f))
-            .padding(horizontal = 18.dp, vertical = 14.dp),
-    ) {
-        Text(
-            stringResource(R.string.player_next_episode, seconds()),
-            style = tv.own.owntv.ui.theme.stageText(25, 600),
-            color = hudAccent,
-            fontWeight = FontWeight.Bold,
-        )
-        Spacer(Modifier.height(4.dp))
-        Text(
-            title,
-            style = tv.own.owntv.ui.theme.stageText(25, 500),
-            color = hudInk,
-            maxLines = 1,
-            overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis,
-        )
-        Spacer(Modifier.height(12.dp))
-        Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
-            tv.own.owntv.ui.stage.StageButton(
-                stringResource(R.string.player_play_now),
-                onClick = onPlayNow,
-                modifier = Modifier.focusRequester(playFocus),
-                icon = OwnTVIcon.PLAY,
-                tinted = true,
-            )
-            tv.own.owntv.ui.stage.StageButton(
-                stringResource(if (atCredits) R.string.player_watch_credits else R.string.common_cancel),
-                onClick = onCancel,
-                icon = OwnTVIcon.CLOSE,
-            )
-        }
-    }
-}
-
-
 /** glcn: the share of the bar the programme card (and, under it, the live badge and the tools) takes, beside the channel. */
 private const val SIDE_CARD_FRACTION = 0.55f
 /** The skip button: "Skip intro", "Skip credits", "Next episode"… — one press does what it says. */

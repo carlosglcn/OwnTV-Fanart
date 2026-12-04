@@ -818,38 +818,49 @@ internal fun CinemaNextCard(
     onPlayNow: () -> Unit,
     onCancel: () -> Unit,
     modifier: Modifier = Modifier,
+    /** At the start of the end credits, staying means watching them: "Watch credits" instead of Cancel. */
+    atCredits: Boolean = false,
 ) {
+    // glcn: rebuilt in the redesigned windows' look — the next episode's picture (when there is one) with the
+    // countdown filling along its foot, what it is, and two clear words: play it now, or stay. The second
+    // button is text only: its small close mark read as a dot on the TV.
     val a = remember { Animatable(0f) }
     LaunchedEffect(Unit) { a.animateTo(1f, tween(PAUSE_FADE_MS, easing = CubicBezierEasing(0.2f, 0f, 0f, 1f))) }
     val start = remember { seconds().coerceAtLeast(1) }
+    val shape = RoundedCornerShape(tv.own.owntv.glcn.WindowLook.radius(18.mpx))
     Column(
-        modifier.width(420.mpx).graphicsLayer { alpha = a.value; translationY = (1f - a.value) * 30f }
-            .clip(RoundedCornerShape(18.mpx)).background(Color(0xFF0E1113).copy(alpha = tv.own.owntv.glcn.PlayerGlass.shareNow(0.9f))),
+        modifier.width(560.mpx).graphicsLayer { alpha = a.value; translationY = (1f - a.value) * 30f }
+            .clip(shape).background(Color(0xFF0E1113).copy(alpha = tv.own.owntv.glcn.PlayerGlass.shareNow(0.92f))),
     ) {
-        Box(Modifier.fillMaxWidth().height(236.mpx)) {
-            if (!art.isNullOrBlank()) {
+        if (!art.isNullOrBlank()) {
+            Box(Modifier.fillMaxWidth().height(315.mpx)) {
                 coil3.compose.AsyncImage(model = art, contentDescription = null, contentScale = ContentScale.Crop, modifier = Modifier.fillMaxSize())
-            }
-            Box(Modifier.fillMaxSize().background(Brush.verticalGradient(0.5f to Color.Transparent, 1f to Color.Black.copy(alpha = 0.75f))))
-            Text(
-                stringResource(R.string.player_next_episode, seconds()), style = stageText(20, 800), color = Color.White,
-                modifier = Modifier.align(Alignment.BottomStart).padding(start = 16.mpx, bottom = 14.mpx),
-            )
-            // The countdown, filling along the picture's foot.
-            val left = seconds().coerceAtLeast(0)
-            Box(Modifier.align(Alignment.BottomStart).fillMaxWidth().height(4.mpx).background(Color.White.copy(alpha = 0.2f))) {
-                Box(Modifier.fillMaxHeight().fillMaxWidth(1f - left.toFloat() / start).background(tv.own.owntv.ui.theme.stageAccent.accent))
+                Box(Modifier.fillMaxSize().background(Brush.verticalGradient(0.55f to Color.Transparent, 1f to Color.Black.copy(alpha = 0.7f))))
             }
         }
-        Column(Modifier.padding(horizontal = 16.mpx, vertical = 14.mpx)) {
-            code?.let { Text(it, style = stageText(17, 700), color = Color.White.copy(alpha = 0.65f), maxLines = 1) }
-            Text(title, style = stageText(22, 700), color = Color.White, maxLines = 2, overflow = TextOverflow.Ellipsis)
-            Row(Modifier.padding(top = 12.mpx).focusGroup(), horizontalArrangement = Arrangement.spacedBy(10.mpx)) {
+        // The countdown, filling along the picture's foot (or the card's top when there is no picture).
+        val left = seconds().coerceAtLeast(0)
+        Box(Modifier.fillMaxWidth().height(5.mpx).background(Color.White.copy(alpha = 0.16f))) {
+            Box(Modifier.fillMaxHeight().fillMaxWidth((1f - left.toFloat() / start).coerceIn(0f, 1f)).background(tv.own.owntv.ui.theme.stageAccent.accent))
+        }
+        Column(Modifier.padding(horizontal = 24.mpx, vertical = 20.mpx)) {
+            Text(
+                stringResource(R.string.player_next_episode, left), style = stageText(18, 800),
+                color = tv.own.owntv.ui.theme.stageAccent.accent, maxLines = 1,
+            )
+            code?.let { Text(it, style = stageText(17, 700), color = Color.White.copy(alpha = 0.62f), maxLines = 1, modifier = Modifier.padding(top = 8.mpx)) }
+            if (title.isNotBlank()) {
+                Text(title, style = stageText(24, 700), color = Color.White, maxLines = 2, overflow = TextOverflow.Ellipsis, modifier = Modifier.padding(top = 4.mpx))
+            }
+            Row(Modifier.padding(top = 18.mpx).focusGroup(), horizontalArrangement = Arrangement.spacedBy(12.mpx)) {
                 tv.own.owntv.ui.stage.StageButton(
                     stringResource(R.string.player_play_now), onClick = onPlayNow,
-                    modifier = Modifier.focusRequester(playFocus), icon = OwnTVIcon.PLAY, tinted = true,
+                    modifier = Modifier.focusRequester(playFocus), icon = OwnTVIcon.PLAY, tinted = true, pill = true,
                 )
-                tv.own.owntv.ui.stage.StageButton(stringResource(R.string.common_cancel), onClick = onCancel, icon = OwnTVIcon.CLOSE)
+                tv.own.owntv.ui.stage.StageButton(
+                    stringResource(if (atCredits) R.string.player_watch_credits else R.string.common_cancel),
+                    onClick = onCancel, pill = true,
+                )
             }
         }
     }

@@ -1178,15 +1178,18 @@ fun PlayerHud(
                 onPlayNow = { autoNextDismissed = true; player.next() },
                 onCancel = { autoNextDismissed = true; player.cancelAutoNext() },
                 modifier = Modifier.align(Alignment.BottomEnd).padding(end = 48.dp, bottom = 48.dp),
+                atCredits = upNext.coreAdvances || chapterCredits,
             )
         } else if (showNextCard) {
-            NextEpisodeCard(
+            // glcn: the same card without a picture, where there is no cinema queue to take one from.
+            CinemaNextCard(
                 seconds = { ((msToAdvance() + 999L) / 1000L).toInt().coerceIn(0, 30) },
                 title = nextUpTitle ?: "",
+                art = null, code = null,
                 playFocus = nextFocus,
                 onPlayNow = { autoNextDismissed = true; player.next() },
                 onCancel = { autoNextDismissed = true; player.cancelAutoNext() },
-                modifier = Modifier.align(Alignment.BottomEnd).padding(end = 28.dp, bottom = 120.dp),
+                modifier = Modifier.align(Alignment.BottomEnd).padding(end = 48.dp, bottom = 120.dp),
                 atCredits = upNext.coreAdvances || chapterCredits,
             )
         }
