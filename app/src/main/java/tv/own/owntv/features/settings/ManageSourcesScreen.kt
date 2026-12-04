@@ -98,6 +98,7 @@ fun ManageSourcesScreen(onBack: () -> Unit, modifier: Modifier = Modifier) {
     var moreFor by remember { mutableStateOf<SourceEntity?>(null) }
     var markFor by remember { mutableStateOf<SourceEntity?>(null) }
     var tagFor by remember { mutableStateOf<SourceEntity?>(null) }
+    var logoFor by remember { mutableStateOf<SourceEntity?>(null) }
     val glcnVersion by tv.own.owntv.core.repository.SourceGlcnPrefs.version.collectAsStateWithLifecycle()
     val disabledIds by tv.own.owntv.core.repository.SourceGlcnPrefs.disabled.collectAsStateWithLifecycle()
     val addFocus = remember { FocusRequester() }
@@ -379,6 +380,11 @@ fun ManageSourcesScreen(onBack: () -> Unit, modifier: Modifier = Modifier) {
                     leading = { tv.own.owntv.ui.stage.StagePopupIcon(OwnTVIcon.PALETTE) },
                 )
                 tv.own.owntv.ui.stage.StagePopupOption(
+                    stringResource(R.string.glcn_src_logo), subtitle = stringResource(R.string.glcn_src_logo_line),
+                    onClick = { moreFor = null; logoFor = src },
+                    leading = { tv.own.owntv.ui.stage.StagePopupIcon(OwnTVIcon.IMAGE) },
+                )
+                tv.own.owntv.ui.stage.StagePopupOption(
                     stringResource(R.string.settings_sources_clean_names), onClick = { moreFor = null; nameCleanup = src },
                     leading = { tv.own.owntv.ui.stage.StagePopupIcon(OwnTVIcon.SPARKLE) },
                 )
@@ -414,6 +420,8 @@ fun ManageSourcesScreen(onBack: () -> Unit, modifier: Modifier = Modifier) {
                 }
             }
         }
+
+        logoFor?.let { src -> tv.own.owntv.glcn.PlaylistLogoPicker(src, onDismiss = { logoFor = null }) }
 
         tagFor?.let { src ->
             tv.own.owntv.ui.components.TextInputDialog(

@@ -653,6 +653,11 @@ fun StagePlaylistMark(
     // glcn: a playlist named after its service (Emby, Jellyfin, Plex, Movistar) shows the service's own logo, when
     // that artwork is in the app (res/drawable/glcn_source_<service>, from the service's brand kit); else its name.
     // On a light ground (the light theme, a focused row) its version for light backgrounds (…_light) if there is one.
+    // glcn: a logo the user chose for the playlist (Playlists › Logo) comes first.
+    mark.logoUrl?.let { url ->
+        tv.own.owntv.glcn.PlaylistLogoImage(url, Modifier.height(22.mpx).widthIn(max = 84.mpx))
+        return
+    }
     val context = androidx.compose.ui.platform.LocalContext.current
     val light = onLight || LocalStagePalette.current.isLight
     val logoRes = androidx.compose.runtime.remember(mark.text, light) { sourceLogoRes(context, mark.text, light) }
@@ -681,7 +686,7 @@ fun StagePlaylistMark(
 
 /** glcn: the drawable of the service a playlist is named after, or 0. */
 @android.annotation.SuppressLint("DiscouragedApi")
-private fun sourceLogoRes(context: android.content.Context, name: String, light: Boolean = false): Int {
+internal fun sourceLogoRes(context: android.content.Context, name: String, light: Boolean = false): Int {
     val n = name.lowercase(java.util.Locale.ROOT)
     val key = SOURCE_LOGO_KEYS.firstOrNull { it in n } ?: return 0
     val res = context.resources
