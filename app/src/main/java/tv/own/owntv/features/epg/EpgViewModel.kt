@@ -588,9 +588,20 @@ class EpgViewModel(
             val fresh = playlistIds.filter { it !in SilentEpgMatch.done }
             if (fresh.isEmpty()) return
             SilentEpgMatch.done += fresh
+            // glcn: once per playlist update, not once per launch — on a big list the scan takes minutes on a stick,
+            // and a box that kept closing the app ran it again at every start (a Fire TV ran it for 20 minutes).
+            val synced = fresh.associateWith { id -> runCatching { sourceDao.getById(id)?.lastSyncAt }.getOrNull() ?: 0L }
+            if (synced.all { (id, at) -> SilentEpgMatch.ranFor(id) == at }) return
+            val cust = customize.observe(pid, MediaType.LIVE).first()
+            val hiddenCategories = runCatching {
+                categoryDao.observe(playlistIds, MediaType.LIVE).first()
+                    .filter { tv.own.owntv.core.customize.CustomizeKeys.category(it) in cust.hiddenCategories }
+                    .mapTo(HashSet()) { it.id }
+            }.getOrDefault(emptySet())
             // glcn: strict — a playlist's own tvg-id is never replaced behind the user's back, and only near-certain
             // name matches with the same numbers are applied (Movistar+ had become Telecinco, La Séptima La 1).
-            val outcome = autoMatcher.run(customize.observe(pid, MediaType.LIVE).first(), playlistIds, strict = true)
+            val outcome = autoMatcher.run(cust, playlistIds, strict = true, skipCategoryIds = hiddenCategories)
+            synced.forEach { (id, at) -> SilentEpgMatch.markRan(id, at) }
             if (outcome.hadCandidates && outcome.applied.isNotEmpty()) {
                 // Through core's one entry point: it saves the matches and fetches what the cache cannot give.
                 runCatching { guideMatches.match(pid, outcome.applied.toMap()) }
@@ -1388,7 +1399,17 @@ class EpgViewModel(
 
 /** glcn: the silent guide matching runs once per launch, whichever screen opened first. */
 /** glcn: the playlists already silently matched in this run of the app. */
-private object SilentEpgMatch { val done: MutableSet<Long> = java.util.Collections.synchronizedSet(HashSet()) }
+private object SilentEpgMatch {
+    val done: MutableSet<Long> = java.util.Collections.synchronizedSet(HashSet())
+
+    /** glcn: the playlist update (its last sync time) the silent match last ran for, kept across launches. */
+    private val prefs by lazy {
+        runCatching { org.koin.core.context.GlobalContext.get().get<android.content.Context>().getSharedPreferences(PREFS, android.content.Context.MODE_PRIVATE) }.getOrNull()
+    }
+    fun ranFor(playlistId: Long): Long? = prefs?.takeIf { it.contains(playlistId.toString()) }?.getLong(playlistId.toString(), 0L)
+    fun markRan(playlistId: Long, syncedAt: Long) { prefs?.edit()?.putLong(playlistId.toString(), syncedAt)?.apply() }
+    private const val PREFS = "glcn_silent_epg_match"
+}
 
 /** glcn: the pause after typing before the whole guide is searched. */
 private const val GUIDE_SEARCH_DEBOUNCE_MS = 350L
