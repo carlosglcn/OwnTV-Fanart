@@ -1603,6 +1603,7 @@ private fun buildMovieDetails(
         genres = jsonList(meta?.genresJson),
         plot = plot,
         cast = tv.own.owntv.core.metadata.MetadataCast.parse(meta?.castJson),
+        crew = tv.own.owntv.core.metadata.MetadataCast.crew(meta?.castJson),
     )
 }
 
@@ -1646,6 +1647,7 @@ internal fun movieTitleInfo(
         tags = tv.own.owntv.core.catalog.ProviderCatalogMetadataParser.badges(movie.name).ifEmpty { cinematicQualityBadges(movie.qualityRank, movie.advertisedCapabilities) },
         plot = if (tmdbWins) meta?.overview ?: providerPlot else providerPlot ?: meta?.overview,
         cast = tv.own.owntv.core.metadata.MetadataCast.parse(meta?.castJson),
+        crew = tv.own.owntv.core.metadata.MetadataCast.crew(meta?.castJson),
         tmdbId = meta?.tmdbId,
     )
 }

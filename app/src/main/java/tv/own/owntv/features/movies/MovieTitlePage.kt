@@ -295,6 +295,13 @@ internal fun MovieTitlePage(
                         .padding(horizontal = 14.mpx, vertical = 10.mpx),
                     verticalArrangement = Arrangement.spacedBy(22.mpx),
                 ) {
+                    // glcn: who directed the film or created the series, above its cast.
+                    tv.own.owntv.features.shell.components.crewLines(info.crew).forEach { (label, names) ->
+                        Row(horizontalArrangement = Arrangement.spacedBy(12.mpx), verticalAlignment = Alignment.CenterVertically) {
+                            Text(label, style = stageText(20, 700), color = if (lowerFocused) stageAccent.ink else StageColors.Text)
+                            Text(names, style = stageText(20, 500), color = StageColors.Body, maxLines = 1, overflow = TextOverflow.Ellipsis)
+                        }
+                    }
                     if (info.cast.isNotEmpty()) {
                         Text(stringResource(R.string.content_media_cast), style = stageText(20, 700), color = if (lowerFocused) stageAccent.ink else StageColors.Text)
                         tv.own.owntv.features.shell.components.VodCast(info.cast, 10)

@@ -74,6 +74,8 @@ data class MediaDetailsUi(
     val genres: List<String> = emptyList(),
     val plot: String? = null,
     val cast: List<tv.own.owntv.core.metadata.CastMember> = emptyList(),
+    /** glcn: the film's directors or the series' creators (their role says which). */
+    val crew: List<tv.own.owntv.core.metadata.CastMember> = emptyList(),
     /** glcn: "Related" — other titles of the same category; filled in by the caller once loaded. */
     val related: List<RelatedUi> = emptyList(),
     /** glcn: the title's trailer (YouTube keys as stored) — it plays silently over the backdrop after a few seconds. */
@@ -182,6 +184,11 @@ fun MediaDetailsScreen(details: MediaDetailsUi, onExit: () -> Unit, modifier: Mo
                     DetailsLabel(stringResource(R.string.content_media_overview))
                     Text(details.plot, style = stageText(21, 400).copy(lineHeight = (21 * 1.55f).mpxSp), color = StageColors.ItemText, modifier = Modifier.widthIn(max = 1300.mpx))
                 }
+                // glcn: who directed the film, or created the series.
+                crewLines(details.crew).forEach { (label, names) ->
+                    DetailsLabel(label)
+                    Text(names, style = stageText(21, 600), color = StageColors.ItemText, modifier = Modifier.widthIn(max = 1300.mpx))
+                }
                 if (details.cast.isNotEmpty()) {
                     DetailsLabel(stringResource(R.string.content_media_cast))
                     CastGrid(details.cast)
@@ -216,6 +223,22 @@ fun MediaDetailsScreen(details: MediaDetailsUi, onExit: () -> Unit, modifier: Mo
                 Text(stringResource(R.string.content_media_press_back), style = stageText(16, 600), color = StageColors.Dim, modifier = Modifier.padding(top = 40.mpx))
             }
         }
+    }
+}
+
+/** glcn: "Directed by" / "Created by" with the names, one line per role present. */
+@Composable
+internal fun crewLines(crew: List<tv.own.owntv.core.metadata.CastMember>): List<Pair<String, String>> {
+    if (crew.isEmpty()) return emptyList()
+    val directed = stringResource(R.string.glcn_crew_directed)
+    val created = stringResource(R.string.glcn_crew_created)
+    return crew.groupBy { it.role }.mapNotNull { (role, people) ->
+        val label = when (role) {
+            tv.own.owntv.core.metadata.CastMember.ROLE_DIRECTOR -> directed
+            tv.own.owntv.core.metadata.CastMember.ROLE_CREATOR -> created
+            else -> return@mapNotNull null
+        }
+        label to people.joinToString(", ") { it.name }
     }
 }
 

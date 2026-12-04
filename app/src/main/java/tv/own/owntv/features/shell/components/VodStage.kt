@@ -132,6 +132,8 @@ internal data class VodTitleInfo(
     val tags: List<String>,
     val plot: String?,
     val cast: List<CastMember>,
+    /** glcn: the film's directors or the series' creators. */
+    val crew: List<CastMember> = emptyList(),
     /** glcn: the TMDB id and kind, for the platform badge beside the details. */
     val tmdbId: Int? = null,
     val isTv: Boolean = false,
