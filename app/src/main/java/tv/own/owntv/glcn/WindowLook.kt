@@ -38,7 +38,9 @@ object WindowLook {
         private set
 
     fun load(ctx: Context) {
-        isNew = !(BuildConfig.GLCN_BETA && ctx.getSharedPreferences(PREFS, Context.MODE_PRIVATE).getBoolean(KEY, false))
+        // The redesign is decided (4 dic 2026): the beta's switch back to the previous windows is gone, so every
+        // box shows the new ones, a beta that had switched back included.
+        isNew = true
     }
 
     /** A window's corner: 28 everywhere in the new look, [previous] in the old one. */

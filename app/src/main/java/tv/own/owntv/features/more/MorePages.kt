@@ -879,10 +879,6 @@ internal fun AboutPage(vm: MoreCountsViewModel, entry: FocusRequester, onOpenLan
             if (BuildConfig.GLCN_BETA) {
                 StageTool(stringResource(R.string.glcn_beta_token), onClick = { showToken = true }, icon = OwnTVIcon.PENCIL, boxed = true,
                     value = if (manager.accessToken != null) stringResource(R.string.glcn_beta_token_saved) else null)
-                // glcn (beta only): compare the redesigned windows with the previous ones on the same box.
-                val ctx = androidx.compose.ui.platform.LocalContext.current
-                StageTool(stringResource(R.string.glcn_windows_label), onClick = { tv.own.owntv.glcn.WindowLook.toggle(ctx) }, icon = OwnTVIcon.TILES, boxed = true,
-                    value = stringResource(if (tv.own.owntv.glcn.WindowLook.isNew) R.string.glcn_windows_new else R.string.glcn_windows_previous))
             }
         }
         Text(stringResource(R.string.more_about_description), style = stageText(18, 500).copy(lineHeight = 29.mpxSp), color = stageTone(Color(0xFFD3DCD8), StageColors.Body),

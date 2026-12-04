@@ -129,3 +129,4 @@ Versión de pruebas de OwnTV Fanart. Se instala al lado de la normal.
   - Catch-up: abre por la vía directa (como una película) y mantiene la duración del programa en la barra.
   - Pausa y rebobinado en directo con canales HLS cifrados (AES-128); arreglos de portales Stalker y del sonido envolvente.
   - Botón de saltar «Primeros 30 segundos»; si una película no se puede abrir, el reproductor se cierra y lo dice.
+- 🪟 Ventanas nuevas para todos: se quita de la beta el botón «Ventanas: Nuevas / Como antes» de Acerca de.
