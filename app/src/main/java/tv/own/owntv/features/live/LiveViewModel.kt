@@ -38,7 +38,6 @@ import kotlinx.coroutines.flow.flow
 import kotlinx.coroutines.flow.flowOf
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.mapLatest
-import kotlinx.coroutines.flow.transformLatest
 import kotlinx.coroutines.flow.onEach
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.flow.withIndex
@@ -598,22 +597,23 @@ class LiveViewModel(
     val watchingWallMs: StateFlow<Long?> = timeshift.watchingWallMs
 
 
-    /** Now/next for the focused channel, fetched (debounced) — each answer with the id of the channel it
-     *  was looked up for, so [zapGuide] can tell a stale one. [nowNext] is the answer alone. */
-    private val keyedNowNext: StateFlow<Pair<Long?, EpgNowNext?>> = combine(_previewChannel, epgRefresh) { ch, tick -> ch to tick }
-        .debounce(350)
-        .distinctUntilChanged { a, b -> a.first?.id == b.first?.id && a.second == b.second }
-        // glcn: asked again when the programme on air ends, so a channel left open does not keep showing the one before.
-        .transformLatest { (ch, _) ->
-            while (true) {
-                val answer = ch?.let { epgReader.nowNext(it, custom.value, epgOffset.value) }
-                emit(ch?.id to answer)
-                if (ch == null) break
-                val t = System.currentTimeMillis()
-                val due = answer?.now?.stopMs ?: answer?.next?.startMs ?: (t + 300_000L)
-                delay((due - t + 1_000L).coerceIn(15_000L, 600_000L))
-            }
+    /** The current minute, emitted on each minute boundary — programmes change on the minute. */
+    private val minuteTick = kotlinx.coroutines.flow.flow {
+        while (true) {
+            emit(System.currentTimeMillis() / 60_000L)
+            delay(60_000L - System.currentTimeMillis() % 60_000L)
         }
+    }
+
+    /** Now/next for the focused channel, fetched (debounced) — each answer with the id of the channel it
+     *  was looked up for, so [zapGuide] can tell a stale one. [nowNext] is the answer alone. Re-read on
+     *  each minute too, so the LIVE NOW / NEXT card and the zap banner follow the clock while focus
+     *  stays on one channel; the reader answers from its cache until the programme on air has ended. */
+    private val keyedNowNext: StateFlow<Pair<Long?, EpgNowNext?>> =
+        combine(_previewChannel, epgRefresh, minuteTick) { ch, tick, minute -> Triple(ch, tick, minute) }
+        .debounce(350)
+        .distinctUntilChanged { a, b -> a.first?.id == b.first?.id && a.second == b.second && a.third == b.third }
+        .mapLatest { (ch, _, _) -> ch?.id to ch?.let { epgReader.nowNext(it, custom.value, epgOffset.value) } }
         .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), null to null)
 
     val nowNext: StateFlow<EpgNowNext?> = keyedNowNext.map { it.second }
@@ -2217,6 +2217,8 @@ class LiveViewModel(
         // glcn: learn what is usually watched — logged only after the viewer stays a few minutes.
         viewModelScope.launch {
             val pid = currentProfileId() ?: return@launch
+            // Save watch history off for this profile: nothing is learned from what it watches either.
+            if (!settings.savesHistory(pid, MediaType.LIVE)) return@launch
             runCatching {
                 habitTracker.watching(pid, channel.id, channel.name, channel.epgChannelId) {
                     epgReader.nowNext(channel, custom.value, epgOffset.value)?.now
@@ -2235,6 +2237,9 @@ class LiveViewModel(
 
     private suspend fun writeLiveHistory(channel: ChannelEntity) {
         val pid = currentProfileId() ?: return
+        // Save watch history off for this profile: no History row and no launcher refresh,
+        // so the channel shows up neither in History nor in the recent-channels rows.
+        if (!settings.savesHistory(pid, MediaType.LIVE)) return
         Log.d(TAG, "ensurePlaying history profile=$pid channelId=${channel.id}")
         runCatching {
             historyDao.record(WatchHistoryEntity(profileId = pid, mediaType = MediaType.LIVE, itemId = channel.id))
@@ -2429,6 +2434,7 @@ class LiveViewModel(
                 url, title = ch.name, subtitle = programme.title, logoUrl = ch.displayLogoUrl, isLive = false, isArchive = true,
                 userAgent = sourceUa, httpHeaders = headersFor(ch), contentKey = tv.own.owntv.core.player.catchupPinKey(ch),
                 reconnectProvider = archiveUrls.reconnectFor(ch, programme),
+                programmeLengthMs = (programme.stopMs - programme.startMs).takeIf { it > 0 },
             )
             // The picture is this programme's own airtime, not the present — drive the "watching" clock
             // from its start, exactly as the rewind path does from the archive's start. The offset stays
@@ -2729,8 +2735,6 @@ class LiveViewModel(
         .map { found -> buildMap { found.forEach { (id, p) -> if (p != null) put(id, p) } } }
         .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), emptyMap())
 
-    private var nowPlayingJob: kotlinx.coroutines.Job? = null
-
     private fun publishNowPlaying(resolved: Map<Long, tv.own.owntv.core.parser.XtEpgEntry?>) {
         synchronized(nowPlayingCache) {
             nowPlayingCache.putAll(resolved)
@@ -2762,8 +2766,7 @@ class LiveViewModel(
         val now = System.currentTimeMillis()
         val missing = loaded.filter { ch -> ch.id !in known || known[ch.id]?.let { it.stopMs <= now } == true }
         if (missing.isEmpty()) return
-        nowPlayingJob?.cancel()
-        nowPlayingJob = viewModelScope.launch {
+        viewModelScope.launch {
             val found = runCatching { nowPlayingFor(missing) }.getOrDefault(emptyMap())
             // Remember the ones with no guide too, as null — otherwise they are re-queried on
             // every single append, which is most of the cost this removes.
@@ -2777,11 +2780,14 @@ class LiveViewModel(
      * Called on the **minute boundary** by the screen, not 60 seconds after it opened: a programme
      * changes on the minute, so a timer started from mount shows rows changing up to 59 seconds late
      * and at different instants from one another.
+     *
+     * Each call runs on its own: the Live list and an overlay over it tick on the same minute, and
+     * a shared job let the second call cancel the first, so only one of the two lists turned over.
+     * The lookups read the database only, so two of them at once cost little.
      */
     fun refreshNowPlaying(loaded: List<ChannelEntity>) {
         if (loaded.isEmpty()) return
-        nowPlayingJob?.cancel()
-        nowPlayingJob = viewModelScope.launch {
+        viewModelScope.launch {
             val found = runCatching { nowPlayingFor(loaded) }.getOrDefault(emptyMap())
             publishNowPlaying(found + loaded.filter { it.id !in found }.associate { it.id to null })
         }

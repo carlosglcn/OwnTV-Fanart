@@ -828,7 +828,7 @@ class MovieViewModel(
                 startPositionMs = savedPositionMs(movie),
                 onResult = { outcome -> if (pid != null) saveExternalMovie(pid, movie, outcome) },
             )
-            if (pid != null) {
+            if (pid != null && settings.savesHistory(pid, MediaType.MOVIE)) {
                 runCatching {
                     historyDao.record(WatchHistoryEntity(profileId = pid, mediaType = MediaType.MOVIE, itemId = movie.id))
                 }.onFailure { t -> Log.w(TAG, "external play history record failed movieId=${movie.id} profile=$pid", t) }
@@ -859,7 +859,7 @@ class MovieViewModel(
                     startPositionMs = startPositionMs, // the screen's Resume / Start over answer
                     onResult = { outcome -> if (pid != null) saveExternalMovie(pid, movie, outcome) },
                 )
-                if (pid != null) {
+                if (pid != null && settings.savesHistory(pid, MediaType.MOVIE)) {
                     runCatching {
                         historyDao.record(WatchHistoryEntity(profileId = pid, mediaType = MediaType.MOVIE, itemId = movie.id))
                     }.onFailure { t -> Log.w(TAG, "external play history record failed movieId=${movie.id} profile=$pid", t) }
@@ -911,7 +911,7 @@ class MovieViewModel(
             if (pid != null) {
                 subtitleController.setMovie(pid, movie, details?.tmdbId?.toLong())
             }
-            if (pid != null) {
+            if (pid != null && settings.savesHistory(pid, MediaType.MOVIE)) {
                 runCatching {
                     historyDao.record(WatchHistoryEntity(profileId = pid, mediaType = MediaType.MOVIE, itemId = movie.id))
                 }.onFailure { t ->

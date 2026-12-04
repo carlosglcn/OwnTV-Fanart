@@ -1287,7 +1287,7 @@ class SeriesViewModel(
                 startPositionMs = savedPositionMs(episode),
                 onResult = { outcome -> if (pid != null) saveExternalEpisode(pid, episode, outcome) },
             )
-            if (pid != null) {
+            if (pid != null && settings.savesHistory(pid, MediaType.EPISODE)) {
                 runCatching {
                     historyDao.record(WatchHistoryEntity(profileId = pid, mediaType = MediaType.EPISODE, itemId = episode.id))
                 }.onFailure { t -> Log.w(TAG, "external play episode history record failed episodeId=${episode.id} profile=$pid", t) }
@@ -1332,7 +1332,7 @@ class SeriesViewModel(
                     startPositionMs = startPositionMs, // the screen's Resume / Start over answer
                     onResult = { outcome -> if (pid != null) saveExternalEpisode(pid, episode, outcome) },
                 )
-                if (pid != null) {
+                if (pid != null && settings.savesHistory(pid, MediaType.EPISODE)) {
                     runCatching {
                         historyDao.record(WatchHistoryEntity(profileId = pid, mediaType = MediaType.EPISODE, itemId = episode.id))
                     }.onFailure { t -> Log.w(TAG, "external play episode history record failed episodeId=${episode.id} profile=$pid", t) }
@@ -1401,7 +1401,7 @@ class SeriesViewModel(
                 // Remember the queue so player-driven advances re-point the context.
                 playingQueue = PlayingQueue(show, queue, pid, parentTmdbId)
             }
-            if (pid != null) {
+            if (pid != null && settings.savesHistory(pid, MediaType.EPISODE)) {
                 runCatching {
                     historyDao.record(WatchHistoryEntity(profileId = pid, mediaType = MediaType.EPISODE, itemId = episode.id))
                 }.onFailure { t ->

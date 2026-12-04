@@ -14,6 +14,7 @@
 - **🎬 Next-episode countdown starts with the end credits**
 - **🔑 Settings › Content & metadata › TheIntroDB, with an optional API key**
 - **🔍 "Check TheIntroDB" in the long-press menu of films, series and episodes**
+- **⏱️ Skip button can stay for the first 30 seconds**
 - **📅 TV Guide keeps the category you left, and CH+/CH− step through its list after you pick a channel** (community PR #370 by @Quad-Plex)
 - **⏭️ CH+/CH− page the programme list and the catch-up list (#373)**
 - **📼 "Prefer HLS for catch-up" on each Xtream playlist (#364)**
@@ -37,12 +38,18 @@
 - **❤️ Remote shortcuts "Add or remove favorite" and "Record or download"** (rebuilt from community PR #389 by @Pax24fr)
 - **⬅️ Move window: ◀ goes to Cancel, ▶ to Save**
 - **📊 Settings: TheIntroDB's daily allowance beside its row; TMDB with your own key says "No daily limit"**
+- **🕐 "Save watch history" for Live TV, Movies and Series, and "Allow downloads", in Settings › Watching & recording (#401)** (community PR #402 by @Zokii0)
 - **🔐 DRM: the newer Kodi `drm` and `drm_legacy` playlist lines (#393)**
 
 ### 🐛 Fixes
 - **📺 Channel list over the player keeps "now playing" and progress up to date**
+- **📺 Live TV: rows, the LIVE NOW / NEXT card and the channel banner move on when a programme ends (#400)**
 - **📏 Player top bar: "Live next" is readable instead of cut to a few letters**
 - **🎬 Stalker films play on portals that need the film's file first, and say so when a film cannot open (#390)**
+- **🎞️ Stalker films and episodes play on portals that list their files by storage address (#397)** (community PR ahXN00/OwnTV_Core#98 by @imom39a)
+- **🎯 Stalker films no longer play another title on some portals, and open faster there**
+- **⏳ Stalker: a film or episode opened while the playlist is still loading is no longer refused (#398)** (community PR ahXN00/OwnTV_Core#99 by @imom39a)
+- **🎬 A film that cannot open closes the player instead of leaving the previous film's title and Retry on screen**
 - **🔄 Local sync: synced episodes and films show in Continue Watching straight away (#394)**
 - **🛟 No "restore did not finish" flash during a local sync (#394)**
 - **💬 Short notices show on every screen, not only in the player**
@@ -68,6 +75,12 @@
 - **🏠 Live TV: Home or the screensaver while a channel opens no longer plays it behind the home screen; it comes back on return**
 - **🧭 Home: the channel or film you just watched is shown first in Keep watching, not hidden off-screen**
 - **🔤 Local subtitles: UTF-8 files no longer show Chinese characters**
+- **⏪ Catch-up of interlaced channels plays smoothly on mpv, on the hardware decoder**
+- **📏 Catch-up scrub bar shows the programme's real length**
+- **🔊 Surround failsafe no longer cuts the sound on interlaced channels**
+- **🔐 Pause and rewind works on AES-128 encrypted HLS channels**
+- **📺 Continue chip and "Last channel" no longer show a channel from a deleted playlist**
+- **🏷️ Player: the info line at the top stays on one line (no more "STERE/O")**
 
 ## v5.2.2 — 2026-11-09
 

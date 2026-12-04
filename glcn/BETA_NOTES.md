@@ -123,3 +123,9 @@ Versión de pruebas de OwnTV Fanart. Se instala al lado de la normal.
 - ⚡ **Big lists no longer bog the box down at start** — the guide's silent auto-match scored every channel of the list against the whole guide, hidden countries included, and did it again at every launch; on a worldwide list a Fire TV Stick spent 20 minutes on it, with memory at its limit. It now skips the categories you hid and runs once per list update.
 - 🖼️ Selector de listas: el logo de Emby se veía blanco sobre fondo claro y diminuto; ahora usa la versión para fondo claro cuando toca y las casillas son más anchas.
 - 🎬 Películas y series: la ficha muestra ahora quién la dirige (películas) o quién la creó (series), encima del reparto. Las fichas ya guardadas se completan solas la próxima vez que se abren.
+- 🔄 Incorporado lo último del autor original (OwnTV 5.2.3 y núcleo 1.0.73, con libmpv 2026.12.0):
+  - Guardar historial por perfil y por sección (TV en directo, Películas, Series) en Ajustes › Viendo y grabando; «Permitir descargas» también se mueve ahí.
+  - TV en directo: la tarjeta «Ahora / A continuación» y las filas cambian de programa a la hora en punto aunque no muevas el foco.
+  - Catch-up: abre por la vía directa (como una película) y mantiene la duración del programa en la barra.
+  - Pausa y rebobinado en directo con canales HLS cifrados (AES-128); arreglos de portales Stalker y del sonido envolvente.
+  - Botón de saltar «Primeros 30 segundos»; si una película no se puede abrir, el reproductor se cierra y lo dice.
