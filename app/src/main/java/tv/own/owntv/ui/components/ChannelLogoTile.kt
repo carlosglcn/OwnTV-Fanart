@@ -66,6 +66,7 @@ fun ChannelLogoTile(
     // re-evaluates rather than inheriting the previous channel's outcome.
     var loaded by remember(logoUrl) { mutableStateOf<Boolean?>(null) }
     var ink by remember(logoUrl) { mutableStateOf(logoUrl?.let(logoInk::get) ?: LOGO_INK_NONE) }
+    var pale by remember(logoUrl) { mutableStateOf(logoUrl?.let(logoPale::get) ?: false) }
     var pending by remember(logoUrl) { mutableStateOf<Bitmap?>(null) }
     val showLogo = !logoUrl.isNullOrBlank() && loaded != false
 
@@ -74,14 +75,16 @@ fun ChannelLogoTile(
     LaunchedEffect(logoUrl, pending) {
         val bitmap = pending ?: return@LaunchedEffect
         val url = logoUrl ?: return@LaunchedEffect
-        val measured = withContext(Dispatchers.Default) {
-            if (bitmap.isRecycled) LOGO_INK_NONE else bitmap.measureInk()
+        val (measured, whites) = withContext(Dispatchers.Default) {
+            if (bitmap.isRecycled) LOGO_INK_NONE to false else bitmap.measureInk() to bitmap.hasPaleInk()
         }
         // One int per logo, but a catalog can hold six figures of them. Start over rather than grow
         // without limit; re-measuring a logo the user scrolls back to costs a fraction of a frame.
-        if (logoInk.size > MAX_MEASURED_LOGOS) logoInk.clear()
+        if (logoInk.size > MAX_MEASURED_LOGOS) { logoInk.clear(); logoPale.clear() }
         logoInk[url] = measured
+        logoPale[url] = whites
         ink = measured
+        pale = whites
         pending = null
     }
 
@@ -90,12 +93,13 @@ fun ChannelLogoTile(
     val behind = if (around == null) surfaceLuminance else if (around.luminance() > 0.5f) ON_DARK_FILL else ON_LIGHT_FILL
     val needsPlate = LogoPlate.mode == 0 && ink != LOGO_INK_NONE &&
         contrastRatio(Color(ink).luminance(), behind) < MIN_CONTRAST
-    // glcn: on a light page the logo's white parts on its transparent background turn grey (LogoOnLight) — its
-    // colours stay as they are; on a focused row it shows exactly as drawn, faded across as the cursor arrives.
+    // glcn: every logo shows exactly as drawn (its whites stay white — they were turned grey on light pages). On a
+    // light page, one with white parts that would vanish into it sits on a small dark plate instead.
     val lightPage = surfaceLuminance >= 0.5f
     val background = when {
         !showLogo -> fill
         !lightPage && needsPlate && behind < 0.5f -> LightPlate
+        LogoPlate.mode == 0 && lightPage && !asDrawn && around == null && pale -> DarkPlate
         else -> Color.Transparent
     }
 
@@ -105,32 +109,13 @@ fun ChannelLogoTile(
     val request = remember(logoUrl, platformContext) {
         ImageRequest.Builder(platformContext).data(logoUrl).allowHardware(false).transformations(LogoTrim).build()
     }
-    val onLightRequest = remember(logoUrl, platformContext, lightPage, asDrawn) {
-        if (!lightPage || asDrawn) null
-        else ImageRequest.Builder(platformContext).data(logoUrl).allowHardware(false).transformations(LogoTrim, LogoOnLight).build()
-    }
-    val asDrawn by androidx.compose.animation.core.animateFloatAsState(
-        if (onLightRequest == null || around != null) 1f else 0f, androidx.compose.animation.core.tween(160), label = "logoAsDrawn",
-    )
-
     Box(modifier.background(background), contentAlignment = Alignment.Center) {
         if (showLogo) {
-            if (onLightRequest != null && asDrawn < 1f) AsyncImage(
-                model = onLightRequest,
-                contentDescription = null,
-                contentScale = contentScale,
-                modifier = imageModifier.graphicsLayer { alpha = 1f - asDrawn },
-                onState = { state ->
-                    if (state is AsyncImagePainter.State.Success) loaded = true
-                    else if (state is AsyncImagePainter.State.Error) loaded = false
-                },
-            )
-            // glcn: on a light page the as-drawn copy is only there while it shows (focus) — one image per row, not two.
-            if (onLightRequest == null || asDrawn > 0f) AsyncImage(
+            AsyncImage(
                 model = request,
                 contentDescription = null,
                 contentScale = contentScale,
-                modifier = imageModifier.graphicsLayer { alpha = asDrawn },
+                modifier = imageModifier,
                 onState = { state ->
                     when (state) {
                         is AsyncImagePainter.State.Success -> {
@@ -173,6 +158,41 @@ private const val MAX_MEASURED_LOGOS = 4096
 
 // Slightly off-white and off-black rather than pure: a pure-white plate glares on a TV in a dark room.
 private val LightPlate = Color(0xFFEDF1F5)
+/** glcn: behind a logo with white parts on a light page, so they stay white and readable. */
+private val DarkPlate = Color(0xFF1E2529)
+
+/** glcn: whether a logo has white parts that would vanish on a light page, per URL, measured once per run. */
+private val logoPale = ConcurrentHashMap<String, Boolean>()
+
+/** glcn: pale, visible pixels make up a real part of the logo (its lettering, not a highlight). */
+private fun Bitmap.hasPaleInk(): Boolean {
+    val stepX = max(1, width / 48)
+    val stepY = max(1, height / 48)
+    var visible = 0
+    var paleCount = 0
+    var opaque = 0
+    var samples = 0
+    var y = 0
+    while (y < height) {
+        var x = 0
+        while (x < width) {
+            val p = this[x, y]
+            val a = (p ushr 24) and 0xFF
+            samples++
+            if (a > 240) opaque++
+            if (a > 128) {
+                visible++
+                val r = (p shr 16) and 0xFF; val g = (p shr 8) and 0xFF; val b = p and 0xFF
+                if (r > 215 && g > 215 && b > 215) paleCount++
+            }
+            x += stepX
+        }
+        y += stepY
+    }
+    // A logo on its own opaque background brings its own contrast.
+    if (samples == 0 || visible == 0 || opaque > samples * 0.9) return false
+    return paleCount > visible * 0.15
+}
 
 /**
  * The logo's mean colour, weighted by alpha so the transparent surround does not drag every logo

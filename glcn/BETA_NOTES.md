@@ -132,3 +132,4 @@ Versión de pruebas de OwnTV Fanart. Se instala al lado de la normal.
 - 🪟 Ventanas nuevas para todos: se quita de la beta el botón «Ventanas: Nuevas / Como antes» de Acerca de.
 - ⏭️ Saltar intro: no aparece si la intro dura menos de 10 segundos (series como «Él y ella», con solo un rótulo de unos segundos).
 - 🎞️ Ventana de «Siguiente episodio» rehecha con el aspecto de las ventanas nuevas: imagen del episodio con la cuenta atrás llenándose debajo, temporada y episodio, título y dos botones claros («Reproducir ahora» y «Cancelar» o «Ver créditos»). La marca de cerrar que se veía como un punto ya no está.
+- 🖼️ Picons con su color de verdad: en el tema claro ya no se vuelve gris lo blanco de los logos; los que llevan blanco se ponen sobre una pequeña placa oscura para que se lean.
