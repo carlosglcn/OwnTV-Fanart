@@ -221,8 +221,9 @@ fun SportsMatchScreen(
                         verticalAlignment = Alignment.CenterVertically,
                     ) {
                         val tabs = MatchTab.entries.filter {
-                            // glcn: before kick-off there is nothing minute by minute yet: the page opens on what there is.
-                            (it != MatchTab.TIMELINE || m.state != MatchState.PRE || !(state.summary?.timeline ?: m.events).isEmpty()) &&
+                            // glcn: with nothing minute by minute (before kick-off, or never for this competition) the page opens on what there is.
+                            // ... and a competition ESPN tells no minute by minute of (Primera FEB) has no empty tab for it.
+                            (it != MatchTab.TIMELINE || !(state.summary?.timeline ?: m.events).isEmpty()) &&
                             // glcn: a Davis Cup tie has no minute by minute: its rubbers (Draw) are the page.
                             (it != MatchTab.TIMELINE || m.leagueSlug != tv.own.owntv.core.sports.BasketDataSource.DAVIS) &&
                             (it != MatchTab.TABLE || state.standings?.groups?.any { g -> g.rows.isNotEmpty() } == true || state.ranking?.groups?.isNotEmpty() == true || liveOrder) &&
