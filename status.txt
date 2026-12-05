@@ -1,0 +1,4 @@
+status=success
+app=cc3c6ae3624de687691bd37e9bf0c29f20dac3aa
+core=d0e996f8d5da8e2b30e706f3b86c960cb260bb3e
+run=https://github.com/galcn10/OwnTV-Fanart/actions/runs/47576391971
